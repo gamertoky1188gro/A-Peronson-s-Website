@@ -114,8 +114,8 @@ import { createGatedStaticGuard } from "./utils/gatedStaticGuard.js";
 import { logError, logInfo, logWarn } from "./utils/logger.js";
 import { consumePendingInvites, enqueuePendingInvites } from "./utils/pendingInvites.js";
 import prisma from "./utils/prisma.js";
-import { closeRedis, initRedis } from "./utils/redis.js";
 import { requestStatsMiddleware } from "./utils/requestContext.js";
+import { closeValkey, initValkey } from "./utils/valkey.js";
 import { startCaseRetentionWorker } from "./workers/caseRetentionWorker.js";
 
 const RECOMMENDED_ENV_VARS = [
@@ -1262,7 +1262,7 @@ async function start() {
 	setSubsystemState("database", "connected");
 	startDbHeartbeat();
 	// Redis caching (optional - only if REDIS_URL is set)
-	await initRedis();
+	await initValkey();
 	startOpenSearchHeartbeat();
 	// Verification renewals: keep badges in sync with subscription validity.
 	revokeExpiredVerifications().catch((error) =>
@@ -1318,9 +1318,9 @@ async function start() {
 	const markWorker = (name) => startedWorkers.add(name);
 	setInterval(() => {
 		try {
-			import("./utils/redis.js")
-				.then(({ isRedisConnected }) => {
-					logHub.setRuntimeMetrics({ redis: isRedisConnected() ? "connected" : "down" });
+			import("./utils/valkey.js")
+				.then(({ isValkeyConnected }) => {
+					logHub.setRuntimeMetrics({ redis: isValkeyConnected() ? "connected" : "down" });
 				})
 				.catch(() => {});
 		} catch {
@@ -1471,7 +1471,7 @@ async function gracefulShutdown(reason, exitCode = 0) {
 				// gone
 			}
 		}
-		await closeRedis().catch(() => {});
+		await closeValkey().catch(() => {});
 		await import("./services/analyticsService.js")
 			.then(({ flushAnalyticsEvents }) => flushAnalyticsEvents())
 			.catch(() => {});

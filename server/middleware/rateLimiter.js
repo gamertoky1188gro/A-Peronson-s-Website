@@ -1,4 +1,4 @@
-import { getRedisClient, isRedisConnected } from "../utils/redis.js";
+import { getValkeyClient, isValkeyConnected } from "../utils/valkey.js";
 
 // ---------- memory store ----------
 const ipHits = new Map();
@@ -103,11 +103,11 @@ function createRedisLimiter(windowMs, max, prefix, keyResolver) {
 	return (req, res, next) => {
 		const key = `ratelimit:${prefix}:${limiterKey(req, keyResolver)}`;
 
-		if (!isRedisConnected()) {
+		if (!isValkeyConnected()) {
 			return createMemoryLimiter(windowMs, max, keyResolver)(req, res, next);
 		}
 
-		const client = getRedisClient();
+		const client = getValkeyClient();
 
 		client
 			.incr(key)
@@ -184,10 +184,10 @@ function createRedisUnitBudget(windowMs, max, prefix, keyResolver) {
 	const fallback = createMemoryUnitBudget(windowMs, max, prefix, keyResolver);
 
 	return async (req, units = 1) => {
-		if (!isRedisConnected()) {
+		if (!isValkeyConnected()) {
 			return fallback(req, units);
 		}
-		const client = getRedisClient();
+		const client = getValkeyClient();
 		if (typeof client?.incrBy !== "function") {
 			return fallback(req, units);
 		}

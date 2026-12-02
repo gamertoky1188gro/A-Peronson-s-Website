@@ -1,6 +1,6 @@
 import { getDbStatus } from "../utils/db.js";
 import { logError } from "../utils/logger.js";
-import { isRedisConnected } from "../utils/redis.js";
+import { isValkeyConnected } from "../utils/valkey.js";
 import { getFxHealth } from "./currencyService.js";
 import { getOpenSearchStatus } from "./openSearchService.js";
 import { getQdrantStatus } from "./qdrantService.js";
@@ -42,7 +42,7 @@ function getNodeInfo() {
 export async function runLightDiagnostics() {
 	const db = getDbStatus();
 	const fx = getFxHealth();
-	const redis = { connected: isRedisConnected() };
+	const valkey = { connected: isValkeyConnected() };
 	let os = null;
 	try {
 		os = await getOpenSearchStatus();
@@ -59,7 +59,7 @@ export async function runLightDiagnostics() {
 		ok: db.connected,
 		uptime_s: getUptime(),
 		db,
-		redis,
+		redis: valkey,
 		opensearch: {
 			configured: os.configured,
 			reachable: os.reachable ?? false,
@@ -100,7 +100,7 @@ export async function runDeepDiagnostics() {
 			serve_dist: process.env.SERVE_DIST,
 			db_set: Boolean(process.env.DATABASE_URL),
 			os_set: Boolean(process.env.OPENSEARCH_URL),
-			redis_set: Boolean(process.env.REDIS_URL),
+			redis_set: Boolean(process.env.VALKEY_URL),
 			ai_search_enabled: process.env.AI_SEARCH_ENABLED,
 		},
 	};
@@ -109,14 +109,14 @@ export async function runDeepDiagnostics() {
 export function reportHealth() {
 	const db = getDbStatus();
 	const fx = getFxHealth();
-	const redis = isRedisConnected();
+	const valkey = isValkeyConnected();
 	const mem = getMemory();
 	const allOk = db.connected && !mem.heap_used_mb > 512;
 	return {
 		status: allOk ? "healthy" : "degraded",
 		uptime_s: getUptime(),
 		db: db.connected ? "ok" : "error",
-		redis: redis ? "ok" : "disabled",
+		redis: valkey ? "ok" : "disabled",
 		fx: fx.last_refresh_ok_at ? "ok" : "stale",
 		memory_warning: mem.heap_used_mb > 512 ? `heap at ${mem.heap_used_mb}mb` : null,
 	};
