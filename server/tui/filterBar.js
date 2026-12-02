@@ -13,7 +13,7 @@ const LEVEL_CHIPS = [
 const CATEGORY_CHIPS = [
 	{ key: "requests", label: "REQ", color: "#38BDF8" },
 	{ key: "syslog", label: "SYSLOG", color: "#34D399" },
-	{ key: "redis", label: "REDIS", color: "#EF4444" },
+	{ key: "redis", label: "VALKEY", color: "#EF4444" },
 	{ key: "workers", label: "WORKER", color: "#A3E635" },
 	{ key: "auth", label: "AUTH", color: "#FBBF24" },
 	{ key: "assistant", label: "ASSISTANT", color: "#A855F7" },

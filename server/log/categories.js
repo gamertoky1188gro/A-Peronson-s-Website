@@ -9,7 +9,7 @@ export const CATEGORIES = [
 	{ key: "requests", icon: "🌐", label: "Requests" },
 	{ key: "assistant", icon: "🧠", label: "Assistant" },
 	{ key: "image_queue", icon: "🖼", label: "Image Queue" },
-	{ key: "redis", icon: "🗄", label: "Redis" },
+	{ key: "redis", icon: "🗄", label: "Valkey" },
 	{ key: "prisma", icon: "🧱", label: "Prisma" },
 	{ key: "syslog", icon: "📡", label: "Syslog" },
 	{ key: "audit", icon: "👤", label: "Audit" },

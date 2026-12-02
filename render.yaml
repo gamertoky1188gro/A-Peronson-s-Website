@@ -123,9 +123,10 @@ services:
       # Path to opencode binary on Render (shim in node_modules/.bin)
       - key: OPENCODE_BIN
         value: "node_modules/.bin/opencode"
-      # Optional: Add Redis for caching at scale (e.g., redis://...)
-      # - key: REDIS_URL
-      #   value: "redis://your-redis-host:6379"
+      # Optional Valkey cache/rate-limit broker. Set the Aiven URI in the
+      # Render dashboard (sync: false); never commit the credential.
+      - key: VALKEY_URL
+        sync: false
       - key: AI_SEARCH_ENABLED
         value: "false"
       - key: QDRANT_URL

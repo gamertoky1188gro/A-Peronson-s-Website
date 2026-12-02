@@ -59,7 +59,7 @@ const SERVICES = [
 	{ key: "requests", label: "Requests", icon: "→", hot: true },
 	{ key: "assistant", label: "Assistant", icon: "◉", hot: false },
 	{ key: "image_queue", label: "Image Queue", icon: "■", hot: false },
-	{ key: "redis", label: "Redis", icon: "◆", hot: true },
+	{ key: "redis", label: "Valkey", icon: "◆", hot: true },
 	{ key: "prisma", label: "Prisma", icon: "◇", hot: false },
 	{ key: "syslog", label: "Syslog", icon: "◌", hot: false },
 	{ key: "audit", label: "Audit", icon: "▲", hot: true },
@@ -735,7 +735,7 @@ const LogArea = ({
 						<Text color={search ? C.neonCyan : C.muted2}>
 							⌕{" "}
 							{trunc(
-								search || "error · redis · user:24 · regex:/…/ · 5m — press /",
+								search || "error · valkey · user:24 · regex:/…/ · 5m — press /",
 								Math.max(10, width - 40),
 							)}
 						</Text>

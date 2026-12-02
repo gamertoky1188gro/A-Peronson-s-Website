@@ -167,7 +167,7 @@ back to its in-code default.
 | `QDRANT_URL` | ✓ | ✓ | server/services |
 | `RADIUS_HOST` |  |  | server/services |
 | `RADIUS_SECRET` |  |  | server/services |
-| `REDIS_URL` |  | ✓ | server/services, server/utils |
+| `VALKEY_URL` |  | ✓ | server/services, server/utils |
 | `REGISTRAR_API_TOKEN` |  |  | server/services |
 | `REGISTRAR_PROVIDER` |  |  | server/services |
 | `RENDER` |  |  | scripts/supervise-server.mjs |

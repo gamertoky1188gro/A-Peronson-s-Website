@@ -55,7 +55,7 @@ export class MetricsPanel extends blessed.box {
 		lines.push(`  {#94A3B8-fg}Total{/}   {#E2E8F0-fg}${(s.total || 0).toLocaleString()}{/}`);
 		lines.push("");
 		lines.push(
-			`  {#F472B6-fg}Redis{/}    {#E2E8F0-fg}${s.redis === "connected" ? "Connected ●" : s.redis || "…"}{/}`,
+			`  {#F472B6-fg}Valkey{/}    {#E2E8F0-fg}${s.redis === "connected" ? "Connected ●" : s.redis || "…"}{/}`,
 		);
 		lines.push(`  {#38BDF8-fg}Workers{/}  {#E2E8F0-fg}${s.workers || 0}{/}`);
 		lines.push(`  {#FBBF24-fg}Queue{/}    {#E2E8F0-fg}${s.workQ || 0}{/}`);

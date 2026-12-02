@@ -119,7 +119,7 @@ import { closeValkey, initValkey } from "./utils/valkey.js";
 import { startCaseRetentionWorker } from "./workers/caseRetentionWorker.js";
 
 const RECOMMENDED_ENV_VARS = [
-	"REDIS_URL",
+	"VALKEY_URL",
 	"ADMIN_EMAIL",
 	"ADMIN_TEST_EMAIL",
 	"ALLOWED_WS_ORIGINS",
@@ -1261,7 +1261,7 @@ async function start() {
 	await ensureDatabaseConnection();
 	setSubsystemState("database", "connected");
 	startDbHeartbeat();
-	// Redis caching (optional - only if REDIS_URL is set)
+	// Valkey caching (optional - only if VALKEY_URL is set)
 	await initValkey();
 	startOpenSearchHeartbeat();
 	// Verification renewals: keep badges in sync with subscription validity.

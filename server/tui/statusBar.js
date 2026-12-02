@@ -140,7 +140,9 @@ export class StatusBar extends blessed.box {
 		const mem = this.samples.mem.at(-1) ?? 0;
 		parts.push(tag("#A3E635", `cpu ${cpu.toFixed(0)}%`));
 		parts.push(tag("#34D399", `ram ${mem.toFixed(0)}%`));
-		parts.push(tag("#F472B6", `redis ${s.redis === "connected" ? "● Connected" : s.redis || "?"}`));
+		parts.push(
+			tag("#F472B6", `valkey ${s.redis === "connected" ? "● Connected" : s.redis || "?"}`),
+		);
 		parts.push(tag("#FBBF24", `q ${s.workQ ?? 0}`));
 		parts.push(tag("#38BDF8", `w ${s.workers ?? 0}`));
 		parts.push(tag("#94A3B8", `lat ${fmtLatency(s.avgLatency)}`));
