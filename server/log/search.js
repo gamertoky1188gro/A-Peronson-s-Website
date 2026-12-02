@@ -4,7 +4,7 @@ const KEYWORD_RE =
 
 const LEVEL_WORDS = /^(error|err|warn|warning|info|debug|critical|success|fatal|ok)$/;
 const CATEGORY_WORDS =
-	/^(requests?|redis|prisma|syslog|worker|workers|assistant|image[-_ ]?queue|audit|analytics|auth|frontend)$/;
+	/^(requests?|redis|valkey|prisma|syslog|worker|workers|assistant|image[-_ ]?queue|audit|analytics|auth|frontend)$/;
 const AGO_RE = /^(\d+)(m|h|d)$/i;
 const FIELD_RE = /^(level|category|user|role|request|path):(.+)$/i;
 const AGO_MS = { m: 60_000, h: 3_600_000, d: 86_400_000 };
@@ -22,7 +22,8 @@ function normalizeCategoryWord(token) {
 		.toLowerCase()
 		.replace(/^requests?$/, "requests")
 		.replace(/^workers?$/, "workers")
-		.replace(/^image[-_ ]?queue$/, "image_queue");
+		.replace(/^image[-_ ]?queue$/, "image_queue")
+		.replace(/^valkey$/, "redis");
 }
 
 // Parse a single query token into the accumulator; returns true if consumed.
@@ -207,7 +208,11 @@ function fieldChecks(state) {
 		checks.push((e) => e.level.toLowerCase() === state.fields.level);
 	}
 	if (state.fields.category) {
-		checks.push((e) => e.category.toLowerCase() === state.fields.category);
+		checks.push(
+			(e) =>
+				e.category.toLowerCase() === state.fields.category ||
+				(state.fields.category === "redis" && e.category.toLowerCase() === "valkey"),
+		);
 	}
 	if (state.fields.path) {
 		checks.push((e) =>

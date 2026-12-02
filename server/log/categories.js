@@ -30,6 +30,7 @@ const PREFIX_RULES = [
 	{ re: /^assistant|openai|opencode|chatgpt|gpt/i, key: "assistant" },
 	{ re: /^image queue|image_queued|img_queue|thumbnail/i, key: "image_queue" },
 	{ re: /^redis|redis_/i, key: "redis" },
+	{ re: /^valkey|valkey_/i, key: "redis" },
 	{ re: /prisma/i, key: "prisma" },
 	{ re: /^syslog/i, key: "syslog" },
 	{ re: /^audit|security|permission|forbidden/i, key: "audit" },
@@ -54,6 +55,9 @@ export function detectCategory(message = "", data = null) {
 		return "prisma";
 	}
 	if (lower.includes("redis")) {
+		return "redis";
+	}
+	if (lower.includes("valkey")) {
 		return "redis";
 	}
 	if (lower.includes("worker")) {
