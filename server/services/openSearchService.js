@@ -1,4 +1,4 @@
-import { logInfo, logWarn } from "../utils/logger.js";
+import { logError, logInfo, logWarn } from "../utils/logger.js";
 import prisma from "../utils/prisma.js";
 import { getAdminConfig } from "./adminConfigService.js";
 import { getBaseCurrency, normalizeMoney } from "./currencyService.js";
@@ -926,14 +926,17 @@ export async function searchOpenSearch({
 		};
 		return { engine: "opensearch", ids, facets, total };
 	} catch (error) {
+		const message = String(error?.message || error);
+		logError("opensearch_search_failed", { index: indexName, error: message });
 		lastStatus = {
 			last_ok_at: lastStatus.last_ok_at,
 			last_error_at: new Date().toISOString(),
-			last_error: error?.message || "opensearch_error",
+			last_error: message,
 		};
 		return {
 			engine: "database",
 			error_code: "opensearch_error",
+			error: message,
 			ids: [],
 			facets: null,
 			total: 0,
