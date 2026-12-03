@@ -25,6 +25,9 @@ services:
         value: "false"
       - key: PNPM_CONFIG_PRODUCTION
         value: "false"
+      # Prisma generate/migrate needs more than Node's default V8 heap.
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=4096
       - key: PORT
         value: "10000"
       # The public base URL of THIS service, used to build the link in the
