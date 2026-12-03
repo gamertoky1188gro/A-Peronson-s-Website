@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 import "dotenv/config";
 import { Client } from "@opensearch-project/opensearch";
+import { PrismaClient } from "@prisma/client";
+import { toProductDocument, toRequirementDocument } from "./opensearch-documents.js";
+
+const prisma = new PrismaClient();
 
 const OPENSEARCH_URL = process.env.OPENSEARCH_URL || "http://localhost:9200";
 const RESET = process.argv.includes("--reset");
@@ -136,55 +140,20 @@ async function run() {
 		await ensureIndex(productsIndex, productMappings());
 		await ensureIndex(requirementsIndex, requirementMappings());
 
-		// sample documents to validate filters (role_seats + team_seats)
-		const products = [
-			{
-				id: "prod-1",
-				title: "5000 Cotton T-Shirts",
-				category: "tshirts",
-				industry: "garments",
-				material: "cotton",
-				team_seats: 10,
-				role_seats: { manager: 2, admin: 1 },
-				price_base_min: 2.5,
-				price_base_max: 3.0,
-				base_currency: "USD",
-				verified: true,
-				org_type: "factory",
-				created_at: new Date().toISOString(),
-			},
-			{
-				id: "prod-2",
-				title: "Handmade Dresses",
-				category: "dresses",
-				industry: "garments",
-				material: "silk",
-				team_seats: 1,
-				role_seats: { manager: 0 },
-				price_base_min: 12.0,
-				price_base_max: 20.0,
-				base_currency: "USD",
-				verified: false,
-				org_type: "factory",
-				created_at: new Date().toISOString(),
-			},
-		];
+		const [productRows, requirementRows] = await Promise.all([
+			prisma.product.findMany({ take: 10000 }),
+			prisma.requirement.findMany({ take: 10000 }),
+		]);
+		const products = productRows.map(toProductDocument);
+		const requirements = requirementRows.map(toRequirementDocument);
 
-		const requirements = [
-			{
-				id: "req-1",
-				title: "Looking for 5000 cotton t-shirts",
-				category: "tshirts",
-				industry: "garments",
-				capacity_min: 5000,
-				price_base_min: 2.0,
-				price_base_max: 3.5,
-				base_currency: "USD",
-				created_at: new Date().toISOString(),
-			},
-		];
+		// Remove the fixture documents from earlier builds so search cannot
+		// report ids that do not exist in Postgres.
+		for (const id of ["prod-1", "prod-2"]) {
+			await client.delete({ index: productsIndex, id }).catch(() => {});
+		}
+		await client.delete({ index: requirementsIndex, id: "req-1" }).catch(() => {});
 
-		// bulk index products
 		const ops = [];
 		for (const p of products) {
 			ops.push({ index: { _index: productsIndex, _id: p.id } });
@@ -202,9 +171,13 @@ async function run() {
 		if (opsReq.length > 0) {
 			await client.bulk({ refresh: true, body: opsReq });
 		}
+		console.log(`Indexed ${products.length} products and ${requirements.length} requirements`);
+		await prisma.$disconnect();
 		process.exit(0);
 	} catch (err) {
 		const message = err?.message || String(err);
+		console.error("ci:reindex failed:", message);
+		await prisma.$disconnect().catch(() => {});
 		if (!STRICT_MODE) {
 			process.exit(0);
 			return;

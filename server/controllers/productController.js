@@ -723,10 +723,10 @@ export async function searchProducts(req, res) {
 		qdrantIds.forEach((id, i) => qdrantScoreMap.set(id, qdrantResult.scores[i]));
 	}
 
-	const combinedIds =
+	let combinedIds =
 		qdrantIds.length > 0 ? [...new Set([...openSearchIds, ...qdrantIds])] : openSearchIds;
-	const combinedIdSet = combinedIds.length > 0 ? new Set(combinedIds) : null;
-	const engine =
+	let combinedIdSet = combinedIds.length > 0 ? new Set(combinedIds) : null;
+	let engine =
 		osEngine === "opensearch" && combinedIdSet
 			? "opensearch"
 			: qdrantResult?.engine === "qdrant"
@@ -831,6 +831,11 @@ export async function searchProducts(req, res) {
 		where,
 		orderBy: { created_at: "desc" },
 	});
+	if (combinedIdSet && !all.some((p) => combinedIdSet.has(String(p.id)))) {
+		combinedIdSet = null;
+		combinedIds.length = 0;
+		engine = "database";
+	}
 	const companyIds = [...new Set(all.map((p) => p.company_id))];
 	const [users, messages, boostMap, orderCertMap] = await Promise.all([
 		companyIds.length > 0 ? prisma.user.findMany({ where: { id: { in: companyIds } } }) : [],
