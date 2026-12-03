@@ -19,6 +19,12 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # pnpm skips devDependencies when NODE_ENV=production, but the build
+      # command needs vite/prisma. Keep devDependencies installed at build time.
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      - key: PNPM_CONFIG_PRODUCTION
+        value: "false"
       - key: PORT
         value: "10000"
       # The public base URL of THIS service, used to build the link in the
