@@ -74,11 +74,13 @@ services:
       - key: AI_HALLUCINATION_THRESHOLD
         value: "0.7"
       - key: OPENSEARCH_URL
-        value: https://gartexhub-oc-shakibul0715-aec3.i.aivencloud.com:443
+        value: https://gartexhub-oc-shakibul0715-aec3.i.aivencloud.com:17598
       - key: OPENSEARCH_USERNAME
-        value: avnadmin
+        sync: false
       - key: OPENSEARCH_PASSWORD
-        value: AVNS_5jxzXb4MdXsXWeUrVsp
+        sync: false
+      - key: OPENSEARCH_REQUIRED
+        value: "true"
       - key: AI_HARAM_ANALYTICS_ENABLED
         value: "false"
       - key: OPENCODE_ENABLED
