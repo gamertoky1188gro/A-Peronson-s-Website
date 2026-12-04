@@ -76,6 +76,10 @@ services:
         value: "tokyintelligentgamer@gmail.com"
       - key: GMAIL_APP_PASSWORD
         value: "pxwfeqrjtxorhsdu"
+      - key: ESIGN_PROVIDER_API_KEY
+        value: "changeme"
+      - key: ESIGN_WEBHOOK_SECRET
+        value: "changeme"
       - key: INVESTIGATION_REPORT_EMAIL_PROVIDER
         value: "gmail"
       - key: AI_HANDOFF_THRESHOLD
@@ -87,7 +91,7 @@ services:
       - key: OPENSEARCH_USERNAME
         sync: false
       - key: OPENSEARCH_PASSWORD
-        sync: false
+        value: "AVNS_5jxzXb4MdXsXWeUrVsp"
       - key: OPENSEARCH_REQUIRED
         value: "true"
       - key: AI_HARAM_ANALYTICS_ENABLED
@@ -106,7 +110,7 @@ services:
       # boot without it (it is in REQUIRED_ENV_VARS) and refuses one shorter
       # than 32 characters, so it must be declared here.
       - key: UPLOADS_SIGNING_SECRET
-        generateValue: true
+        value: "ec8e843215f2f177a346a319fcd26d5479243c1c5bd3253a115b3802e180c224"
       - key: JWT_ISSUER
         value: "gartexhub-api"
       - key: JWT_AUDIENCE

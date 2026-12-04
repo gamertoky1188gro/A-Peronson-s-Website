@@ -42,7 +42,6 @@ __pycache__/
 # npm cache
 npmcache/
 .aider*
-.env
 
 server/tui/ink/.cache/
 server/tui/ink/app.mjs
