@@ -1,17 +1,17 @@
 {
-  "lastUpdated": "2026-11-08T12:30:00+06:00",
-  "lastCheckpoint": "2026-11-08",
-  "totalCommits": 923,
-  "completedCommits": 923,
+  "lastUpdated": "2026-12-13T01:08:22+06:00",
+  "lastCheckpoint": "2026-12-13",
+  "totalCommits": 1100,
+  "completedCommits": 1100,
   "remainingCommits": 0,
   "lastCompleted": {
-    "number": 923,
-    "hash": "46706ff6c362dec948a3d2b10a58f4174a33a19a",
-    "shortHash": "46706ff",
-    "date": "2026-11-08 12:23:09",
-    "message": "ci(wiki): auto-sync docs/ and history/ to the GitHub wiki on push"
+    "number": 1100,
+    "hash": "b08481cb1a5390ec201989ce95f9ee2e5c024d3c",
+    "shortHash": "b08481c",
+    "date": "2026-11-03 15:50:08",
+    "message": "Merge pull request #101 from gamertoky1188gro/fix/client-feedback-2026-11-03"
   },
-  "lastFileCreated": "history/0923_2026-11-08_12-23-09_46706ff_auto-sync-wiki-with-docs-and-history.md",
+  "lastFileCreated": "history/1100_2026-11-03_15-50-08_b08481c_merge-pr-101-client-feedback-fixes-auth-hardening-and-crash-recovery.md",
   "batches": [
     {
       "lastCommit": 731,
@@ -34,7 +34,25 @@
       "completedAt": "2026-11-08T12:30:00Z",
       "count": 29,
       "note": "Backfill 2026-11-08; includes PR #102/#103 merges, production-stability incident fix, mobile sweep, CI/wiki automation"
+    },
+    {
+      "firstCommit": 924,
+      "lastCommit": 1098,
+      "lastHash": "0d4bd8d41d6c61d191da3cd19a601746839d8441",
+      "completedAt": "2026-12-13T01:08:22Z",
+      "count": 175,
+      "note": "Backfill 2026-12-13; wiki automation, assistant model switching/fallback, support two-mode/premium portal phases 1-4, investigation lockdown and workflow hardening, Valkey migration, OpenSearch/render production fixes, pull reconciliation + trailing-dot rename. Numbering continues the documented sequence: 1100 git commits vs 1098 documented (2 pre-0924 commits never numbered; 46706ff at git position 925)."
+    },
+    {
+      "firstCommit": 1099,
+      "lastCommit": 1100,
+      "lastHash": "b08481cb1a5390ec201989ce95f9ee2e5c024d3c",
+      "completedAt": "2026-12-13T01:08:22Z",
+      "count": 2,
+      "note": "Numbering-gap fix 2026-12-13: backfilled the only 2 git commits with no history file (7e822df Aug history-publication, b08481c PR #101 merge) as 1099-1100 in documentation order (0732 precedent, no renumbering); corrected 0139/0463 filename abbreviations and 0642 stale pre-rewrite hash/parent/date. Result: 1100 git commits == 1100 documented, hashes bijective."
     }
   ],
-  "unresolvedIssues": []
+  "unresolvedIssues": [
+    "Commit 1095 (d63f99a) recommitted .env and literal secrets in render.yaml; values intentionally not reproduced in history docs. Rotation recommended."
+  ]
 }
