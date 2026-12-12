@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { getAdminSupportModels, putAdminSupportModels } from "../controllers/adminSupportModelController.js";
+import {
+	getAdminSupportModels,
+	putAdminSupportModels,
+} from "../controllers/adminSupportModelController.js";
 import { allowRoles, requireAuth } from "../middleware/auth.js";
 
 const router = Router();

@@ -1,6 +1,6 @@
 import { validateToken } from "../services/supportTokenService.js";
-import { sanitizeString } from "../utils/validators.js";
 import { handleControllerError } from "../utils/permissions.js";
+import { sanitizeString } from "../utils/validators.js";
 
 export async function validateSupportToken(req, res) {
 	try {

@@ -1,7 +1,6 @@
-import { listTokens, issueToken, revokeToken } from "../services/supportTokenService.js";
+import { issueToken, listTokens, revokeToken } from "../services/supportTokenService.js";
+import { canManageMembers, deny, handleControllerError } from "../utils/permissions.js";
 import { sanitizeString } from "../utils/validators.js";
-import { deny, handleControllerError } from "../utils/permissions.js";
-import { canManageMembers } from "../utils/permissions.js";
 
 export async function listSupportTokensHandler(req, res) {
 	if (!canManageMembers(req.user)) return deny(res);
@@ -18,7 +17,7 @@ export async function issueSupportTokenHandler(req, res) {
 		const buyerId = sanitizeString(String(req.body?.buyerUserId || req.body?.buyer_id || ""), 120);
 		const label = sanitizeString(String(req.body?.label || ""), 120);
 		const expiresAt = req.body?.expiresAt ? new Date(req.body.expiresAt) : null;
-		if (!buyerId || !label) {
+		if (!(buyerId && label)) {
 			return res.status(400).json({ error: "buyerUserId and label are required" });
 		}
 		if (expiresAt && Number.isNaN(expiresAt.getTime())) {

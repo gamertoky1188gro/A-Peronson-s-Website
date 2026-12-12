@@ -1,8 +1,10 @@
 import { DEFAULT_MODEL_CHAIN } from "./modelChain.js";
 
 const FORBIDDEN = new Set(["iceman-free"]);
-const okId = (id) => typeof id === "string" && (id.endsWith("-free") || id === "big-pickle") && !FORBIDDEN.has(id);
-const offerSet = (available) => new Set((available || []).map((m) => (typeof m === "string" ? m : m?.id)));
+const okId = (id) =>
+	typeof id === "string" && (id.endsWith("-free") || id === "big-pickle") && !FORBIDDEN.has(id);
+const offerSet = (available) =>
+	new Set((available || []).map((m) => (typeof m === "string" ? m : m?.id)));
 
 /**
  * The case model to actually use, or null when the buyer's pick is not usable.
@@ -16,7 +18,7 @@ export function effectiveCaseModelId({
 		return null;
 	}
 	const id = typeof caseModelId === "string" ? caseModelId.trim() : "";
-	if (!id || !okId(id) || !(Array.isArray(allowed) ? allowed : []).includes(id)) {
+	if (!(id && okId(id) && (Array.isArray(allowed) ? allowed : []).includes(id))) {
 		return null;
 	}
 	return id;
@@ -28,11 +30,16 @@ export function computeCaseModelOrder({ caseModelId = null, allowed = [], availa
 	const offeredAllowed = allowedClean.filter((id) => offered.has(id));
 	const order = [];
 	const push = (id) => {
-		if (!order.some((m) => m.id === id) && !FORBIDDEN.has(id)) {
+		if (!(order.some((m) => m.id === id) || FORBIDDEN.has(id))) {
 			order.push({ id, providerID: "opencode" });
 		}
 	};
-	if (caseModelId && okId(caseModelId) && allowedClean.includes(caseModelId) && offered.has(caseModelId)) {
+	if (
+		caseModelId &&
+		okId(caseModelId) &&
+		allowedClean.includes(caseModelId) &&
+		offered.has(caseModelId)
+	) {
 		push(caseModelId);
 	}
 	for (const id of offeredAllowed) push(id);

@@ -1,10 +1,17 @@
 import { requestLogWriter } from "../log/requestLogWriter.js";
 
 const MAX_BODY_BYTES = 1024 * 100;
-const SENSITIVE_HEADERS = new Set(["authorization", "cookie", "set-cookie", "x-api-key", "x-support-token"]);
+const SENSITIVE_HEADERS = new Set([
+	"authorization",
+	"cookie",
+	"set-cookie",
+	"x-api-key",
+	"x-support-token",
+]);
 
-const SENSITIVE_VALUE = /^gtk_sup_/;
-const SENSITIVE_KEY = /password|token|secret|refresh|authorization|api_?key|private_?key|credential|code/i;
+const SENSITIVE_VALUE = /^gtk_sup_/u;
+const SENSITIVE_KEY =
+	/password|token|secret|refresh|authorization|api_?key|private_?key|credential|code/iu;
 
 function redactBodyValue(value, depth = 0) {
 	if (depth > 6 || value === null || value === undefined) return value;
@@ -23,7 +30,7 @@ function redactBodyValue(value, depth = 0) {
 function redactRawBody(raw) {
 	const trimmed = String(raw || "").trim();
 	// application/x-www-form-urlencoded: redact values of sensitive keys
-	if (/^[a-zA-Z0-9_.-]+=[^&]*(&|$)/.test(trimmed)) {
+	if (/^[a-zA-Z0-9_.-]+=[^&]*(&|$)/u.test(trimmed)) {
 		return trimmed
 			.split("&")
 			.map((pair) => {
@@ -90,7 +97,7 @@ function getClientIp(req) {
 	return req.socket?.remoteAddress || req.ip || "unknown";
 }
 
-export { redactBodyValue, pathOnly, redactRawBody };
+export { pathOnly, redactBodyValue, redactRawBody };
 
 export function requestCapture() {
 	return (req, res, next) => {
@@ -106,7 +113,7 @@ export function requestCapture() {
 		let bodyTruncated = false;
 		const origPush = req.push.bind(req);
 
-		req.push = function (chunk, encoding) {
+		req.push = (chunk, encoding) => {
 			if (chunk && !bodyTruncated) {
 				if (Buffer.isBuffer(chunk)) {
 					bodyBytes += chunk.length;
