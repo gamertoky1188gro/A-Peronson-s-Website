@@ -27,7 +27,7 @@ Original commit message: “meow”.
 | `more conv/WhatsApp Chat with Shakibul hasan Shaun/WhatsApp Chat with Shakibul hasan Shaun.txt` | Added | 1995 | 0 | +1995/-0 |
 | `more conv/WhatsApp Chat with GarTexHub B2B Marketplace/WhatsApp Chat with GarTexHub B2B Marketplace.txt` | Added | 961 | 0 | +961/-0 |
 | `more conv/WhatsApp Chat with Shakibul hasan Shaun/WhatsApp Chat with Only for answering large, structured questions..txt` | Added | 302 | 0 | +302/-0 |
-| `more conv/WhatsApp Chat with Only for answering large, structured questions./WhatsApp Chat with Only for answering large, structured questions..txt` | Added | 71 | 0 | +71/-0 |
+| `more conv/WhatsApp Chat with Only for answering large, structured questions/WhatsApp Chat with Only for answering large, structured questions..txt` | Added | 71 | 0 | +71/-0 |
 | `more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260920-WA0003.jpg` | Added | - | - | binary |
 | `more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260924-WA0007.jpg` | Added | - | - | binary |
 | `more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260924-WA0008.jpg` | Added | - | - | binary |
@@ -71,7 +71,7 @@ Original commit message: “meow”.
 - **`more conv/WhatsApp Chat with Shakibul hasan Shaun/WhatsApp Chat with Shakibul hasan Shaun.txt`** — added client evidence (read-only). +1995/-0 lines.
 - **`more conv/WhatsApp Chat with GarTexHub B2B Marketplace/WhatsApp Chat with GarTexHub B2B Marketplace.txt`** — added client evidence (read-only). +961/-0 lines.
 - **`more conv/WhatsApp Chat with Shakibul hasan Shaun/WhatsApp Chat with Only for answering large, structured questions..txt`** — added client evidence (read-only). +302/-0 lines.
-- **`more conv/WhatsApp Chat with Only for answering large, structured questions./WhatsApp Chat with Only for answering large, structured questions..txt`** — added client evidence (read-only). +71/-0 lines.
+- **`more conv/WhatsApp Chat with Only for answering large, structured questions/WhatsApp Chat with Only for answering large, structured questions..txt`** — added client evidence (read-only). +71/-0 lines.
 - **`more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260920-WA0003.jpg`** — added client evidence (read-only). binary content (not diffable).
 - **`more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260924-WA0007.jpg`** — added client evidence (read-only). binary content (not diffable).
 - **`more conv/WhatsApp Chat with GarTexHub B2B Marketplace/IMG-20260924-WA0008.jpg`** — added client evidence (read-only). binary content (not diffable).
