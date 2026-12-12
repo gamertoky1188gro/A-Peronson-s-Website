@@ -26,7 +26,7 @@ export default function MasonryGrid({
 	if (reduceMotion) {
 		return (
 			<div
-				className={className}
+				class={className}
 				style={{
 					columns: columns,
 					columnGap: `${gap * 0.25}rem`,
@@ -43,7 +43,7 @@ export default function MasonryGrid({
 
 	return (
 		<div
-			className={className}
+			class={className}
 			style={{
 				columns: columns,
 				columnGap: `${gap * 0.25}rem`,

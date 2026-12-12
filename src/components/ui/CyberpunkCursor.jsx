@@ -607,11 +607,11 @@ export default function CyberpunkCursor() {
 				<>
 					<canvas id="cp-canvas" ref={canvasRef} />
 
-					<div ref={glowRef} className="cp-glow" />
-					<div ref={ringRef} className="cp-ring" />
-					<div ref={coreRef} className="cp-core" />
-					<div ref={spinnerRef} className="cp-spinner" />
-					<div ref={dotRef} className="cp-dot" />
+					<div ref={glowRef} class="cp-glow" />
+					<div ref={ringRef} class="cp-ring" />
+					<div ref={coreRef} class="cp-core" />
+					<div ref={spinnerRef} class="cp-spinner" />
+					<div ref={dotRef} class="cp-dot" />
 				</>
 			)}
 		</>

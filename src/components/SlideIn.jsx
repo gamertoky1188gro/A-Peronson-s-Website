@@ -21,7 +21,7 @@ export default function SlideIn({
 	if (reduceMotion) {
 		const Tag = as;
 		return (
-			<Tag className={className} {...rest}>
+			<Tag class={className} {...rest}>
 				{children}
 			</Tag>
 		);
@@ -32,7 +32,7 @@ export default function SlideIn({
 
 	return (
 		<MotionTag
-			className={className}
+			class={className}
 			initial={{ opacity: 0, x: offset.x, y: offset.y }}
 			whileInView={{ opacity: 1, x: 0, y: 0 }}
 			viewport={{ once: true, margin: "-40px" }}

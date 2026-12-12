@@ -18,7 +18,7 @@ function CardStackItem({ child, scrollYProgress, index, count, overlap }) {
 	const opacity = useTransform(scrollYProgress, [progress * 0.2, progress * 0.5], [0.6, 1]);
 	const scale = useTransform(scrollYProgress, [progress * 0.2, progress * 0.5], [0.92, 1]);
 	return (
-		<motion.div style={{ y, opacity, scale, zIndex: count - index }} className="relative">
+		<motion.div style={{ y, opacity, scale, zIndex: count - index }} class="relative">
 			{child}
 		</motion.div>
 	);
@@ -43,13 +43,13 @@ export default function CardStack({ children, className = "", stackDistance = 80
 	});
 
 	if (reduceMotion) {
-		return <div className={className}>{children}</div>;
+		return <div class={className}>{children}</div>;
 	}
 
 	const count = Array.isArray(children) ? children.length : 1;
 
 	return (
-		<div ref={ref} className={`relative ${className}`}>
+		<div ref={ref} class={`relative ${className}`}>
 			{Array.isArray(children)
 				? children.map((child, i) => (
 						<CardStackItem

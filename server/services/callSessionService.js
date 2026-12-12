@@ -460,7 +460,7 @@ export async function hasCompletedCallByMatch(matchId, userId) {
 }
 
 export async function hasCompletedCallBetweenUsers(userAId, userBId) {
-	if (!userAId || !userBId) return false;
+	if (!(userAId && userBId)) return false;
 	const calls = await prisma.callSession.findMany({
 		where: {
 			status: CALL_STATUS.COMPLETED,

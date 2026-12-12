@@ -8,7 +8,7 @@ export default function CodeBlock({ className, children, ...props }) {
 
 	if (!language) {
 		return (
-			<code className={className} {...props}>
+			<code class={className} {...props}>
 				{children}
 			</code>
 		);

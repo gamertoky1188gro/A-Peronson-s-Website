@@ -9,7 +9,7 @@ export default function BackButton({
 			type="button"
 			onClick={onClick}
 			disabled={disabled}
-			className={[
+			class={[
 				"inline-flex items-center gap-2 font-semibold focus:outline-none",
 				"rounded-xl px-3 py-2 transition disabled:opacity-60",
 				className,
@@ -21,7 +21,7 @@ export default function BackButton({
 				viewBox="0 0 24 24"
 				fill="none"
 				aria-hidden={true}
-				className="shrink-0"
+				class="shrink-0"
 			>
 				<path
 					d="M15 18l-6-6 6-6"

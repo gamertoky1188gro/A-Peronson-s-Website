@@ -79,7 +79,7 @@ export default function NeonAtom({
 
 	return (
 		<div
-			className={`flex flex-col items-center justify-center gap-3 overflow-hidden ${
+			class={`flex flex-col items-center justify-center gap-3 overflow-hidden ${
 				fill
 					? "min-h-screen w-full bg-[#050212] bg-[radial-gradient(circle_at_center,#150833_0%,#050212_60%)]"
 					: ""
@@ -102,7 +102,7 @@ export default function NeonAtom({
         @keyframes na-particle3 { 0% { transform: rotateZ(-100deg) rotateX(-60deg) rotateY(60deg); } 100% { transform: rotateZ(-460deg) rotateX(-60deg) rotateY(60deg); } }
       `}</style>
 			<div
-				className="relative"
+				class="relative"
 				style={{
 					width: s,
 					height: s,
@@ -112,7 +112,7 @@ export default function NeonAtom({
 				}}
 			>
 				<div
-					className="absolute inset-0 m-auto rounded-full z-10"
+					class="absolute inset-0 m-auto rounded-full z-10"
 					style={{
 						width: coreSize,
 						height: coreSize,
@@ -124,7 +124,7 @@ export default function NeonAtom({
 				{rings.map((ring, i) => (
 					<div
 						key={i}
-						className="absolute inset-0 m-auto rounded-full border border-white/5"
+						class="absolute inset-0 m-auto rounded-full border border-white/5"
 						style={{
 							width: orbitSize,
 							height: orbitSize,
@@ -136,7 +136,7 @@ export default function NeonAtom({
 						}}
 					>
 						<div
-							className="absolute rounded-full z-20"
+							class="absolute rounded-full z-20"
 							style={{
 								top: -particleSize / 2,
 								left: 0,
@@ -155,7 +155,7 @@ export default function NeonAtom({
 				))}
 			</div>
 			{text && (
-				<span className="text-sm text-gray-400 animate-pulse tracking-wider uppercase">{text}</span>
+				<span class="text-sm text-gray-400 animate-pulse tracking-wider uppercase">{text}</span>
 			)}
 			{slowNotice}
 		</div>
