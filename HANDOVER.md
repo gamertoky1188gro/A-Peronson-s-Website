@@ -29,7 +29,7 @@ Key runtime scripts are in §4. `allowScripts` in `package.json` allowlists inst
 | Path | Responsibility |
 |---|---|
 | `src/` (375 files) | React SPA. `src/main.jsx` entry, `src/App.jsx` router + role gates, `src/pages/` (incl. `admin/sections/`), `src/components/` (incl. `support/`, `chat/`, `feed/`, `ui/`), `src/lib/` (auth, logger, realtime clients, ThemeProvider, route health), `src/store/` (Redux: `themeSlice`, `configSlice`, `toastSlice`, `userSlice`), `src/hooks/`, `src/theme/themes/*.css` (12 generated themes), `src/sw.js` (service worker), `src/tailwind.css` (Tailwind v4 `@theme`) |
-| `server/` (587 files incl. uploads/logs) | Express API + WS + workers. Entry `server/server.js` (~1,400 lines: boot, middleware, 63 mounts, WS, intervals/workers). `server/routes/` 65 routers, `server/controllers/`, `server/services/` 113 services, `server/middleware/` (auth, ratelimit, security, capture), `server/utils/` (prisma, localStore, logger, valkey, corsPolicy, gatedStaticGuard…), `server/log/` (log hub/transport/search), `server/tui/` (blessed + Ink dashboards), `server/realtime/` (`realtimeBus.js`), `server/workers/` (case retention, lead reminders), `server/uploads/` (runtime files, see §5) |
+| `server/` (587 files incl. uploads/logs) | Express API + WS + workers. Entry `server/server.js` (~1,400 lines: boot, middleware, 63 mounts, WS, intervals/workers). `server/routes/` 63 routers, `server/controllers/`, `server/services/` 113 services, `server/middleware/` (auth, ratelimit, security, capture), `server/utils/` (prisma, localStore, logger, valkey, corsPolicy, gatedStaticGuard…), `server/log/` (log hub/transport/search), `server/tui/` (blessed + Ink dashboards), `server/realtime/` (`realtimeBus.js`), `server/workers/` (case retention, lead reminders), `server/uploads/` (runtime files, see §5) |
 | `shared/` (9 files) | Code shared by client+server: `dealLifecycle.js`, `workflowLifecycle.js`, `requirementValidation.js`, `event-taxonomy.json`, `assistant/faqEngine.js`, `config/{boostPricing,geo,passwordPolicy,platformTaxonomy}.js` |
 | `prisma/` | `schema.prisma` (104 models), `migrations/` (28 migrations), `migrations_hypercache_draft.sql` (draft, **not** an applied migration). No seed file — backfills live in `scripts/db/`. |
 | `public/` | Static assets copied to `dist/`: favicons, `manifest.json`, `robots.txt`, `sitemap.xml`, `pages.xml`, `og-image.png`, screenshots, Google site-verification HTML |
@@ -165,7 +165,7 @@ Entry: `server/server.js` — `validateRequiredEnvVars()` → Express app (Helme
 
 **Mounted API prefixes (63 `app.use` mounts in `server/server.js`):**
 
-`/api/files`→fileAccessRoutes · `/api`→requestStatsMiddleware · `/api`→diagnosticsRoutes (health/uptime/diagnostics) · `/api/auth`, `/api/users`, `/api/requirements`, `/api/documents`, `/api/verification`, `/api/subscriptions`, `/api/admin` (×3: admin, adminConfig, uploads) · `/api/feed`, `/api/link-preview`, `/api/products`, `/api/onboarding`, `/api/assistant`, `/api/conversations`, `/api/messages`, `/api/analytics`, `/api/events`, `/api/leads`, `/api/system`, `/api/notifications`, `/api/join-requests`, `/api/social`, `/api/sync`, `/api/search`, `/api/qdrant`, `/api/presets`, `/api/partners`, `/api/agents/subids`, `/api/calls`, `/api/org` (+ nested `orgOperationsRoutes` at `/operations` and `/ops`), `/api/members`, `/api/ratings`, `/api/presence`, `/api/profiles`, `/api/chatbot`, `/api/wallet`, `/api/boosts`, `/api/geo`, `/api/industry`, `/api/payment-proofs`, `/api/coupons`, `/api/support/cases`, `/api/support/token`, `/api/admin/support-tokens`, `/api/admin/support-models`, `/api/support`, `/api/code-investigation`, `/api/reports`, `/api/certifications`, `/api/crm`, `/api/ai`, `/api/deal-journeys`, `/api/workflow`, `/api/infra`, `/api/network`, `/api/exports`, `/api/logs` (ingestion), `/log-viewer`→log viewer router, `/api/dev`. `seoRoutes` mounted prefix-less. **All 65 files in `server/routes/` are mounted** (verified) — there are no orphan routers.
+`/api/files`→fileAccessRoutes · `/api`→requestStatsMiddleware · `/api`→diagnosticsRoutes (health/uptime/diagnostics) · `/api/auth`, `/api/users`, `/api/requirements`, `/api/documents`, `/api/verification`, `/api/subscriptions`, `/api/admin` (×3: admin, adminConfig, uploads) · `/api/feed`, `/api/link-preview`, `/api/products`, `/api/onboarding`, `/api/assistant`, `/api/conversations`, `/api/messages`, `/api/analytics`, `/api/events`, `/api/leads`, `/api/system`, `/api/notifications`, `/api/join-requests`, `/api/social`, `/api/sync`, `/api/search`, `/api/qdrant`, `/api/presets`, `/api/partners`, `/api/agents/subids`, `/api/calls`, `/api/org` (+ nested `orgOperationsRoutes` at `/operations` and `/ops`), `/api/members`, `/api/ratings`, `/api/presence`, `/api/profiles`, `/api/chatbot`, `/api/wallet`, `/api/boosts`, `/api/geo`, `/api/industry`, `/api/payment-proofs`, `/api/coupons`, `/api/support/cases`, `/api/support/token`, `/api/admin/support-tokens`, `/api/admin/support-models`, `/api/support`, `/api/code-investigation`, `/api/reports`, `/api/certifications`, `/api/crm`, `/api/ai`, `/api/deal-journeys`, `/api/workflow`, `/api/infra`, `/api/network`, `/api/exports`, `/api/logs` (ingestion), `/log-viewer`→log viewer router, `/api/dev`. `seoRoutes` mounted prefix-less. **All 63 files in `server/routes/` are mounted** (verified) — there are no orphan routers.
 
 **Real-time:**
 
@@ -247,6 +247,135 @@ Read this first:
 - **Lock Scope Before Coding:** Do not implement major changes from voice notes or casual chat without writing down the exact rule and getting a clear "Yes/OK" first.
 - **Maintain Your Own Decision Log:** Because the client will not maintain a tracker himself, log every approved change with its date so you have proof when requirements conflict later.
 - **Define "Done" Per Release:** Separate critical bug fixes from new feature ideas; otherwise, the project will stay in an endless `develop → bug fix → new requirement` loop.
+
+---
+
+## 12. Complete Project & Technical Structure (Root → Level 2 → Level 3)
+
+Verified against the working tree at `c4b73954` (directory counts exclude `node_modules/`, `.git/`, `dist/`). Junk/generated trees are called out explicitly so audits don't chase them.
+
+```
+/ (Root)
+├── package.json                  # Single ESM manifest (pnpm@9.15.9 via packageManager; Node 22 recommended — several deps require ≥22)
+├── pnpm-lock.yaml                # Primary lockfile (Render builds with --frozen-lockfile)
+├── package-lock.json             # Legacy npm lockfile also present — do not mix pnpm/npm installs
+├── pnpm-workspace.yaml           # Workspace declaration
+├── vite.config.js                # Vite 6.3 + Tailwind v4 + PWA (shell-only precache) + dev proxy (/api, /uploads, /ws → :4000) + themeCssMapPlugin; base from VITE_BASE_URL (must stay absolute)
+├── biome.json                    # Biome 2.6.3 lint/format rules (schema 2.6.3 — local biome must match)
+├── render.yaml                   # Render free-tier web service blueprint (build: pnpm install --frozen-lockfile && vite build && prisma migrate deploy && db:generate && ci:reindex; start: pnpm run start:prod; healthCheckPath /health)
+├── docker-compose.yml            # Local optional services: ollama, qdrant, opensearch, valkey
+├── Dockerfile / .dockerignore    # Container build (not the Render path)
+├── index.html                    # SPA entry: inline theme bootstrap, SEO/OpenGraph/PWA tags, Google verification
+├── .env.example                  # Env template (181 keys; ~60 code-read vars missing — see §3 audit)
+├── .env                          # ⚠️ Currently TRACKED (recommitted in 1095) — untrack & rotate secrets (§10.4)
+├── .gitignore / .gitattributes / .gitmodules / .lfsconfig / .prettierignore
+├── _config.yml                   # Jekyll (GitHub Pages): excludes only history/
+├── AGENTS.md                     # Numbered engineering gotchas log (§§1–35) — read before touching fragile areas
+├── Claude.md                     # Client-decision notes (Bengali/English, from WhatsApp evidence)
+├── CODEBASE.md / README.md       # Generated codebase overview / project README (GitHub-flavored showcase)
+├── HANDOVER.md                   # This document
+├── AUDIT-REPORT.md / GARTEXHUB-B2B-MARKETPLACE-AUDIT.md   # Audit reports
+├── tailwind.config.js / jest.config.cjs / playwright.config.ts / babel.config.cjs / eslint.config.js / allurerc*.mjs
+├── rainmeter-plan.md / rainmeter-setup-tasks.md           # Owner's Rainmeter planning docs (added in 1096)
+├── server.log / server.err.log   # Local runtime log leftovers (not source)
+├── {}                            # Zero-purpose empty-name file committed in 0646 — delete when convenient
+├── file_counts_per_commit.txt / session-ses_f4fa.md       # Leftover analysis/session artifacts
+│
+├── .husky/
+│   └── pre-commit                # Biome (staged) → npm test → npm run build; needs core.hooksPath=.husky on fresh clones
+├── .github/workflows/ (5)        # ci.yml · nodejs-tests.yml (Node 20 + 22.x) · opensearch-ci.yml · snake.yml · wiki-sync.yml
+├── .opencode/
+│   ├── opencode.json             # $schema only — NEVER add default_agent/permissions here (AGENTS.md §23)
+│   ├── opencode.mcp.optional.json# Opt-in MCP servers with {env:…} interpolation (investigation only)
+│   ├── agents/                   # investigator.md (read-only shell allowlist) · assistant.md
+│   └── plugins/gartexhub-support/index.mjs
+│
+├── src/                          # React 19 SPA (375 files)
+│   ├── main.jsx                  # Entry
+│   ├── App.jsx                   # Router v7: 52 routes, ProtectedRoute + role constants, lazy safeLazy chunks
+│   ├── tailwind.css              # Tailwind v4 @theme tokens
+│   ├── sw.js                     # Workbox service worker (shell precache + runtime cache, HyperCache offline)
+│   ├── pages/
+│   │   ├── *.jsx                 # TexHub, Pricing, About, Terms, Privacy, HelpCenter, AccessDenied, NotFound,
+│   │   │                         # MainFeed, SearchResults, BuyerProfile, FactoryProfile, BuyingHouseProfile,
+│   │   │                         # ProfilePage, ChatInterface, CallInterface, ContractVault, NotificationsCenter,
+│   │   │                         # VerificationPage, PartnerNetwork, ProductManagement, BuyerRequestManagement,
+│   │   │                         # MemberManagement, OwnerDashboard, AgentDashboard, Insights, AdminPanel(.helpers/.utils),
+│   │   │                         # AdminGovernance, FeedManagement, OrderManagement, RatingFeedback, Settings,
+│   │   │                         # SharedPost, FeedbackPage, IndustryPage, JoinRequestPage, BoostDetailsPage, TaskTracker
+│   │   ├── admin/sections/       # 12 AdminPanel sections (AI, CMS, Config, Finance, Home, Infra, MediaReview,
+│   │   │                         # Network, Platform, Security, Server, FileExplorer) + caseTabs/ + shared/
+│   │   ├── auth/ (5)             # Login, Signup, SignupUltra, ForgotPassword (also serves /reset-password), OnboardingPage
+│   │   ├── chat/ (6)             # ChatSidebar, MessageArea, RightPanel, ThreadList, GrantTransferModal, chatUtils
+│   │   └── support/ (4)          # SupportLanding, SupportWorkspace, SupportReportPreview, SupportSubmitted
+│   ├── components/
+│   │   ├── ui/ (21)              # BackButton, BotLogo, NeonAtom, CyberpunkCursor, NavDropdown, SpotlightCard, …
+│   │   ├── support/ (16)         # Support portal components (CaseShell, Composer, EvidenceViewerModal, …)
+│   │   ├── feed/ (4) · chat/ (4) · profile/ (2) · analytics/ (2) · admin/ (2) · leads/ (1) · products/ (1)
+│   │   └── *.jsx                 # NavBar, Footer, FloatingAssistant, OfflineBanner, ErrorBoundary, motion/scroll utilities
+│   ├── lib/ (27)                 # auth.js (apiRequest/JWT/refresh), ThemeProvider.jsx, logger.js, signedFile.js,
+│   │                           # routeHealthCheck.js, routes.js, constants.js, validation.js, *Realtime.js (case/feed/notifications),
+│   │                           # secureStorage.js, upload.js, usePageMeta.js, events.js, leadSource.js, cn.js, css helpers
+│   ├── store/ (5)                # Redux Toolkit: index.js, themeSlice, configSlice, toastSlice, userSlice
+│   ├── hooks/ (12)               # useSecureUser, useSupportCase, useSignedSrc, useAdminConfig, useAnalyticsDashboard, …
+│   └── theme/
+│       ├── themes/               # 12 generated theme CSS + registry.js/themes.ts/tokens.json
+│       └── loadThemeStyles.js, themeParser.js, theme-utils.ts, page-wash.css, env-bg.css, THEME.md
+│
+├── server/                       # Express 5 API + WS + workers (587 files incl. uploads/logs)
+│   ├── server.js                 # Entry (~1,400 lines): Helmet/CORS, 63 mounts, WS upgrade router, workers/intervals
+│   ├── routes/ (63 routers)      # All mounted (auth…dev); orgOperationsRoutes nested under /api/org, seoRoutes prefix-less
+│   ├── controllers/ (70 files)   # Thin HTTP handlers (*Controller.js)
+│   ├── services/ (134 files)     # 113 top-level + investigation/ (15: opencodeRuntime, modelChain/Catalog, delivery,
+│   │                           # redaction, classification, findings, quality, report, activityLabel, agents, runtimeConfig…)
+│   ├── middleware/ (12)          # auth, supportToken, rateLimiter, requestCapture, requestLogger, errorHandler,
+│   │                           # adminSecurity, adminStepUp, adminDualConfirm, adminAudit, entitlements, validateSearchFilters
+│   ├── utils/ (29)               # prisma, localStore (AppState), db, valkey, corsPolicy, gatedStaticGuard,
+│   │                           # signedFileUrl, logger, crashReporter, memoryBudget, appStateCache, validators, permissions
+│   ├── seo/botMeta.js            # Crawler/SEO metadata + routes (sitemap/robots helpers)
+│   ├── realtime/realtimeBus.js   # EventEmitter fan-out (notifications, feed, case events) for WS/SSE
+│   ├── log/ (13)                 # logHub (50k ring), transport (/ws/logs + REST), search DSL, burst, parsers, format, levels/categories, file writers
+│   ├── tui/ (24)                 # Blessed dashboard (app.js + 20 widgets) + ink/ (app.jsx + index.js loader; app.mjs regenerated at runtime)
+│   ├── workers/ (3)              # caseRetentionWorker, joinRequestReminderWorker, leadRemindersWorker
+│   ├── config/ (1) · schemas/ (1) · evals/ (3) · backups/ (2) · ssl/ (2)
+│   ├── database/admin_audit.json # Legacy JSON audit seed/artifact
+│   └── uploads/ (224 files)      # Runtime uploads — EPHEMERAL on Render free tier (§5)
+│       ├── chat/, feed/, profile/, support/   # Public static prefixes
+│       └── contracts/, calls/, search/         # Private prefixes (HMAC signed URLs only)
+│
+├── shared/ (9 files)
+│   ├── dealLifecycle.js · workflowLifecycle.js · requirementValidation.js · event-taxonomy.json
+│   ├── assistant/faqEngine.js
+│   └── config/                   # boostPricing.js · geo.js · passwordPolicy.js · platformTaxonomy.js
+│
+├── prisma/
+│   ├── schema.prisma             # PostgreSQL schema (104 models, 0 enums — string statuses)
+│   ├── migrations/               # 28 applied migrations
+│   └── migrations_hypercache_draft.sql  # Unapplied draft — do not assume active
+│
+├── public/ (24)                  # Copied to dist/: favicons, brand/(6), fonts/(1), manifest.json, robots.txt,
+│                                 # sitemap.xml, pages.xml, og-image.png, screenshots, google…html verification
+├── scripts/ (35)
+│   ├── ci/ (3)                   # reindex-opensearch.mjs · smoke-search.mjs · (+1)
+│   ├── db/ (6)                   # create-owner-admin.mjs · backfill-*.mjs · migrate-support-attachments.mjs
+│   ├── docs/ (1)                 # generate-reference.mjs
+│   ├── perf/ (2)                 # lab-benchmark / serve-dist helpers
+│   └── *.mjs/*.js/*.html/*.css/*.py/*.sh  # diagnose.mjs · supervise-server.mjs · sync-wiki.mjs · neon-*.mjs/html ·
+│                                 # theme overlay CSS inputs (12) · generate-themes.py · theme_specs.py · verify-precommit-gate.sh
+├── tests/ (132)
+│   ├── unit/ (112)               # Jest unit suites
+│   ├── integration/ (13)         # HTTP/integration incl. investigation-readonly spike (test:spike)
+│   ├── e2e/ (3)                  # Playwright specs
+│   └── setupTests.js · testServer.js · __mocks__/
+├── electron/main.cjs             # Desktop wrapper (built dist/ + API)
+├── PythonAi/                     # HaramDetection YOLO sidecar + venv (23,855 files incl. venv — exclude from audits)
+├── docs/ (321) · atlas/ (26) · brand/ (7) · wiki-assets/ (13) · history/ (1,114: 1,100 commit docs + index/progress/exports)
+├── more conv/ (142) · whatsapp-chats/ (198) · bugs/ (21) · client_forensic_analysis/ (21)   # Client evidence floors — read-only reference; see Claude.md
+├── _GarTexHub_Audit/ (37) · qa-screenshots/ (9) · reports/ (2,317 generated) · test-results/ (4 generated)
+└── codex-transcript-viewer/      # Git submodule (masonc15/codex-transcript-viewer) — empty until init
+```
+
+Corrections to the draft structure this replaces: `OnboardingWizard.jsx` and `SupportReports.jsx` no longer exist (deleted upstream), there is no `MvpDashboard.jsx` or `BrandMark.jsx` (brand marks live in `brand/` + `public/brand/`), `scripts/run.sh`/`seed-admin-config.js` don't exist (see `scripts/db/`), `server/routes/` has **63** routers (all mounted), and server services number 134 files including `investigation/`.
 
 ---
 
