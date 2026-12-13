@@ -242,6 +242,7 @@ Read this first:
 
 ### Working Style & Guardrails for the Next Developer
 
+- **Insist on Proper Documentation First:** Before starting major work, ask the client for formal project documentation (PRD, user flows, wireframes/Figma, and acceptance criteria)—or get written sign-off on a consolidated spec. Without it, you will be forced to guess requirements and get blamed for rework.
 - **Communication:** Expect urgent follow-ups, strong frustration/blunt language (and occasional threats to delete accounts/stop work) when UI bugs appear or replies are delayed, alongside expectations to "finish everything at once."
 - **Lock Scope Before Coding:** Do not implement major changes from voice notes or casual chat without writing down the exact rule and getting a clear "Yes/OK" first.
 - **Maintain Your Own Decision Log:** Because the client will not maintain a tracker himself, log every approved change with its date so you have proof when requirements conflict later.
