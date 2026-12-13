@@ -7,6 +7,23 @@
 
 ---
 
+> **Handover Boundary & Liability Note**
+> Handover generated at commit `c4b73954` on 2026-12-13.
+> Outgoing developer support concludes upon handover;
+> all personal AI subscriptions, local test accounts, and personal keys will be disconnected on **[Date]**.
+
+### Live Test Account Credentials (Redacted/Safe)
+
+No live passwords are stored in this repository (by design). Accounts are created with env-supplied passwords only:
+
+- **Production owner account** — exists in the production database; created via `scripts/db/create-owner-admin.mjs` (`OWNER_EMAIL` default `admin@gmail.com`, `OWNER_NAME` default `Admin`, role `owner`, verified, premium). Password was supplied via `OWNER_PASSWORD` env at creation and is **not recorded anywhere in the repo** — the successor must obtain/rotate it out-of-band at handover.
+- **Local dev admin identity** — `ADMIN_TEST_EMAIL` (placeholder `owner@example.com` in `.env.example`): set it to your own dev account's email; it only labels the default local admin, it grants nothing by itself.
+- **Passkeys** — WebAuthn credentials are per-person/device: the outgoing developer's registered passkeys must be deleted and the successor's registered at handover (Settings → Security).
+- **Automated tests** — Jest suites use synthetic in-code fixtures (no live accounts, no real credentials); safe to run anywhere.
+- **Rotate at handover:** every secret in §3 marked required, plus the credentials exposed by commit 1095 (§10.4) — treat all personal keys of the outgoing developer as disconnected per the boundary note above.
+
+---
+
 ## 1. Project & Tech Stack Overview
 
 Single root `package.json` (`name: gartexhub`, `"type": "module"` — pure ESM, no separate client/server manifests), `packageManager: pnpm@9.15.9`. There is **no `engines` field**; several current dependencies require Node ≥22 (`mermaid@12`, `ink@7`, `commander@15`, `@mermaid-js/parser`, `pdfjs-dist@5.7` needs ≥22.13) — CI test matrix runs Node 20 (with `EBADENGINE` warnings) and 22.x. **Use Node 22.**
