@@ -262,7 +262,38 @@ Read this first:
 
 ---
 
-## 12. Complete Project & Technical Structure (Root → Level 2 → Level 3)
+## 12. Spec Baselines, Unreconciled Conflicts & Confirmed Open Bugs
+
+### Where Requirements & Bug Lists Live
+
+1. **Google Sheets Baseline (verified against code up to `2026-12-04`):**
+   - Covers `BUG-001`–`BUG-038`, `REQ-001`–`REQ-019`, `UIX-001`–`UIX-012`, `QST-001`–`QST-010`, and 14 `CHANGE_HISTORY` rows.
+   - Live sheet: [GarTexHub tracker](https://docs.google.com/spreadsheets/d/16sLM0sC4dgOfINZhEVnQJOKTc5MHGB0EX58vxm9VpG8/edit?gid=679364757#gid=679364757)
+2. **Client's 40-Page / 130-Page PDF (`GarTexHub_Bug_Issue_Feedback_Tracker_AFTER_DIVIDER_UPDATED.pdf`):**
+   - Pages 1–6: Same baseline as Google Sheets.
+   - Pages 7–40: Structured WhatsApp appendix (`BUG-039`–`BUG-064`, `REQ-020`–`REQ-024`, `UIX-013`–`UIX-027`, 37 `CHANGE_HISTORY` rows from Nov 16–18, 2026). **Statuses are `New` / unverified against code.**
+   - Pages 41–130 (130-page PDF only): 171 raw WhatsApp messages (Nov 16 – Dec 12, 2026), 48 embedded screenshot attachments (47 unique JPGs), and 2 embedded profile mockup PDFs (`meow-7.pdf` Buyer mockup, `meow-8.pdf` Buying House mockup).
+3. **Latest Unincorporated Client Decision ("Settings / Owner Dashboard" 10-point consolidation):**
+   - Client sent a 10-point note clarifying: `My Profile` stays at top; `Organization Name` has 90-day lock (re-verify docs if verified); `General Info` must be renamed for Chatbot enable/disable; no separate `Boosts` card (boost via post button); `Branding` purpose must be clarified before keeping; do not duplicate `Team Management` / `Contracts` from Owner Dashboard; rename `Subscription` to `Subscription & Billing`; `Settings` stays at bottom with Theme, Notifications ON/OFF, Security.
+
+### Unreconciled Conflicts to Confirm with Client Before Coding
+
+- **Monetization vs. Permanent Free (`REQ-020`):** Client instructed on Nov 17 to remove all paid gates/subscriptions and make everything (including verification and unlimited products) free forever while keeping the plan list internally. Confirm whether any paid plans remain.
+- **Org Name Rename Lock:** 90 days (Sept 26 / latest Settings note) vs. 30 days (Nov 17 #40).
+- **Support Email Destination:** `gartexhub@gmail.com` vs. `gartexhubsupport@gmail.com`.
+
+### High-Priority Confirmed Open / Reopened Bugs (from `2026-12-04` Code Audit)
+
+- **`BUG-001` (Critical):** `src/pages/BuyingHouseProfile.jsx:937` renders `<User2 />` without importing it → runtime `ReferenceError` crash.
+- **`BUG-002` (Critical):** `src/pages/OrderManagement.jsx:264,279,283` calls `/api/orders` inside `apiRequest()` (producing `/api/api/orders` + double-JSON.stringify), and `server/server.js` has no `/api/orders` mount (though `Order` model exists in Prisma). *(Note: verify if an `/api/orders` mount was added after 12-04.)*
+- **`BUG-003` (High):** `src/pages/ChatInterface.jsx:1472` passes `{ method: "POST", t, body }` instead of `token: t` → 401 Unauthorized on thread grant/transfer.
+- **`BUG-005` (High, Reopened):** `server/services/feedService.js:727` sets `rolePath: "admin"/"owner"` and `src/pages/SearchResults.jsx` links to `/user/:id` & hardcoded `/factory/:id`.
+- **`BUG-006` (High):** `src/pages/FeedManagement.jsx:189-215` attaches `blob:` URLs rejected by `feedPostService.js`.
+- **`BUG-010` (High):** `Settings.jsx` Passkey deletion is client-only (missing `DELETE /auth/passkeys/:id`); member removal in Settings skips password confirmation.
+- **`BUG-011` (High):** `OwnerDashboard.jsx` and `AgentDashboard.jsx` logout buttons call `navigate("/login")` without `clearSession()`.
+- **`BUG-012` / `BUG-014` / `BUG-018` / `BUG-029` / `BUG-037`:** Coupon rule columns dropped; external contact/email exposure in `ProfilePage`/`RatingFeedback`; deprecated 4-step relationship UI & "Unverified" pills still rendered; `FeedItemCard` still shows "View Profile" & universal Boost without 3-dot Edit/Delete; logged-out Dark toggle still visible.
+
+## 13. Complete Project & Technical Structure (Root → Level 2 → Level 3)
 
 Verified against the working tree at `c4b73954` (directory counts exclude `node_modules/`, `.git/`, `dist/`). Junk/generated trees are called out explicitly so audits don't chase them.
 
