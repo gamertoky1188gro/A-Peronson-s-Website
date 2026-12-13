@@ -230,23 +230,35 @@ Read this first:
 ## 11. Client & Collaboration Context (Working with the Product Owner)
 
 - **Client / Product Owner:** Shakibul Hasan Shaun
-- **Primary Channel:** WhatsApp (Bengali/Banglish text, voice notes, screen recordings, and screenshots). He is not comfortable with Git/GitHub or English-only technical documentation.
+- **Primary Channel:** WhatsApp (Bengali/Banglish text, long voice notes, screen-recording videos, and phone screenshots).
+- **Technical Background:** Non-technical; does not use Git/GitHub directly, struggles with English-only technical docs, and tests almost exclusively from an Android mobile browser (`Chrome` on `gartexhub.onrender.com`).
 
-### What Was Tried vs. What Happened
+### What Was Suggested vs. What Actually Happened
 
-1. **No Upfront Client Documentation:** The client never provided standard project documents (no PRD, SRS, Figma/wireframes, user flows, or acceptance criteria). All requirements were delivered informally through scattered WhatsApp messages, voice notes, and ad-hoc videos/screenshots.
-2. **Unprofessional / Ad-Hoc Workflow:** There was no formal discovery phase, milestone sign-off, or structured QA process. Features were requested, modified, and tested on the fly via chat.
-3. **Structured Tracking Attempt:** To stop losing requirements across hundreds of WhatsApp messages, a bilingual (English + Bengali) **6-tab Google Sheets Tracker** (`READ_ME_FIRST`, `BUG_REPORTS`, `FEATURE_REQUESTS`, `UI_UX_FEEDBACK`, `QUESTIONS_SUPPORT`, `CHANGE_HISTORY`) was created with step-by-step mobile/desktop instructions.
-4. **Client Response:** The client declined to fill in, map screenshots, or verify items inside the Google Sheet. Instead, he exported WhatsApp logs through AI tools and sent a **130-page PDF** (`GarTexHub_Bug_Issue_Feedback_Tracker_AFTER_DIVIDER_UPDATED.pdf`) alongside ongoing WhatsApp messages.
-5. **Requirement Churn:** Core product rules were frequently reversed or modified mid-build (e.g., switching between Paid vs. 100% Free verification, changing Org Name lock between 90 days and 30 days, and requesting then cancelling the 4-step Business Relationship flow).
+1. **No Upfront Client Documentation:** The client never provided standard project documents (no PRD, SRS, BRD, Figma/wireframes, user flows, or acceptance criteria). All requirements were delivered informally across scattered WhatsApp messages, multiple WhatsApp groups, voice notes, and ad-hoc videos/screenshots.
+2. **Ad-Hoc / Unprofessional Workflow:** There was no formal discovery phase, milestone sign-off, or structured QA process. Features were requested, reversed, and tested informally in chat.
+3. **Structured Tracking Attempt (Google Sheets):** To prevent requirements and screenshots from getting lost, a bilingual (English + Bengali) **6-tab Google Sheets Tracker** (`READ_ME_FIRST`, `BUG_REPORTS`, `FEATURE_REQUESTS`, `UI_UX_FEEDBACK`, `QUESTIONS_SUPPORT`, `CHANGE_HISTORY`) was created, along with step-by-step mobile/desktop instructions explaining how to edit cells, insert rows, and link screenshots.
+4. **Client Response to Tracking:** The client refused/declined to fill in, map screenshots, or verify items in the Google Sheet (citing free Drive permissions and discomfort with doing it manually). Instead, he ran WhatsApp exports through AI tools and sent a **130-page PDF** (`GarTexHub_Bug_Issue_Feedback_Tracker_AFTER_DIVIDER_UPDATED.pdf`) alongside ongoing WhatsApp messages.
+5. **Requirement Churn & Contradictions:** Core business rules were repeatedly reversed mid-build, creating wasted work and regressions:
+   - *Verification & Pricing:* Switched repeatedly between Paid Verification ($1.99 first month / $6.99 monthly / one-time fee), 2-month free promo coupons, and **100% permanent free access for everything** (`REQ-020`, Nov 17).
+   - *Org Name Lock:* Changed between **90-day lock** (June/Sept + Sept 26 "sitting" notes) and **30-day / 1-month lock** (Nov 17 WhatsApp #40).
+   - *Business Relationship 4-Step Flow:* Requested in June/July, implemented, then cancelled/asked to be removed (July 26 / Sept 12 / Oct 15), though remnants remain in profile UI (`BUG-018`).
+   - *Buyer Request Form:* Requested multi-step → single form → back to multi-step.
+   - *Free Agent Limit:* Changed from 10 agents → 3 agents.
 
-### Working Style & Guardrails for the Next Developer
+### Client Personality & Behavior Patterns
 
-- **Insist on Proper Documentation First:** Before starting major work, ask the client for formal project documentation (PRD, user flows, wireframes/Figma, and acceptance criteria)—or get written sign-off on a consolidated spec. Without it, you will be forced to guess requirements and get blamed for rework.
-- **Communication:** Expect urgent follow-ups, strong frustration/blunt language (and occasional threats to delete accounts/stop work) when UI bugs appear or replies are delayed, alongside expectations to "finish everything at once."
-- **Lock Scope Before Coding:** Do not implement major changes from voice notes or casual chat without writing down the exact rule and getting a clear "Yes/OK" first.
-- **Maintain Your Own Decision Log:** Because the client will not maintain a tracker himself, log every approved change with its date so you have proof when requirements conflict later.
-- **Define "Done" Per Release:** Separate critical bug fixes from new feature ideas; otherwise, the project will stay in an endless `develop → bug fix → new requirement` loop.
+- **Urgency & "All-at-Once" Expectation:** Expects a massive multi-role platform (marketplace + social feed + real-time chat + WebRTC calls + digital contracts + CRM + AI + Admin infra) to behave like Alibaba/LinkedIn/Upwork immediately, and gets frustrated when changes take time.
+- **Emotional / Confrontational Under Stress:** When bugs appear or replies are delayed, he frequently uses blunt/insulting language (e.g., questioning developer competence, claiming nothing works, threatening to delete developer access/history, or saying "stop working"), only to later ask *"Ekhon ki bolen kaj colve?"* (Will work continue?).
+- **Mobile-First Testing:** Because he tests on mobile Android Chrome, any desktop-only polish or hover-based UI immediately causes complaints.
+- **Relies Heavily on AI Second Opinions:** Regularly pastes screenshots, code summaries, or developer messages into ChatGPT/Claude to challenge architectural or UI decisions.
+
+### Mandatory Guardrails for the Next Developer
+
+1. **Insist on Proper Documentation First:** Before starting major work, ask the client for formal project documentation (PRD, user flows, wireframes/Figma, and acceptance criteria)—or get written sign-off on a consolidated spec. Without it, you will be forced to guess requirements and get blamed for rework.
+2. **Lock Scope in Writing Before Coding:** Never implement major changes from voice notes or casual chat without writing back the exact rule (1–2 sentences) and getting an explicit "Yes/OK".
+3. **Maintain Your Own Dated Decision Log:** Since the client will not maintain a tracker himself, record every approved rule with its date so you can prove when a requirement was changed.
+4. **Separate Release Blockers from New Ideas:** Define a strict MVP / Release checklist and finish bugs before accepting new features; otherwise, the project stays in an infinite `develop → bug fix → new requirement` loop.
 
 ---
 
