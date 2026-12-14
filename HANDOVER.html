@@ -1895,6 +1895,7 @@ document.addEventListener("fullscreenchange", () => {
   const fs = document.getElementById("fsBtn");
   if (fs) { fs.textContent = document.fullscreenElement ? "🗗" : "⛶"; fs.title = document.fullscreenElement ? "Exit fullscreen (F)" : "Toggle fullscreen (F)"; }
   resizeScene();
+  if (document.fullscreenElement && camera && controls && camera.position.distanceTo(controls.target) > 300) fitAll();
 });
 
 
@@ -2057,6 +2058,7 @@ function updateNodeLabels() {
   const dist = camera.position.distanceTo(controls.target);
   const farOverview = dist > 200;
   const rect = stage.getBoundingClientRect();
+  const rScreen = Math.max(2, Math.min(14, CONFIG.nodeRadius * (rect.height * 0.5) / Math.max(1, dist * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))));
   const v = new THREE.Vector3();
   const candidates = [];
   for (const c of commits) {
@@ -2084,8 +2086,8 @@ function updateNodeLabels() {
     const label = it.c.title.length > 24 ? it.c.title.slice(0, 22) + "…" : it.c.title;
     const w = Math.min(118, label.length * 5.4 + 16);
     const h = 17;
-    const above = { x: it.sx - w/2 - 5, y: it.sy - 32, w: w + 10, h: h + 4 };
-    const below = { x: it.sx - w/2 - 5, y: it.sy + 13, w: w + 10, h: h + 4 };
+    const above = { x: it.sx - w/2 - 5, y: it.sy - rScreen - 24, w: w + 10, h: h + 4 };
+    const below = { x: it.sx - w/2 - 5, y: it.sy + rScreen + 6, w: w + 10, h: h + 4 };
     if (it.c.id === selectedId || !overlaps(above.x, above.y, w, h)) {
       chosen.push({ ...it, label, rect: above, below: false });
       placed.push(above);
@@ -2101,7 +2103,7 @@ function updateNodeLabels() {
     d.style.display = "block";
     d.style.left = it.sx + "px";
     d.style.top = it.sy + "px";
-    d.style.transform = it.below && it.c.id !== selectedId ? "translate(-50%,60%)" : "translate(-50%,-150%)";
+    d.style.transform = it.below && it.c.id !== selectedId ? `translate(-50%, ${rScreen + 6}px)` : `translate(-50%, calc(-100% - ${rScreen + 6}px))`;
     if (d.textContent !== it.label) d.textContent = it.label;
     d.style.borderColor = branchColors[it.c.branch] || "#b58cff";
   });
