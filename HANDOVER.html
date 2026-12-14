@@ -292,7 +292,21 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 #commitGarden .history-note { color: var(--muted); font-size: 10px; margin: 0; }
 #commitGarden .history-actions { display: flex; gap: 6px; margin-top: 9px; }
 #commitGarden .history-raw-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-#commitGarden .history-panel { margin-top: 14px; padding-bottom: 14px; }
+#commitGarden .docs-panel { margin-top: 14px; padding-bottom: 14px; }
+#commitGarden .docs-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 12px; padding: 0 14px; }
+#commitGarden .docs-tree-wrap { border: 1px solid rgba(210,198,255,.12); border-radius: 12px; background: rgba(255,255,255,.025); display: flex; flex-direction: column; max-height: 640px; }
+#commitGarden .docs-search { margin: 10px; width: auto; }
+#commitGarden .docs-tree { overflow: auto; padding: 4px 8px 10px; }
+#commitGarden .docs-group summary { cursor: pointer; color: #c9a8ff; font-size: 10px; font-weight: 700; padding: 7px 4px 3px; }
+#commitGarden .docs-file { display: block; width: 100%; text-align: left; background: none; border: 0; color: #bdb3d2; font-size: 10px; padding: 4px 8px; border-radius: 6px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#commitGarden .docs-file:hover { background: rgba(181,140,255,.1); color: #fff; }
+#commitGarden .docs-file.active { background: rgba(181,140,255,.18); color: #fff; }
+#commitGarden .docs-viewer-col { min-width: 0; }
+#commitGarden .docs-viewer-col .history-viewer-wrap { max-height: 640px; margin-bottom: 8px; }
+#commitGarden .docs-viewer-col .history-viewer { height: 640px; }
+#commitGarden .docs-body { max-height: none; overflow: visible; }
+#commitGarden .docs-body::after { display: none; }
+@media(max-width:800px) { #commitGarden .docs-layout {  grid-template-columns: 1fr; } #commitGarden .docs-tree-wrap {  max-height: 260px; } }#commitGarden .history-panel { margin-top: 14px; padding-bottom: 14px; }
 #commitGarden .history-panel .panel-head { padding-bottom: 8px; }
 #commitGarden .history-panel .history-actions { margin-top: 0; }
 #commitGarden .history-panel .history-viewer-wrap { margin: 0 14px 8px; max-height: 430px; }
@@ -1015,6 +1029,7 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
   </div>
   <div class="top-actions">
     <div class="pill"><span class="dot"></span><span id="repoName">demo / starlight-ui</span></div>
+    <button class="action-btn" id="docsBtn">▤ Docs</button>
     <button class="action-btn" id="exportBtn">↓ Export</button>
     <button class="action-btn primary" id="importBtn">＋ Import</button>
     <input type="file" id="fileInput" accept=".json,application/json">
@@ -1154,6 +1169,31 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
     <iframe id="historyViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="History document viewer (embedded xsukax Markdown Viewer)"></iframe>
   </div>
   <div id="historyDoc" class="history-md history-panel-doc"></div>
+</section>
+
+<section class="panel docs-panel" id="docsPanel" hidden>
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">▤ Project docs</div>
+      <div class="panel-subtitle" id="docsPanelSub">Select a file in the tree to read it here (live from GitHub raw).</div>
+    </div>
+    <div class="history-actions">
+      <a id="docsRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="docsCloseBtn" class="small-action" type="button">Close</button>
+    </div>
+  </div>
+  <div class="docs-layout">
+    <div class="docs-tree-wrap">
+      <input id="docsSearch" class="search docs-search" type="search" placeholder="Filter docs files…" autocomplete="off">
+      <div id="docsTree" class="docs-tree"></div>
+    </div>
+    <div class="docs-viewer-col">
+      <div id="docsViewerWrap" class="history-viewer-wrap" hidden>
+        <iframe id="docsViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="Project doc viewer (embedded xsukax Markdown Viewer)"></iframe>
+      </div>
+      <div id="docsBody" class="history-md docs-body"></div>
+    </div>
+  </div>
 </section>
 
 <footer class="footer">
@@ -2289,10 +2329,15 @@ function ensureViewer() {
   });
 }
 window.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "md-viewer-ready") {
-    viewerReady = true;
-    if (viewerQueue != null) { postToViewer(viewerQueue); viewerQueue = null; }
+  if (!e.data || e.data.type !== "md-viewer-ready") return;
+  const docsFrame = $("docsViewer");
+  if (docsFrame && e.source === docsFrame.contentWindow) {
+    docsViewerReady = true;
+    if (docsQueue != null) { postToDocsViewer(docsQueue); docsQueue = null; }
+    return;
   }
+  viewerReady = true;
+  if (viewerQueue != null) { postToViewer(viewerQueue); viewerQueue = null; }
 });
 function showHistoryText(text) {
   const box = $("historyDoc");
@@ -2310,6 +2355,105 @@ function showHistoryText(text) {
     }, 3000);
   }
 }
+
+const DOC_FILES = ["docs/AI-INVESTIGATION-FILES.md", "docs/AI_PIPELINE_INTEGRATION.md", "docs/BUYER_FEEDBACK_AUDIT_2026-04-14.md", "docs/DOCS_CONVENTIONS.md", "docs/DYNAMIC_ADMIN_CONFIG_PLAN.md", "docs/GarTexHub-Documentation.md", "docs/GarTexHub-Documentation.pdf", "docs/INDEX.md", "docs/PROJECT_DOCS.md", "docs/README.md", "docs/ai-video-storage-analysis.md", "docs/b2b-relationships-and-feedback-design.md", "docs/buyer-questions-answers.md", "docs/ci/CIWorkflows.md", "docs/components/AccessDeniedState.md", "docs/components/FeedItemCard.md", "docs/components/FloatingAssistant.md", "docs/components/Footer.md", "docs/components/NavBar.md", "docs/components/README.md", "docs/components/admin/RejectionReasonModal.md", "docs/components/chat/MarkdownMessage.md", "docs/components/feed/CommentsDrawer.md", "docs/components/feed/FeedControlBar.md", "docs/components/feed/MarkdownReadme.md", "docs/components/feed/ReportModal.md", "docs/components/profile/CrmSummaryPanel.md", "docs/components/ui/BackButton.md", "docs/components/ui/BotLogo.md", "docs/components/ui/CountryAutocomplete.md", "docs/components/ui/MagneticButton.md", "docs/components/ui/RoleSelect.md", "docs/components/ui/SpotlightCard.md", "docs/config/DockerCompose.md", "docs/config/ESLintConfig.md", "docs/config/JestConfig.md", "docs/config/PackageConfig.md", "docs/config/PlaywrightConfig.md", "docs/config/PrismaSchema.md", "docs/config/RenderDeploy.md", "docs/config/TailwindConfig.md", "docs/config/ViteConfig.md", "docs/database/DatabaseMigrations.md", "docs/decisions/2026-10-18-upload-access-control-decisions.md", "docs/decisions/2026-10-18-upload-access-control-final-fix-report.md", "docs/decisions/2026-10-18-upload-access-control-final-review.md", "docs/decisions/2026-10-18-upload-access-control-last.md", "docs/decisions/2026-10-18-upload-access-control-surgical.md", "docs/decisions/2026-10-20-ai-support-investigation-portal-decisions.md", "docs/developer/README.md", "docs/developer/api-reference.md", "docs/developer/architecture.md", "docs/developer/configuration.md", "docs/developer/contributing.md", "docs/developer/database-reference.md", "docs/developer/database.md", "docs/developer/deployment.md", "docs/developer/env-reference.md", "docs/developer/local-setup.md", "docs/developer/performance.md", "docs/developer/security.md", "docs/developer/testing.md", "docs/docx/AI_PIPELINE_INTEGRATION.docx", "docs/docx/BUYER_FEEDBACK_AUDIT_2026-04-14.docx", "docs/docx/DOCS_CONVENTIONS.docx", "docs/docx/DYNAMIC_ADMIN_CONFIG_PLAN.docx", "docs/docx/GarTexHub-Documentation.docx", "docs/docx/INDEX.docx", "docs/docx/PROJECT_DOCS.docx", "docs/docx/ai-video-storage-analysis.docx", "docs/docx/buyer-questions-answers.docx", "docs/docx/ci/CIWorkflows.docx", "docs/docx/components/AccessDeniedState.docx", "docs/docx/components/FeedItemCard.docx", "docs/docx/components/FloatingAssistant.docx", "docs/docx/components/Footer.docx", "docs/docx/components/NavBar.docx", "docs/docx/components/README.docx", "docs/docx/components/admin/RejectionReasonModal.docx", "docs/docx/components/chat/MarkdownMessage.docx", "docs/docx/components/feed/CommentsDrawer.docx", "docs/docx/components/feed/FeedControlBar.docx", "docs/docx/components/feed/MarkdownReadme.docx", "docs/docx/components/feed/ReportModal.docx", "docs/docx/components/profile/CrmSummaryPanel.docx", "docs/docx/components/ui/BackButton.docx", "docs/docx/components/ui/BotLogo.docx", "docs/docx/components/ui/CountryAutocomplete.docx", "docs/docx/components/ui/MagneticButton.docx", "docs/docx/components/ui/RoleSelect.docx", "docs/docx/components/ui/SpotlightCard.docx", "docs/docx/config/DockerCompose.docx", "docs/docx/config/ESLintConfig.docx", "docs/docx/config/JestConfig.docx", "docs/docx/config/PackageConfig.docx", "docs/docx/config/PlaywrightConfig.docx", "docs/docx/config/PrismaSchema.docx", "docs/docx/config/RenderDeploy.docx", "docs/docx/config/TailwindConfig.docx", "docs/docx/config/ViteConfig.docx", "docs/docx/database/DatabaseMigrations.docx", "docs/docx/eSignIntegration.docx", "docs/docx/external/ElectronMain.docx", "docs/docx/external/PythonTranscriptViewer.docx", "docs/docx/frontend/Hooks.docx", "docs/docx/frontend/Lib.docx", "docs/docx/implementation-audit-2026-04-05.docx", "docs/docx/pages/About.docx", "docs/docx/pages/AccessDenied.docx", "docs/docx/pages/AdminGovernance.docx", "docs/docx/pages/AdminPanel.docx", "docs/docx/pages/AgentDashboard.docx", "docs/docx/pages/BuyerProfile.docx", "docs/docx/pages/BuyerRequestManagement.docx", "docs/docx/pages/BuyingHouseProfile.docx", "docs/docx/pages/CallInterface.docx", "docs/docx/pages/ChatInterface.docx", "docs/docx/pages/ContractVault.docx", "docs/docx/pages/FactoryProfile.docx", "docs/docx/pages/FeedManagement.docx", "docs/docx/pages/HelpCenter.docx", "docs/docx/pages/IndustryPage.docx", "docs/docx/pages/Insights.docx", "docs/docx/pages/Login.docx", "docs/docx/pages/MainFeed.docx", "docs/docx/pages/MemberManagement.docx", "docs/docx/pages/MvpDashboard.docx", "docs/docx/pages/NotificationsCenter.docx", "docs/docx/pages/OnboardingWizard.docx", "docs/docx/pages/OrgSettings.docx", "docs/docx/pages/OwnerDashboard.docx", "docs/docx/pages/PartnerNetwork.docx", "docs/docx/pages/Pricing.docx", "docs/docx/pages/Privacy.docx", "docs/docx/pages/ProductManagement.docx", "docs/docx/pages/README.docx", "docs/docx/pages/RatingFeedback.docx", "docs/docx/pages/SearchResults.docx", "docs/docx/pages/Signup.docx", "docs/docx/pages/SignupUltra.docx", "docs/docx/pages/SupportReports.docx", "docs/docx/pages/TaskTracker.docx", "docs/docx/pages/Terms.docx", "docs/docx/pages/TexHub.docx", "docs/docx/pages/VerificationCenter.docx", "docs/docx/pages/VerificationPage.docx", "docs/docx/scripts/Scripts.docx", "docs/docx/server/Admin.docx", "docs/docx/server/Analytics.docx", "docs/docx/server/Assistant.docx", "docs/docx/server/Auth.docx", "docs/docx/server/CallSession.docx", "docs/docx/server/Chatbot.docx", "docs/docx/server/Controllers.docx", "docs/docx/server/Conversation.docx", "docs/docx/server/Coupon.docx", "docs/docx/server/DealJourney.docx", "docs/docx/server/Document.docx", "docs/docx/server/EntryPointsWorkers.docx", "docs/docx/server/Event.docx", "docs/docx/server/Export.docx", "docs/docx/server/Feed.docx", "docs/docx/server/Industry.docx", "docs/docx/server/Infra.docx", "docs/docx/server/Lead.docx", "docs/docx/server/Member.docx", "docs/docx/server/Message.docx", "docs/docx/server/Middleware.docx", "docs/docx/server/Network.docx", "docs/docx/server/Notification.docx", "docs/docx/server/Onboarding.docx", "docs/docx/server/Org.docx", "docs/docx/server/OrgOperations.docx", "docs/docx/server/PartnerNetwork.docx", "docs/docx/server/PaymentProof.docx", "docs/docx/server/Presets.docx", "docs/docx/server/Product.docx", "docs/docx/server/Profile.docx", "docs/docx/server/README.docx", "docs/docx/server/Ratings.docx", "docs/docx/server/RealtimeCommunication.docx", "docs/docx/server/Requirement.docx", "docs/docx/server/Search.docx", "docs/docx/server/Services.docx", "docs/docx/server/Social.docx", "docs/docx/server/Subscription.docx", "docs/docx/server/System.docx", "docs/docx/server/User.docx", "docs/docx/server/Utils.docx", "docs/docx/server/Verification.docx", "docs/eSignIntegration.md", "docs/external/ElectronMain.md", "docs/external/PythonTranscriptViewer.md", "docs/external/opencode-all-build.md", "docs/frontend/Hooks.md", "docs/frontend/Lib.md", "docs/implementation-audit-2026-04-05.md", "docs/nginx/gartexhub.conf", "docs/pages/About.md", "docs/pages/AccessDenied.md", "docs/pages/AdminGovernance.md", "docs/pages/AdminPanel.md", "docs/pages/AgentDashboard.md", "docs/pages/BuyerProfile.md", "docs/pages/BuyerRequestManagement.md", "docs/pages/BuyingHouseProfile.md", "docs/pages/CallInterface.md", "docs/pages/ChatInterface.md", "docs/pages/ContractVault.md", "docs/pages/FactoryProfile.md", "docs/pages/FeedManagement.md", "docs/pages/HelpCenter.md", "docs/pages/IndustryPage.md", "docs/pages/Insights.md", "docs/pages/Login.md", "docs/pages/MainFeed.md", "docs/pages/MemberManagement.md", "docs/pages/MvpDashboard.md", "docs/pages/NotificationsCenter.md", "docs/pages/OnboardingWizard.md", "docs/pages/OrgSettings.md", "docs/pages/OwnerDashboard.md", "docs/pages/PartnerNetwork.md", "docs/pages/Pricing.md", "docs/pages/Privacy.md", "docs/pages/ProductManagement.md", "docs/pages/README.md", "docs/pages/RatingFeedback.md", "docs/pages/SearchResults.md", "docs/pages/Signup.md", "docs/pages/SignupUltra.md", "docs/pages/SupportReports.md", "docs/pages/TaskTracker.md", "docs/pages/Terms.md", "docs/pages/TexHub.md", "docs/pages/VerificationCenter.md", "docs/pages/VerificationPage.md", "docs/plans/2026-10-03-buyer-final-directives.md", "docs/plans/2026-10-09-dashboard-chrome-collapse.md", "docs/plans/2026-10-18-upload-access-control.md", "docs/plans/2026-10-20-ai-support-investigation-portal.md", "docs/plans/2026-11-15-opencode-model-switching.md", "docs/plans/2026-11-15-support-model-catalog.md", "docs/plans/2026-11-15-support-two-mode.md", "docs/plans/2026-11-16-plan-corrections.md", "docs/plans/2026-11-16-support-mcp-wiring.md", "docs/plans/2026-11-16-support-portal-master-plan.md", "docs/plans/2026-11-16-support-portal-todos.md", "docs/plans/2026-11-16-support-premium-ui.md", "docs/plans/2026-11-17-support-case-naming-and-activity-tree.md", "docs/plans/2026-11-22-opencode-service-lifecycle-plan.md", "docs/plans/2026-12-02-valkey-migration.md", "docs/plans/2026-12-03-opensearch-full-fix.md", "docs/rollout/2026-10-18-upload-access-control-rollout.md", "docs/rollout/2026-10-20-support-attachment-migration.md", "docs/rollout/2026-11-15-support-two-mode-migration.md", "docs/rollout/2026-11-16-support-canary-runbook.md", "docs/rollout/2026-11-17-naming-and-activity-tree-rollout.md", "docs/scripts/Scripts.md", "docs/server/Admin.md", "docs/server/Analytics.md", "docs/server/Assistant.md", "docs/server/Auth.md", "docs/server/CallSession.md", "docs/server/Chatbot.md", "docs/server/Controllers.md", "docs/server/Conversation.md", "docs/server/Coupon.md", "docs/server/DealJourney.md", "docs/server/Document.md", "docs/server/EntryPointsWorkers.md", "docs/server/Event.md", "docs/server/Export.md", "docs/server/Feed.md", "docs/server/Industry.md", "docs/server/Infra.md", "docs/server/Lead.md", "docs/server/Member.md", "docs/server/Message.md", "docs/server/Middleware.md", "docs/server/Network.md", "docs/server/Notification.md", "docs/server/Onboarding.md", "docs/server/Org.md", "docs/server/OrgOperations.md", "docs/server/PartnerNetwork.md", "docs/server/PaymentProof.md", "docs/server/Presets.md", "docs/server/Product.md", "docs/server/Profile.md", "docs/server/README.md", "docs/server/Ratings.md", "docs/server/RealtimeCommunication.md", "docs/server/Requirement.md", "docs/server/Search.md", "docs/server/Services.md", "docs/server/Social.md", "docs/server/Subscription.md", "docs/server/System.md", "docs/server/User.md", "docs/server/Utils.md", "docs/server/Verification.md", "docs/superpowers/specs/2026-08-08-tui-neon-observe-design.md", "docs/superpowers/specs/2026-10-18-upload-access-control-design.md", "docs/superpowers/specs/2026-10-20-ai-support-investigation-portal-design.md", "docs/superpowers/specs/2026-11-15-opencode-model-switching-design.md", "docs/superpowers/specs/2026-11-15-support-model-catalog-design.md", "docs/superpowers/specs/2026-11-15-support-two-mode-design.md", "docs/superpowers/specs/2026-11-16-support-mcp-wiring-design.md", "docs/superpowers/specs/2026-11-16-support-premium-ui-design.md", "docs/superpowers/specs/2026-11-17-support-case-naming-and-activity-tree-design.md", "docs/superpowers/specs/2026-12-02-valkey-migration-design.md", "docs/superpowers/specs/2026-12-03-opensearch-full-fix-design.md", "docs/user/README.md", "docs/user/account-and-security.md", "docs/user/contracts-and-billing.md", "docs/user/getting-started.md", "docs/user/messaging-and-calls.md", "docs/user/profiles-and-verification.md", "docs/user/sourcing.md"];
+let docsViewerReady = false;
+let docsQueue = null;
+let docsTimer = null;
+function postToDocsViewer(text) {
+  const f = $("docsViewer");
+  if (f && f.contentWindow) f.contentWindow.postMessage({ type: "md-text", text }, "*");
+}
+function ensureDocsViewer() {
+  const f = $("docsViewer");
+  if (!f || f.dataset.init) return;
+  f.dataset.init = "1";
+  try { f.srcdoc = decodeViewer(); } catch (err) { f.style.display = "none"; }
+  f.addEventListener("load", () => {
+    try { f.contentWindow.postMessage({ type: "md-embed-init" }, "*"); } catch (err) {}
+  });
+}
+function showDocsText(text) {
+  const body = $("docsBody");
+  const wrap = $("docsViewerWrap");
+  body.innerHTML = renderMarkdown(text);
+  ensureDocsViewer();
+  wrap.hidden = false;
+  body.style.display = "none";
+  if (docsViewerReady) postToDocsViewer(text);
+  else {
+    docsQueue = text;
+    clearTimeout(docsTimer);
+    docsTimer = setTimeout(() => {
+      if (!docsViewerReady) { wrap.hidden = true; body.style.display = ""; }
+    }, 3000);
+  }
+}
+function renderDocsTree(filter = "") {
+  const root = $("docsTree");
+  if (!root) return;
+  root.replaceChildren();
+  const groups = new Map();
+  DOC_FILES.filter(f => !filter || f.toLowerCase().includes(filter)).forEach(f => {
+    const parts = f.split("/");
+    const grp = parts.length > 2 ? parts.slice(0,2).join("/") + " /" : (parts.length > 1 ? parts[0] + " /" : "(root)");
+    if (!groups.has(grp)) groups.set(grp, []);
+    groups.get(grp).push(f);
+  });
+  [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0])).forEach(([grp, files]) => {
+    const det = document.createElement("details");
+    det.open = true;
+    det.className = "docs-group";
+    const sum = document.createElement("summary");
+    sum.textContent = `${grp} (${files.length})`;
+    det.appendChild(sum);
+    files.sort().forEach(f => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "docs-file";
+      b.dataset.doc = f;
+      const segs = f.split("/");
+      b.textContent = segs.length > 2 ? segs.slice(2).join("/") : segs[segs.length-1];
+      b.title = f;
+      b.addEventListener("click", () => loadDocFile(f));
+      det.appendChild(b);
+    });
+    root.appendChild(det);
+  });
+  if (!root.children.length) root.innerHTML = "<p class='history-note'>No docs files match.</p>";
+}
+async function loadDocFile(path) {
+  const sub = $("docsPanelSub");
+  if (sub) sub.textContent = path;
+  document.querySelectorAll(".docs-file.active").forEach(e => e.classList.remove("active"));
+  const btn = document.querySelector(`[data-doc="${CSS.escape(path)}"]`);
+  if (btn) btn.classList.add("active");
+  const url = "https://raw.githubusercontent.com/gamertoky1188gro/A-Peronson-s-Website/main/" + path.split("/").map(encodeURIComponent).join("/");
+  const link = $("docsRawLink");
+  if (link) link.href = url;
+  const body = $("docsBody");
+  const wrap = $("docsViewerWrap");
+  if (wrap) wrap.hidden = true;
+  body.style.display = "";
+  body.innerHTML = "<p class='history-note'>Fetching " + path + "…</p>";
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    showDocsText(await r.text());
+  } catch (err) {
+    body.innerHTML = "<p class='history-note'>Could not fetch this doc (offline or network error). Use “Open raw” above.</p>";
+  }
+}
+$("docsBtn")?.addEventListener("click", () => {
+  const p = $("docsPanel");
+  p.hidden = !p.hidden;
+  if (!p.hidden) {
+    renderDocsTree(($("docsSearch")?.value || "").trim().toLowerCase());
+    p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+});
+$("docsCloseBtn")?.addEventListener("click", () => { $("docsPanel").hidden = true; });
+$("docsSearch")?.addEventListener("input", e => renderDocsTree(e.target.value.trim().toLowerCase()));
 
 async function loadHistoryDoc(c) {
   const seq = ++historySeq;
