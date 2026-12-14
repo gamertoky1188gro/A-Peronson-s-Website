@@ -85,6 +85,8 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
   .md-body { font-size: 12.5px; }
 }
 .garden-panel { margin-bottom: 22px; padding: 18px; }
+.garden-launch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 22px; flex-wrap: wrap; font-size: 12.5px; }
+.garden-launch a { text-decoration: none; }
 .garden-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
 .garden-title { font-size: 20px; margin: 0; letter-spacing: -.03em; color: #f5f0ff; }
 .garden-copy { color: var(--muted); font-size: 11.5px; line-height: 1.6; margin: 7px 0 0; max-width: 680px; }
@@ -119,20 +121,9 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
     <p class="hero-copy">Developer-to-developer handover for the GarTexHub B2B textile marketplace — stack, architecture, environment, deployment, specs and the collaboration playbook, in the Commit Garden theme.</p>
   </section>
 
-  <section class="panel garden-panel" id="gardenPanel">
-    <div class="garden-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom:6px">✧ Live repository universe</div>
-        <h2 class="garden-title">Commit Garden — this repo, visualized</h2>
-        <p class="garden-copy">Every commit in this repository as an interactive 2D / 2.5D / 3D graph — real hashes, parents, files and patches, with live history docs per commit. This is the same Commit Garden app, embedded below.</p>
-      </div>
-      <div class="pill"><span class="dot"></span><span>1,109 real commits · GarTexHub</span></div>
-    </div>
-    <div id="gardenFrameWrap" class="garden-frame-wrap">
-      <iframe id="gardenFrame" class="garden-frame" sandbox="allow-scripts allow-same-origin allow-popups" title="Commit Garden — interactive graph of this repository (1,109 real commits)"></iframe>
-      <div class="garden-loading" id="gardenLoading">✦ Loading the commit universe…</div>
-    </div>
-    <p class="garden-note">Drag to pan · Scroll or pinch to zoom · Hover for previews · Click a commit for details and its live history doc. The garden initializes when this panel scrolls into view.</p>
+  <section class="panel garden-launch">
+    <div><strong>✧ Repository Universe</strong> <span style="color:var(--muted)">— every commit (1,109) as an interactive graph, at the end of this document.</span></div>
+    <a class="pill" href="#gardenPanel">Explore ↓</a>
   </section>
 
   <nav class="toc" aria-label="Contents"><a href="#1-project-amp-tech-stack-overview">1. Project &amp; Tech Stack Overview</a><a href="#2-complete-directory-amp-architecture-map">2. Complete Directory &amp; Architecture Map</a><a href="#3-environment-variables-env-example-audit">3. Environment Variables (.env.example Audit)</a><a href="#4-local-development-amp-build-commands">4. Local Development &amp; Build Commands</a><a href="#5-database-amp-storage-layer">5. Database &amp; Storage Layer</a><a href="#6-backend-api-services-amp-real-time-architecture">6. Backend API, Services &amp; Real-Time Architecture</a><a href="#7-frontend-routing-auth-amp-state">7. Frontend Routing, Auth &amp; State</a><a href="#8-third-party-integrations">8. Third-Party Integrations</a><a href="#9-production-deployment-amp-known-constraints">9. Production Deployment &amp; Known Constraints</a><a href="#10-known-incomplete-features-stubs-amp-critical-caveats">10. Known Incomplete Features, Stubs &amp; Critical Caveats</a><a href="#11-client-amp-collaboration-context-working-with-the-product-owner">11. Client &amp; Collaboration Context (Working with the Product Owner)</a><a href="#12-spec-baselines-unreconciled-conflicts-amp-confirmed-open-bugs">12. Spec Baselines, Unreconciled Conflicts &amp; Confirmed Open Bugs</a><a href="#13-complete-project-amp-technical-structure-root-level-2-level-3">13. Complete Project &amp; Technical Structure (Root → Level 2 → Level 3)</a></nav>
@@ -730,6 +721,22 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
 <p><em>Generated 2026-12-13 from the working tree at <code>c4b73954</code>. Env audit: 220 <code>process.env.*</code> + 6 <code>import.meta.env.*</code> names swept across <code>src/ server/ shared/ scripts/ electron/</code> vs 181 <code>.env.example</code> keys.</em></p>
 
     </div>
+  </section>
+
+  <section class="panel garden-panel" id="gardenPanel">
+    <div class="garden-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px">Appendix · Interactive history</div>
+        <h2 class="garden-title">Commit Garden — this repo, visualized</h2>
+        <p class="garden-copy">Placed at the end so the document above reads cleanly first. Every commit in this repository as an interactive 2D / 2.5D / 3D graph — real hashes, parents, files and patches, with live history docs per commit. The embedded app initializes when you scroll here.</p>
+      </div>
+      <div class="pill"><span class="dot"></span><span>1,109 real commits · GarTexHub</span></div>
+    </div>
+    <div id="gardenFrameWrap" class="garden-frame-wrap">
+      <iframe id="gardenFrame" class="garden-frame" sandbox="allow-scripts allow-same-origin allow-popups" title="Commit Garden — interactive graph of this repository (1,109 real commits)"></iframe>
+      <div class="garden-loading" id="gardenLoading">✦ Loading the commit universe…</div>
+    </div>
+    <p class="garden-note">Drag to pan · Scroll or pinch to zoom · Hover for previews · Click a commit for details and its live history doc. The garden initializes when this panel scrolls into view.</p>
   </section>
 
   <footer class="footer">
