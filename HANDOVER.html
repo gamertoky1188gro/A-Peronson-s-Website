@@ -96,23 +96,6 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 .garden-launch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 22px; flex-wrap: wrap; font-size: 12.5px; }
 .garden-launch a { text-decoration: none; }
 
-.readme-panel { margin-bottom: 22px; padding: 18px; }
-.readme-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
-.readme-title { font-size: 20px; margin: 0; letter-spacing: -.03em; color: #f5f0ff; }
-.readme-copy { color: var(--muted); font-size: 11.5px; line-height: 1.6; margin: 7px 0 0; max-width: 560px; }
-.readme-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.readme-select-wrap { position: relative; display: inline-block; }
-.readme-select-wrap::after { content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #c9a8ff; pointer-events: none; font-size: 11px; }
-.readme-select-wrap select { appearance: none; -webkit-appearance: none; background: rgba(181,140,255,.1); border: 1px solid rgba(210,198,255,.2); color: #f0e6ff; border-radius: 999px; padding: 9px 34px 9px 14px; font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; max-width: 320px; transition: .2s; }
-.readme-select-wrap select:hover, .readme-select-wrap select:focus { border-color: rgba(181,140,255,.55); background: rgba(181,140,255,.18); outline: none; }
-.readme-select-wrap select option { background: #17122b; color: #f0e6ff; }
-.readme-controls .pill { text-decoration: none; white-space: nowrap; }
-.readme-body { max-height: 560px; overflow: auto; border-top: 1px solid rgba(210,198,255,.1); padding-top: 16px; scrollbar-width: thin; scrollbar-color: rgba(181,140,255,.35) transparent; }
-.readme-body::-webkit-scrollbar { width: 8px; }
-.readme-body::-webkit-scrollbar-thumb { background: rgba(181,140,255,.3); border-radius: 99px; }
-.readme-placeholder { color: var(--muted); }
-.md-body .readme-body { }
-
 .garden-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
 .garden-title { font-size: 20px; margin: 0; letter-spacing: -.03em; color: #f5f0ff; }
 .garden-copy { color: var(--muted); font-size: 11.5px; line-height: 1.6; margin: 7px 0 0; max-width: 680px; }
@@ -362,7 +345,15 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 #commitGarden .docs-file-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #commitGarden .docs-file-date { flex: none; font-size: 8.5px; color: #7f769e; letter-spacing: .02em; }
 #commitGarden .docs-file.active .docs-file-date { color: #c9a8ff; }@media(max-width:800px) { #commitGarden .docs-layout {  grid-template-columns: 1fr; } #commitGarden .docs-empty {  min-height: 280px; } }@media(max-width:800px) { #commitGarden .docs-layout {  grid-template-columns: 1fr; } #commitGarden .docs-tree-wrap {  max-height: 260px; } }#commitGarden .history-panel { margin-top: 14px; padding-bottom: 14px; }
-#commitGarden .history-panel .panel-head { padding-bottom: 8px; }
+
+#commitGarden .readme-panel { margin-top: 14px; padding-bottom: 14px; }
+#commitGarden .readme-select { position: relative; display: inline-block; }
+#commitGarden .readme-select::after { content: "▾"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: #c9a8ff; pointer-events: none; font-size: 10px; }
+#commitGarden .readme-select select { appearance: none; -webkit-appearance: none; background: rgba(181,140,255,.1); border: 1px solid rgba(210,198,255,.18); color: #f0e6ff; border-radius: 999px; padding: 6px 30px 6px 12px; font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; max-width: 280px; }
+#commitGarden .readme-select select:hover, .readme-select select:focus { border-color: rgba(181,140,255,.5); outline: none; }
+#commitGarden .readme-select select option { background: #17122b; color: #f0e6ff; }
+#commitGarden .readme-panel-body .history-viewer-wrap { max-height: 560px; }
+#commitGarden .readme-panel-body .history-viewer { height: 560px; }#commitGarden .history-panel .panel-head { padding-bottom: 8px; }
 #commitGarden .history-panel .history-actions { margin-top: 0; }
 #commitGarden .history-panel .history-viewer-wrap { margin: 0 14px 8px; max-height: 430px; }
 #commitGarden .history-panel .history-viewer { height: 640px; }
@@ -464,25 +455,6 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
   <section class="panel garden-launch">
     <div><strong>✧ Repository Universe</strong> <span style="color:var(--muted)">— every commit (1,109) as an interactive graph, at the end of this document.</span></div>
     <a class="pill" href="#gardenPanel">Explore ↓</a>
-  </section>
-
-  <section class="panel readme-panel" id="readmePanel">
-    <div class="readme-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom:6px">✧ Project documentation</div>
-        <h2 class="readme-title">README viewer</h2>
-        <p class="readme-copy">Every README in this repository — pick one and read it right here, rendered live from GitHub.</p>
-      </div>
-      <div class="readme-controls">
-        <label class="readme-select-wrap">
-          <select id="readmeSelect" aria-label="Select a README file"></select>
-        </label>
-        <a id="readmeRawLink" class="pill" href="#" target="_blank" rel="noopener">Open raw ↗</a>
-      </div>
-    </div>
-    <div id="readmeBody" class="md-body readme-body">
-      <p class="readme-placeholder">Loading README…</p>
-    </div>
   </section>
 
   <nav class="toc" aria-label="Contents"><a href="#1-project-amp-tech-stack-overview">1. Project &amp; Tech Stack Overview</a><a href="#2-complete-directory-amp-architecture-map">2. Complete Directory &amp; Architecture Map</a><a href="#3-environment-variables-env-example-audit">3. Environment Variables (.env.example Audit)</a><a href="#4-local-development-amp-build-commands">4. Local Development &amp; Build Commands</a><a href="#5-database-amp-storage-layer">5. Database &amp; Storage Layer</a><a href="#6-backend-api-services-amp-real-time-architecture">6. Backend API, Services &amp; Real-Time Architecture</a><a href="#7-frontend-routing-auth-amp-state">7. Frontend Routing, Auth &amp; State</a><a href="#8-third-party-integrations">8. Third-Party Integrations</a><a href="#9-production-deployment-amp-known-constraints">9. Production Deployment &amp; Known Constraints</a><a href="#10-known-incomplete-features-stubs-amp-critical-caveats">10. Known Incomplete Features, Stubs &amp; Critical Caveats</a><a href="#11-client-amp-collaboration-context-working-with-the-product-owner">11. Client &amp; Collaboration Context (Working with the Product Owner)</a><a href="#12-spec-baselines-unreconciled-conflicts-amp-confirmed-open-bugs">12. Spec Baselines, Unreconciled Conflicts &amp; Confirmed Open Bugs</a><a href="#13-complete-project-amp-technical-structure-root-level-2-level-3">13. Complete Project &amp; Technical Structure (Root → Level 2 → Level 3)</a></nav>
@@ -1280,6 +1252,28 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
       </div>
     </div>
     </div>
+  </div>
+</section>
+
+<section class="panel readme-panel" id="readmePanel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">📖 README</div>
+      <div class="panel-subtitle" id="readmePanelSub">Pick a README — rendered live from GitHub in the embedded viewer. Collapse hides the viewer, not the picker.</div>
+    </div>
+    <div class="history-actions">
+      <label class="readme-select">
+        <select id="readmeSelect" aria-label="Select a README file"></select>
+      </label>
+      <a id="readmeRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="readmeCollapseBtn" class="small-action" type="button" aria-expanded="true">Collapse ▾</button>
+    </div>
+  </div>
+  <div class="readme-panel-body" id="readmePanelBody">
+    <div id="readmeViewerWrap" class="history-viewer-wrap" hidden>
+      <iframe id="readmeViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="README viewer (embedded xsukax Markdown Viewer)"></iframe>
+    </div>
+    <div id="readmeBody" class="history-md"></div>
   </div>
 </section>
 
@@ -2417,6 +2411,12 @@ function ensureViewer() {
 }
 window.addEventListener("message", (e) => {
   if (!e.data || e.data.type !== "md-viewer-ready") return;
+  const readmeFrame = $("readmeViewer");
+  if (readmeFrame && e.source === readmeFrame.contentWindow) {
+    readmeViewerReady = true;
+    if (readmeQueue != null) { postToReadmeViewer(readmeQueue); readmeQueue = null; }
+    return;
+  }
   const docsFrame = $("docsViewer");
   if (docsFrame && e.source === docsFrame.contentWindow) {
     docsViewerReady = true;
@@ -2568,6 +2568,77 @@ document.querySelectorAll("[data-docs-sort]").forEach(btn => btn.addEventListene
   document.querySelectorAll("[data-docs-sort]").forEach(x => x.classList.toggle("active", x === btn));
   renderDocsTree(($("docsSearch")?.value || "").trim().toLowerCase());
 }));
+
+const README_FILES = ["README.md", ".opencode/README.md", "docs/components/README.md", "docs/developer/README.md", "docs/pages/README.md", "docs/README.md", "docs/server/README.md", "docs/user/README.md", "PythonAi/HaramDetection/README.md", "tests/README.md"];
+let readmeViewerReady = false;
+let readmeQueue = null;
+let readmeTimer = null;
+function postToReadmeViewer(text) {
+  const f = $("readmeViewer");
+  if (f && f.contentWindow) f.contentWindow.postMessage({ type: "md-text", text }, "*");
+}
+function ensureReadmeViewer() {
+  const f = $("readmeViewer");
+  if (!f || f.dataset.init) return;
+  f.dataset.init = "1";
+  try { f.srcdoc = decodeViewer(); } catch (err) { f.style.display = "none"; }
+  f.addEventListener("load", () => {
+    try { f.contentWindow.postMessage({ type: "md-embed-init" }, "*"); } catch (err) {}
+  });
+}
+function showReadmeText(text) {
+  const body = $("readmeBody");
+  const wrap = $("readmeViewerWrap");
+  body.innerHTML = renderMarkdown(text);
+  ensureReadmeViewer();
+  wrap.hidden = false;
+  body.style.display = "none";
+  if (readmeViewerReady) postToReadmeViewer(text);
+  else {
+    readmeQueue = text;
+    clearTimeout(readmeTimer);
+    readmeTimer = setTimeout(() => {
+      if (!readmeViewerReady) { wrap.hidden = true; body.style.display = ""; }
+    }, 3000);
+  }
+}
+async function loadReadme(path) {
+  const sub = $("readmePanelSub");
+  if (sub) sub.textContent = path;
+  const url = "https://raw.githubusercontent.com/gamertoky1188gro/A-Peronson-s-Website/main/" + path.split("/").map(encodeURIComponent).join("/");
+  const link = $("readmeRawLink");
+  if (link) link.href = url;
+  const body = $("readmeBody");
+  const wrap = $("readmeViewerWrap");
+  if (wrap) wrap.hidden = true;
+  body.style.display = "";
+  body.innerHTML = "<p class='history-note'>Fetching " + path + "…</p>";
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    showReadmeText(await r.text());
+  } catch (err) {
+    body.innerHTML = "<p class='history-note'>Could not fetch this README (offline or network error). Use Open raw above.</p>";
+  }
+}
+const readmeSelEl = $("readmeSelect");
+if (readmeSelEl) {
+  README_FILES.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p;
+    opt.textContent = p;
+    readmeSelEl.appendChild(opt);
+  });
+  readmeSelEl.addEventListener("change", () => loadReadme(readmeSelEl.value));
+}
+$("readmeCollapseBtn")?.addEventListener("click", () => {
+  const panelBody = $("readmePanelBody");
+  const btn = $("readmeCollapseBtn");
+  panelBody.hidden = !panelBody.hidden;
+  btn.setAttribute("aria-expanded", String(!panelBody.hidden));
+  btn.textContent = panelBody.hidden ? "Expand ▸" : "Collapse ▾";
+});
+loadReadme(README_FILES[0]);
 
 async function loadHistoryDoc(c) {
   const seq = ++historySeq;
@@ -3223,110 +3294,6 @@ initialize();
     <span>Source: HANDOVER.md @ 8293ac62 · Rendered locally · No external dependencies</span>
   </footer>
 </main>
-<script>
-(function () {
-  var README_FILES = ["README.md", ".opencode/README.md", "docs/components/README.md", "docs/developer/README.md", "docs/pages/README.md", "docs/README.md", "docs/server/README.md", "docs/user/README.md", "PythonAi/HaramDetection/README.md", "tests/README.md"];
-  var RAW_BASE = "https://raw.githubusercontent.com/gamertoky1188gro/A-Peronson-s-Website/main/";
-  var BLOB_BASE = "https://github.com/gamertoky1188gro/A-Peronson-s-Website/blob/main/";
-  var readmeBase = "";
-  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function resolveSrc(src) {
-    if (/^(https?:)?\/\//i.test(src) || src.indexOf("data:") === 0) return src;
-    var clean = src.replace(/^\.\//, "");
-    return RAW_BASE + readmeBase + clean;
-  }
-  function resolveHref(href) {
-    if (/^(https?:|mailto:|#)/i.test(href)) return href;
-    var clean = href.replace(/^\.\//, "");
-    return BLOB_BASE + readmeBase + clean;
-  }
-  function inline(s) {
-    var keep = [];
-    s = s.replace(/<img\b[^>]*>/gi, function (m) {
-      m = m.replace(/src\s*=\s*"([^"]+)"/i, function (mm, src) { return 'src="' + resolveSrc(src) + '"'; });
-      keep.push(m); return "\u0001" + (keep.length - 1) + "\u0002";
-    }).replace(/<br\s*\/?>/gi, function () { keep.push("<br>"); return "\u0001" + (keep.length - 1) + "\u0002"; })
-      .replace(/<\/?(?:div|p|span|sup|sub|center|h[1-6]|details|summary|table|thead|tbody|tr|td|th|ul|ol|li|blockquote|pre|hr|strong|em|b|i|a)\b[^>]*>/gi, function (m) {
-        if (/^<a[\s>]/i.test(m)) m = m.replace(/href\s*=\s*"([^"]+)"/i, function (mm, href) { return 'href="' + resolveHref(href) + '"'; });
-        keep.push(m); return "\u0001" + (keep.length - 1) + "\u0002";
-      });
-    var t = esc(s);
-    t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
-    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (m, alt, src) { return '<img alt="" src="' + resolveSrc(src) + '">'; });
-    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, text, href) { return '<a href="' + resolveHref(href) + '" target="_blank" rel="noopener">' + text + "</a>"; });
-    t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    t = t.replace(/(^|[^*])\*([^**\n]+)\*/g, "$1<em>$2</em>");
-    t = t.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
-    t = t.replace(/\u0001(\d+)\u0002/g, function (m, n) { return keep[+n] || ""; });
-    return t;
-  }
-  function renderReadme(src) {
-    var lines = src.split(/\r?\n/);
-    var html = "", inCode = false, codeBuf = [], para = [], list = false, quote = [];
-    function flushPara() { if (para.length) { html += "<p>" + inline(para.join(" ")) + "</p>\n"; para = []; } }
-    function flushList() { if (list) { html += "</ul>\n"; list = false; } }
-    function flushQuote() { if (quote.length) { html += "<blockquote>" + inline(quote.join(" ")) + "</blockquote>\n"; quote = []; } }
-    function flushAll() { flushPara(); flushList(); flushQuote(); }
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i];
-      if (/^```/.test(line)) {
-        if (inCode) { html += "<pre><code>" + esc(codeBuf.join("\n")) + "</code></pre>\n"; codeBuf = []; inCode = false; }
-        else { flushAll(); inCode = true; }
-        continue;
-      }
-      if (inCode) { codeBuf.push(line); continue; }
-      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && lines[i + 1].indexOf("-") !== -1) {
-        flushAll();
-        var cells = function (l) { return l.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); };
-        var head = cells(line), t = "<table><thead><tr>" + head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
-        i += 2;
-        while (i < lines.length && /^\s*\|/.test(lines[i])) { t += "<tr>" + cells(lines[i]).map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; i++; }
-        i--;
-        html += t + "</tbody></table>\n";
-        continue;
-      }
-      var h = line.match(/^(#{1,6})\s+(.*)$/);
-      if (h) { flushAll(); html += "<h" + h[1].length + ">" + inline(h[2].replace(/\s+#+\s*$/, "")) + "</h" + h[1].length + ">\n"; continue; }
-      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { flushAll(); html += "<hr>\n"; continue; }
-      var li = line.match(/^\s*[-*+]\s+(.*)$/);
-      if (li) { flushPara(); flushQuote(); if (!list) { html += "<ul>\n"; list = true; } html += "<li>" + inline(li[1]) + "</li>\n"; continue; }
-      var qo = line.match(/^\s*>\s?(.*)$/);
-      if (qo) { flushPara(); flushList(); quote.push(qo[1]); continue; }
-      if (!line.trim()) { flushAll(); continue; }
-      flushList(); flushQuote(); para.push(line.trim());
-    }
-    if (inCode) html += "<pre><code>" + esc(codeBuf.join("\n")) + "</code></pre>\n";
-    flushAll();
-    return html;
-  }
-  async function loadReadme(path) {
-    var body = document.getElementById("readmeBody");
-    var link = document.getElementById("readmeRawLink");
-    if (!body) return;
-    var url = RAW_BASE + path.split("/").map(encodeURIComponent).join("/");
-    if (link) link.href = url;
-    body.innerHTML = '<p class="readme-placeholder">Fetching ' + esc(path) + "\u2026</p>";
-    try {
-      var r = await fetch(url);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      var text = await r.text();
-      readmeBase = path.indexOf("/") !== -1 ? path.slice(0, path.lastIndexOf("/") + 1) : "";
-      body.innerHTML = renderReadme(text) || '<p class="readme-placeholder">This README is empty.</p>';
-      body.scrollTop = 0;
-    } catch (e) {
-      body.innerHTML = '<p class="readme-placeholder">Could not load this README (offline?). Use \u201cOpen raw\u201d above.</p>';
-    }
-  }
-  var sel = document.getElementById("readmeSelect");
-  if (!sel) return;
-  README_FILES.forEach(function (p) {
-    var opt = document.createElement("option");
-    opt.value = p; opt.textContent = p;
-    sel.appendChild(opt);
-  });
-  sel.addEventListener("change", function () { loadReadme(sel.value); });
-  loadReadme(README_FILES[0]);
-})();
-</script>
+
 </body>
 </html>
