@@ -38,9 +38,13 @@ jobs:
 
       - name: Reindex sample data
         run: npm run ci:reindex
+        env:
+          OPENSEARCH_URL: http://localhost:9200
 
       - name: Run unit tests
         run: npm test --silent
 
       - name: Run smoke tests
         run: npm run ci:smoke
+        env:
+          OPENSEARCH_URL: http://localhost:9200
