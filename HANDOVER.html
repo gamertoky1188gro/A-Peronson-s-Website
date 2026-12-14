@@ -96,6 +96,15 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 .garden-launch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 22px; flex-wrap: wrap; font-size: 12.5px; }
 .garden-launch a { text-decoration: none; }
 
+.handover-map { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 22px; }
+.map-step { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.035); color: #d9c8ff; font-size: 12px; font-weight: 650; text-decoration: none; transition: .2s; }
+.map-step:hover { border-color: rgba(181,140,255,.55); background: rgba(181,140,255,.12); color: #fff; transform: translateY(-1px); }
+.map-step.is-current { background: linear-gradient(145deg, rgba(181,140,255,.25), rgba(108,229,237,.12)); border-color: rgba(181,140,255,.5); color: #fff; }
+.map-step-num { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #b58cff, #6ce5ed); color: #17122b; font-size: 11px; font-weight: 800; flex: none; }
+.map-arrow { color: #7f769e; }
+@media(max-width:640px) { .map-arrow { display: none; } }
+
+
 .garden-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
 .garden-title { font-size: 20px; margin: 0; letter-spacing: -.03em; color: #f5f0ff; }
 .garden-copy { color: var(--muted); font-size: 11.5px; line-height: 1.6; margin: 7px 0 0; max-width: 680px; }
@@ -453,6 +462,16 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
     <p class="hero-copy">Developer-to-developer handover for the GarTexHub B2B textile marketplace — stack, architecture, environment, deployment, specs and the collaboration playbook, in the Commit Garden theme.</p>
   </section>
 
+  <section class="handover-map" aria-label="Document map">
+    <a class="map-step is-current" href="#handoverDoc"><span class="map-step-num">1</span>GarTexHub — Project Handover</a>
+    <span class="map-arrow">→</span>
+    <a class="map-step" href="#readmePanel"><span class="map-step-num">2</span>README</a>
+    <span class="map-arrow">→</span>
+    <a class="map-step" href="#docsPanel"><span class="map-step-num">3</span>Docs</a>
+    <span class="map-arrow">→</span>
+    <a class="map-step" href="#gardenPanel"><span class="map-step-num">4</span>Map</a>
+  </section>
+
   <section class="panel garden-launch">
     <div><strong>✧ Repository Universe</strong> <span style="color:var(--muted)">— every commit (1,109) as an interactive graph, at the end of this document.</span></div>
     <a class="pill" href="#gardenPanel">Explore ↓</a>
@@ -460,7 +479,7 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 
   <nav class="toc" aria-label="Contents"><a href="#1-project-amp-tech-stack-overview">1. Project &amp; Tech Stack Overview</a><a href="#2-complete-directory-amp-architecture-map">2. Complete Directory &amp; Architecture Map</a><a href="#3-environment-variables-env-example-audit">3. Environment Variables (.env.example Audit)</a><a href="#4-local-development-amp-build-commands">4. Local Development &amp; Build Commands</a><a href="#5-database-amp-storage-layer">5. Database &amp; Storage Layer</a><a href="#6-backend-api-services-amp-real-time-architecture">6. Backend API, Services &amp; Real-Time Architecture</a><a href="#7-frontend-routing-auth-amp-state">7. Frontend Routing, Auth &amp; State</a><a href="#8-third-party-integrations">8. Third-Party Integrations</a><a href="#9-production-deployment-amp-known-constraints">9. Production Deployment &amp; Known Constraints</a><a href="#10-known-incomplete-features-stubs-amp-critical-caveats">10. Known Incomplete Features, Stubs &amp; Critical Caveats</a><a href="#11-client-amp-collaboration-context-working-with-the-product-owner">11. Client &amp; Collaboration Context (Working with the Product Owner)</a><a href="#12-spec-baselines-unreconciled-conflicts-amp-confirmed-open-bugs">12. Spec Baselines, Unreconciled Conflicts &amp; Confirmed Open Bugs</a><a href="#13-complete-project-amp-technical-structure-root-level-2-level-3">13. Complete Project &amp; Technical Structure (Root → Level 2 → Level 3)</a></nav>
 
-  <section class="panel">
+  <section class="panel" id="handoverDoc">
     <div class="md-body">
 <h1>GarTexHub — Project Handover</h1>
 <blockquote>
@@ -1107,6 +1126,66 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
   </select>
   <label class="search-wrap"><input class="search" id="search" type="search" placeholder="Find commits, files, authors, hashes..." autocomplete="off"></label>
 </div>
+<section class="panel readme-panel" id="readmePanel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">📖 README</div>
+      <div class="panel-subtitle" id="readmePanelSub">Pick a README — rendered live from GitHub in the embedded viewer. Collapse hides the viewer, not the picker.</div>
+    </div>
+    <div class="history-actions">
+      <label class="readme-select">
+        <select id="readmeSelect" aria-label="Select a README file"></select>
+      </label>
+      <a id="readmeRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="readmeCollapseBtn" class="small-action" type="button" aria-expanded="false">Expand ▸</button>
+    </div>
+  </div>
+  <div class="readme-panel-body" id="readmePanelBody" hidden>
+    <div id="readmeViewerWrap" class="history-viewer-wrap" hidden>
+      <iframe id="readmeViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="README viewer (embedded xsukax Markdown Viewer)"></iframe>
+    </div>
+    <div id="readmeBody" class="history-md"></div>
+  </div>
+</section>
+
+<section class="panel docs-panel" id="docsPanel" hidden>
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">▤ Project docs</div>
+      <div class="panel-subtitle" id="docsPanelSub">Select a file in the tree to read it here (live from GitHub raw).</div>
+    </div>
+    <div class="history-actions">
+      <a id="docsRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="docsCloseBtn" class="small-action" type="button">Close</button>
+    </div>
+  </div>
+  <div class="docs-layout">
+    <div class="docs-tree-wrap">
+      <input id="docsSearch" class="search docs-search" type="search" placeholder="Filter docs files…" autocomplete="off">
+      <div class="docs-sort-row">
+        <span class="docs-sort-label">Sort</span>
+        <button type="button" data-docs-sort="date-desc" class="active">Newest</button>
+        <button type="button" data-docs-sort="date-asc">Oldest</button>
+        <button type="button" data-docs-sort="name">A–Z</button>
+      </div>
+      <div id="docsTree" class="docs-tree"></div>
+    </div>
+    <div class="docs-viewer-col">
+      <div id="docsViewerWrap" class="history-viewer-wrap" hidden>
+        <iframe id="docsViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="Project doc viewer (embedded xsukax Markdown Viewer)"></iframe>
+      </div>
+      <div id="docsBody" class="history-md docs-body">
+      <div class="docs-empty">
+        <div class="docs-empty-icon">▤</div>
+        <div class="docs-empty-title">Pick a doc to read it here</div>
+        <p class="docs-empty-copy">Browse the tree on the left — 320 files from <code>docs/</code>, fetched live from GitHub and rendered in the embedded viewer.</p>
+        <div class="docs-empty-chips"><button type="button" data-quick-doc="docs/README.md">docs/README.md</button><button type="button" data-quick-doc="docs/INDEX.md">docs/INDEX.md</button><button type="button" data-quick-doc="docs/PROJECT_DOCS.md">docs/PROJECT_DOCS.md</button><button type="button" data-quick-doc="docs/DOCS_CONVENTIONS.md">docs/DOCS_CONVENTIONS.md</button></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
 <section class="workspace">
 <div class="panel map-panel">
   <div class="panel-head">
@@ -1216,66 +1295,6 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
     <iframe id="historyViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="History document viewer (embedded xsukax Markdown Viewer)"></iframe>
   </div>
   <div id="historyDoc" class="history-md history-panel-doc"></div>
-</section>
-
-<section class="panel docs-panel" id="docsPanel" hidden>
-  <div class="panel-head">
-    <div>
-      <div class="panel-title">▤ Project docs</div>
-      <div class="panel-subtitle" id="docsPanelSub">Select a file in the tree to read it here (live from GitHub raw).</div>
-    </div>
-    <div class="history-actions">
-      <a id="docsRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
-      <button id="docsCloseBtn" class="small-action" type="button">Close</button>
-    </div>
-  </div>
-  <div class="docs-layout">
-    <div class="docs-tree-wrap">
-      <input id="docsSearch" class="search docs-search" type="search" placeholder="Filter docs files…" autocomplete="off">
-      <div class="docs-sort-row">
-        <span class="docs-sort-label">Sort</span>
-        <button type="button" data-docs-sort="date-desc" class="active">Newest</button>
-        <button type="button" data-docs-sort="date-asc">Oldest</button>
-        <button type="button" data-docs-sort="name">A–Z</button>
-      </div>
-      <div id="docsTree" class="docs-tree"></div>
-    </div>
-    <div class="docs-viewer-col">
-      <div id="docsViewerWrap" class="history-viewer-wrap" hidden>
-        <iframe id="docsViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="Project doc viewer (embedded xsukax Markdown Viewer)"></iframe>
-      </div>
-      <div id="docsBody" class="history-md docs-body">
-      <div class="docs-empty">
-        <div class="docs-empty-icon">▤</div>
-        <div class="docs-empty-title">Pick a doc to read it here</div>
-        <p class="docs-empty-copy">Browse the tree on the left — 320 files from <code>docs/</code>, fetched live from GitHub and rendered in the embedded viewer.</p>
-        <div class="docs-empty-chips"><button type="button" data-quick-doc="docs/README.md">docs/README.md</button><button type="button" data-quick-doc="docs/INDEX.md">docs/INDEX.md</button><button type="button" data-quick-doc="docs/PROJECT_DOCS.md">docs/PROJECT_DOCS.md</button><button type="button" data-quick-doc="docs/DOCS_CONVENTIONS.md">docs/DOCS_CONVENTIONS.md</button></div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="panel readme-panel" id="readmePanel">
-  <div class="panel-head">
-    <div>
-      <div class="panel-title">📖 README</div>
-      <div class="panel-subtitle" id="readmePanelSub">Pick a README — rendered live from GitHub in the embedded viewer. Collapse hides the viewer, not the picker.</div>
-    </div>
-    <div class="history-actions">
-      <label class="readme-select">
-        <select id="readmeSelect" aria-label="Select a README file"></select>
-      </label>
-      <a id="readmeRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
-      <button id="readmeCollapseBtn" class="small-action" type="button" aria-expanded="true">Collapse ▾</button>
-    </div>
-  </div>
-  <div class="readme-panel-body" id="readmePanelBody">
-    <div id="readmeViewerWrap" class="history-viewer-wrap" hidden>
-      <iframe id="readmeViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="README viewer (embedded xsukax Markdown Viewer)"></iframe>
-    </div>
-    <div id="readmeBody" class="history-md"></div>
-  </div>
 </section>
 
 <footer class="footer">
@@ -3296,5 +3315,28 @@ initialize();
   </footer>
 </main>
 
+<script>
+(function () {
+  document.querySelectorAll(".map-step").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href");
+      if (href === "#docsPanel") {
+        e.preventDefault();
+        var p = document.getElementById("docsPanel");
+        var b = document.getElementById("docsBtn");
+        if (p && p.hidden && b) b.click();
+        setTimeout(function () { if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      } else if (href === "#readmePanel") {
+        e.preventDefault();
+        var bd = document.getElementById("readmePanelBody");
+        var btn = document.getElementById("readmeCollapseBtn");
+        if (bd && bd.hidden && btn) btn.click();
+        var rp = document.getElementById("readmePanel");
+        setTimeout(function () { if (rp) rp.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
