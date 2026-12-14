@@ -104,6 +104,67 @@ h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spa
 .map-arrow { color: #7f769e; }
 @media(max-width:640px) { .map-arrow { display: none; } }
 
+/* Docs + README sections (top-level layout, unscoped) */
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 10px; flex-wrap: wrap; }
+.panel-title { font-size: 14px; font-weight: 750; color: #f5f0ff; letter-spacing: -.01em; }
+.panel-subtitle { color: var(--muted); font-size: 11px; margin-top: 5px; max-width: 560px; line-height: 1.55; }
+.history-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.small-action { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.035); color: #d9c8ff; font-size: 11px; cursor: pointer; text-decoration: none; font-family: inherit; white-space: nowrap; }
+.small-action:hover { border-color: rgba(181,140,255,.5); background: rgba(181,140,255,.12); color: #fff; }
+.history-viewer-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #14101f; }
+.history-viewer { width: 100%; height: 640px; border: 0; display: block; background: #14101f; }
+.history-note { color: var(--muted); font-size: 12px; }
+.docs-panel, .readme-panel { margin-bottom: 22px; padding-bottom: 14px; }
+.docs-layout { display: grid; grid-template-columns: 302px minmax(0,1fr); gap: 14px; padding: 0 14px; }
+.docs-tree-wrap { border: 1px solid rgba(210,198,255,.12); border-radius: 14px; background: linear-gradient(180deg, rgba(181,140,255,.06), rgba(255,255,255,.02)); display: flex; flex-direction: column; max-height: 640px; overflow: hidden; }
+.docs-search { margin: 10px; width: auto; background: rgba(255,255,255,.04); border: 1px solid rgba(210,198,255,.16); border-radius: 999px; color: #f0e6ff; padding: 9px 14px; font-size: 11.5px; }
+.docs-search:focus { outline: none; border-color: rgba(181,140,255,.55); }
+.docs-sort-row { display: flex; align-items: center; gap: 6px; padding: 0 10px 8px; }
+.docs-sort-label { font-size: 9px; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); margin-right: 2px; }
+.docs-sort-row button { font-size: 9.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(210,198,255,.16); background: rgba(255,255,255,.03); color: #bdb3d2; cursor: pointer; transition: .2s; }
+.docs-sort-row button:hover { color: #fff; border-color: rgba(181,140,255,.45); }
+.docs-sort-row button.active { background: rgba(181,140,255,.22); color: #fff; border-color: rgba(181,140,255,.55); }
+.docs-tree { overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(181,140,255,.35) transparent; padding: 6px 8px 12px; }
+.docs-tree::-webkit-scrollbar { width: 8px; }
+.docs-tree::-webkit-scrollbar-thumb { background: rgba(181,140,255,.3); border-radius: 99px; }
+.docs-tree::-webkit-scrollbar-track { background: transparent; }
+.docs-group { margin-bottom: 2px; }
+.docs-group > summary { list-style: none; cursor: pointer; padding: 8px 8px 5px; border-radius: 8px; text-transform: uppercase; letter-spacing: .09em; font-size: 10px; font-weight: 700; color: #c9a8ff; }
+.docs-group > summary::-webkit-details-marker { display: none; }
+.docs-group > summary::before { content: "▾  "; color: #8de7c2; }
+.docs-group:not([open]) > summary::before { content: "▸  "; }
+.docs-group > summary:hover { background: rgba(181,140,255,.08); }
+.docs-file { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-left: 2px solid transparent; color: #bdb3d2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; padding: 5px 8px 5px 14px; border-radius: 0 6px 6px 0; cursor: pointer; transition: transform .15s ease, background .15s ease, color .15s ease; }
+.docs-file::before { content: "▤  "; color: rgba(181,140,255,.65); font-size: 9px; }
+.docs-file:hover { background: rgba(181,140,255,.1); color: #fff; transform: translateX(2px); }
+.docs-file.active { background: linear-gradient(90deg, rgba(181,140,255,.22), rgba(108,229,237,.08)); border-left-color: #b58cff; color: #fff; }
+.docs-file-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs-file-date { flex: none; font-size: 8.5px; color: #7f769e; letter-spacing: .02em; }
+.docs-file.active .docs-file-date { color: #c9a8ff; }
+.docs-viewer-col { min-width: 0; min-height: 480px; }
+.docs-viewer-col .history-viewer-wrap { max-height: 640px; margin-bottom: 8px; }
+.docs-viewer-col .history-viewer { height: 640px; }
+.docs-body { max-height: none; overflow: visible; }
+.docs-empty { min-height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 42px 22px; border: 1px dashed rgba(181,140,255,.28); border-radius: 16px; background: radial-gradient(ellipse at 50% 0%, rgba(142,94,220,.12), transparent 60%), rgba(255,255,255,.015); }
+.docs-empty-icon { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; font-size: 27px; color: #e6d6ff; background: linear-gradient(145deg, rgba(181,140,255,.28), rgba(108,229,237,.12)); border: 1px solid rgba(208,190,255,.3); box-shadow: 0 10px 34px rgba(155,103,235,.28); }
+.docs-empty-title { font-size: 16px; font-weight: 700; color: #f5f0ff; letter-spacing: -.02em; }
+.docs-empty-copy { color: var(--muted); font-size: 11.5px; line-height: 1.65; max-width: 440px; margin: 0; }
+.docs-empty-copy code { font-family: ui-monospace, monospace; font-size: 10.5px; background: rgba(181,140,255,.14); padding: 1px 5px; border-radius: 5px; color: #ecd9ff; }
+.docs-empty-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 8px; }
+.docs-empty-chips button { font-family: ui-monospace, monospace; font-size: 10px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(210,198,255,.18); background: rgba(181,140,255,.09); color: #d9c8ff; cursor: pointer; transition: .2s; }
+.docs-empty-chips button:hover { background: rgba(181,140,255,.22); color: #fff; border-color: rgba(181,140,255,.5); transform: translateY(-1px); }
+.readme-select { position: relative; display: inline-block; }
+.readme-select::after { content: "▾"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: #c9a8ff; pointer-events: none; font-size: 10px; }
+.readme-select select { appearance: none; -webkit-appearance: none; background: rgba(181,140,255,.1); border: 1px solid rgba(210,198,255,.18); color: #f0e6ff; border-radius: 999px; padding: 6px 30px 6px 12px; font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; max-width: 280px; }
+.readme-select select:hover, .readme-select select:focus { border-color: rgba(181,140,255,.5); outline: none; }
+.readme-select select option { background: #17122b; color: #f0e6ff; }
+.readme-panel-body { padding: 0 14px; }
+.readme-panel-body .history-viewer-wrap { max-height: 560px; }
+.readme-panel-body .history-viewer { height: 560px; }
+@media(max-width:800px) { .docs-layout { grid-template-columns: 1fr; } .docs-tree-wrap { max-height: 260px; } .docs-empty { min-height: 280px; } }
+@media(max-width:640px) { .history-viewer, .docs-viewer-col .history-viewer, .readme-panel-body .history-viewer { height: 440px; } }
+
+
 
 .garden-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
 .garden-title { font-size: 20px; margin: 0; letter-spacing: -.03em; color: #f5f0ff; }
@@ -1074,6 +1135,66 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
     </div>
   </section>
 
+<section class="panel readme-panel" id="readmePanel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">📖 README</div>
+      <div class="panel-subtitle" id="readmePanelSub">Pick a README — rendered live from GitHub in the embedded viewer. Collapse hides the viewer, not the picker.</div>
+    </div>
+    <div class="history-actions">
+      <label class="readme-select">
+        <select id="readmeSelect" aria-label="Select a README file"></select>
+      </label>
+      <a id="readmeRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="readmeCollapseBtn" class="small-action" type="button" aria-expanded="true">Collapse ▾</button>
+    </div>
+  </div>
+  <div class="readme-panel-body" id="readmePanelBody">
+    <div id="readmeViewerWrap" class="history-viewer-wrap" hidden>
+      <iframe id="readmeViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="README viewer (embedded xsukax Markdown Viewer)"></iframe>
+    </div>
+    <div id="readmeBody" class="history-md md-body"></div>
+  </div>
+</section>
+
+<section class="panel docs-panel" id="docsPanel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">▤ Project docs</div>
+      <div class="panel-subtitle" id="docsPanelSub">Select a file in the tree to read it here (live from GitHub raw).</div>
+    </div>
+    <div class="history-actions">
+      <a id="docsRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
+      <button id="docsCloseBtn" class="small-action" type="button">Close</button>
+    </div>
+  </div>
+  <div class="docs-layout">
+    <div class="docs-tree-wrap">
+      <input id="docsSearch" class="search docs-search" type="search" placeholder="Filter docs files…" autocomplete="off">
+      <div class="docs-sort-row">
+        <span class="docs-sort-label">Sort</span>
+        <button type="button" data-docs-sort="date-desc" class="active">Newest</button>
+        <button type="button" data-docs-sort="date-asc">Oldest</button>
+        <button type="button" data-docs-sort="name">A–Z</button>
+      </div>
+      <div id="docsTree" class="docs-tree"></div>
+    </div>
+    <div class="docs-viewer-col">
+      <div id="docsViewerWrap" class="history-viewer-wrap" hidden>
+        <iframe id="docsViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="Project doc viewer (embedded xsukax Markdown Viewer)"></iframe>
+      </div>
+      <div id="docsBody" class="history-md docs-body md-body">
+      <div class="docs-empty">
+        <div class="docs-empty-icon">▤</div>
+        <div class="docs-empty-title">Pick a doc to read it here</div>
+        <p class="docs-empty-copy">Browse the tree on the left — 320 files from <code>docs/</code>, fetched live from GitHub and rendered in the embedded viewer.</p>
+        <div class="docs-empty-chips"><button type="button" data-quick-doc="docs/README.md">docs/README.md</button><button type="button" data-quick-doc="docs/INDEX.md">docs/INDEX.md</button><button type="button" data-quick-doc="docs/PROJECT_DOCS.md">docs/PROJECT_DOCS.md</button><button type="button" data-quick-doc="docs/DOCS_CONVENTIONS.md">docs/DOCS_CONVENTIONS.md</button></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
   <section class="panel garden-panel" id="gardenPanel">
     <div class="garden-head">
       <div>
@@ -1126,66 +1247,6 @@ pnpm run logs                     # blessed/Blessed log TUI (needs server runnin
   </select>
   <label class="search-wrap"><input class="search" id="search" type="search" placeholder="Find commits, files, authors, hashes..." autocomplete="off"></label>
 </div>
-<section class="panel readme-panel" id="readmePanel">
-  <div class="panel-head">
-    <div>
-      <div class="panel-title">📖 README</div>
-      <div class="panel-subtitle" id="readmePanelSub">Pick a README — rendered live from GitHub in the embedded viewer. Collapse hides the viewer, not the picker.</div>
-    </div>
-    <div class="history-actions">
-      <label class="readme-select">
-        <select id="readmeSelect" aria-label="Select a README file"></select>
-      </label>
-      <a id="readmeRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
-      <button id="readmeCollapseBtn" class="small-action" type="button" aria-expanded="false">Expand ▸</button>
-    </div>
-  </div>
-  <div class="readme-panel-body" id="readmePanelBody" hidden>
-    <div id="readmeViewerWrap" class="history-viewer-wrap" hidden>
-      <iframe id="readmeViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="README viewer (embedded xsukax Markdown Viewer)"></iframe>
-    </div>
-    <div id="readmeBody" class="history-md"></div>
-  </div>
-</section>
-
-<section class="panel docs-panel" id="docsPanel" hidden>
-  <div class="panel-head">
-    <div>
-      <div class="panel-title">▤ Project docs</div>
-      <div class="panel-subtitle" id="docsPanelSub">Select a file in the tree to read it here (live from GitHub raw).</div>
-    </div>
-    <div class="history-actions">
-      <a id="docsRawLink" class="small-action history-raw-link" href="#" target="_blank" rel="noopener">Open raw ↗</a>
-      <button id="docsCloseBtn" class="small-action" type="button">Close</button>
-    </div>
-  </div>
-  <div class="docs-layout">
-    <div class="docs-tree-wrap">
-      <input id="docsSearch" class="search docs-search" type="search" placeholder="Filter docs files…" autocomplete="off">
-      <div class="docs-sort-row">
-        <span class="docs-sort-label">Sort</span>
-        <button type="button" data-docs-sort="date-desc" class="active">Newest</button>
-        <button type="button" data-docs-sort="date-asc">Oldest</button>
-        <button type="button" data-docs-sort="name">A–Z</button>
-      </div>
-      <div id="docsTree" class="docs-tree"></div>
-    </div>
-    <div class="docs-viewer-col">
-      <div id="docsViewerWrap" class="history-viewer-wrap" hidden>
-        <iframe id="docsViewer" class="history-viewer" sandbox="allow-scripts allow-same-origin allow-popups" title="Project doc viewer (embedded xsukax Markdown Viewer)"></iframe>
-      </div>
-      <div id="docsBody" class="history-md docs-body">
-      <div class="docs-empty">
-        <div class="docs-empty-icon">▤</div>
-        <div class="docs-empty-title">Pick a doc to read it here</div>
-        <p class="docs-empty-copy">Browse the tree on the left — 320 files from <code>docs/</code>, fetched live from GitHub and rendered in the embedded viewer.</p>
-        <div class="docs-empty-chips"><button type="button" data-quick-doc="docs/README.md">docs/README.md</button><button type="button" data-quick-doc="docs/INDEX.md">docs/INDEX.md</button><button type="button" data-quick-doc="docs/PROJECT_DOCS.md">docs/PROJECT_DOCS.md</button><button type="button" data-quick-doc="docs/DOCS_CONVENTIONS.md">docs/DOCS_CONVENTIONS.md</button></div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-
 <section class="workspace">
 <div class="panel map-panel">
   <div class="panel-head">
@@ -2582,6 +2643,7 @@ $("docsBtn")?.addEventListener("click", () => {
 });
 $("docsCloseBtn")?.addEventListener("click", () => { $("docsPanel").hidden = true; });
 $("docsSearch")?.addEventListener("input", e => renderDocsTree(e.target.value.trim().toLowerCase()));
+renderDocsTree("");
 $("docsBody")?.addEventListener("click", e => { const b = e.target.closest("[data-quick-doc]"); if (b) loadDocFile(b.dataset.quickDoc); });
 document.querySelectorAll("[data-docs-sort]").forEach(btn => btn.addEventListener("click", () => {
   docsSortMode = btn.dataset.docsSort;
