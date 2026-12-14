@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a15">
+<title>GarTexHub — Project Handover</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0c0a15;
+  --panel: rgba(25,21,41,.82);
+  --line: rgba(210,198,255,.12);
+  --text: #f5f0ff;
+  --muted: #aaa1c4;
+  --soft: #7f769e;
+  --purple: #b58cff;
+  --pink: #ff83bd;
+  --cyan: #6ce5ed;
+  --mint: #8de7c2;
+  --amber: #ffc982;
+  --radius: 20px;
+  --shadow: 0 24px 70px rgba(0,0,0,.34);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(142,94,220,.23),transparent 35%),
+    radial-gradient(ellipse at 88% 12%,rgba(58,180,202,.14),transparent 30%),
+    radial-gradient(ellipse at 55% 100%,rgba(220,103,170,.10),transparent 35%),
+    var(--bg);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .13; z-index: 0;
+  background-image: radial-gradient(rgba(255,255,255,.42) .65px,transparent .65px);
+  background-size: 25px 25px;
+}
+.app { position: relative; z-index: 1; max-width: 1180px; margin: auto; padding: 27px clamp(14px,3vw,45px) 44px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg,rgba(181,140,255,.25),rgba(108,229,237,.13)); border: 1px solid rgba(208,190,255,.22); box-shadow: 0 8px 28px rgba(155,103,235,.17); font-size: 22px; }
+.brand-name { font-size: 17px; font-weight: 780; letter-spacing: -.04em; }
+.brand-sub { font-size: 10px; color: var(--soft); margin-top: 3px; letter-spacing: .12em; text-transform: uppercase; }
+.pill { display: flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); color: var(--muted); font-size: 11px; }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+.hero { margin-bottom: 22px; }
+.eyebrow { color: #c3a9ff; font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; margin-bottom: 12px; }
+h1.hero-title { font-size: clamp(30px,4.4vw,52px); line-height: 1.05; letter-spacing: -.06em; margin: 0; }
+.gradient { background: linear-gradient(100deg,#f3eaff,#c9a8ff 48%,#83e2ed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-copy { max-width: 720px; color: var(--muted); font-size: 12.5px; line-height: 1.7; margin: 13px 0 0; }
+.toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 22px; }
+.toc a { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.035); color: #cbb9f5; font-size: 10.5px; text-decoration: none; transition: .2s; }
+.toc a:hover { border-color: rgba(181,140,255,.5); background: rgba(181,140,255,.12); color: #fff; }
+.panel { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: clamp(18px,3.4vw,40px); }
+.md-body { font-size: 13.5px; line-height: 1.65; color: #ddd4ef; overflow-wrap: anywhere; }
+.md-body h1 { font-size: 26px; letter-spacing: -.04em; margin: 0 0 14px; color: #f5f0ff; }
+.md-body h2 { font-size: 20px; letter-spacing: -.03em; margin: 30px 0 10px; padding-top: 18px; border-top: 1px solid rgba(210,198,255,.1); color: #e6d6ff; scroll-margin-top: 18px; }
+.md-body h3 { font-size: 15px; margin: 20px 0 8px; color: #c9a8ff; }
+.md-body h4 { font-size: 13px; margin: 16px 0 6px; color: #a8e6f5; }
+.md-body p { margin: 0 0 11px; }
+.md-body a { color: var(--cyan); text-decoration: none; }
+.md-body a:hover { text-decoration: underline; }
+.md-body strong { color: #fff; }
+.md-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: rgba(181,140,255,.14); border: 1px solid rgba(181,140,255,.16); padding: 1px 5px; border-radius: 5px; color: #ecd9ff; }
+.md-body pre { background: rgba(8,6,16,.85); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow: auto; margin: 10px 0 14px; }
+.md-body pre code { background: none; border: 0; padding: 0; color: #c8f7e3; font-size: 11.5px; line-height: 1.55; }
+.md-body blockquote { border-left: 3px solid var(--purple); background: rgba(181,140,255,.07); margin: 0 0 12px; padding: 8px 14px; border-radius: 0 10px 10px 0; color: #cfc0ec; }
+.md-body ul, .md-body ol { margin: 0 0 12px; padding-left: 22px; }
+.md-body li { margin-bottom: 5px; }
+.md-body li > ul, .md-body li > ol { margin-top: 5px; }
+.md-body hr { border: 0; height: 1px; background: linear-gradient(90deg,transparent,rgba(181,140,255,.4),rgba(108,229,237,.35),transparent); margin: 26px 0; }
+.md-body table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 11.5px; display: block; overflow-x: auto; }
+.md-body th { background: rgba(181,140,255,.16); color: #f0e6ff; font-weight: 700; text-align: left; }
+.md-body th, .md-body td { border: 1px solid rgba(210,198,255,.13); padding: 7px 10px; vertical-align: top; }
+.md-body tr:nth-child(even) td { background: rgba(255,255,255,.022); }
+.md-body img { max-width: 100%; border-radius: 10px; }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #716986; font-size: 9.5px; padding: 18px 3px 0; }
+.footer strong { color: #a99bc7; }
+@media(max-width:640px) {
+  .app { padding: 16px 11px 30px; }
+  .panel { padding: 16px 14px; }
+  .md-body { font-size: 12.5px; }
+}
+@media print {
+  body { background: #fff; }
+  .toc, .pelican-topbar { display: none; }
+  .panel { box-shadow: none; border-color: #ddd; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✧</div>
+      <div>
+        <div class="brand-name">commit garden</div>
+        <div class="brand-sub">gartexhub handover</div>
+      </div>
+    </div>
+    <div class="pill"><span class="dot"></span><span>Generated from HANDOVER.md @ 8293ac62</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Project Handover · GarTexHub</div>
+    <h1 class="hero-title">Every change tells a<br><span class="gradient">little story.</span></h1>
+    <p class="hero-copy">Developer-to-developer handover for the GarTexHub B2B textile marketplace — stack, architecture, environment, deployment, specs and the collaboration playbook, in the Commit Garden theme.</p>
+  </section>
+
+  <nav class="toc" aria-label="Contents"><a href="#1-project-amp-tech-stack-overview">1. Project &amp; Tech Stack Overview</a><a href="#2-complete-directory-amp-architecture-map">2. Complete Directory &amp; Architecture Map</a><a href="#3-environment-variables-env-example-audit">3. Environment Variables (.env.example Audit)</a><a href="#4-local-development-amp-build-commands">4. Local Development &amp; Build Commands</a><a href="#5-database-amp-storage-layer">5. Database &amp; Storage Layer</a><a href="#6-backend-api-services-amp-real-time-architecture">6. Backend API, Services &amp; Real-Time Architecture</a><a href="#7-frontend-routing-auth-amp-state">7. Frontend Routing, Auth &amp; State</a><a href="#8-third-party-integrations">8. Third-Party Integrations</a><a href="#9-production-deployment-amp-known-constraints">9. Production Deployment &amp; Known Constraints</a><a href="#10-known-incomplete-features-stubs-amp-critical-caveats">10. Known Incomplete Features, Stubs &amp; Critical Caveats</a><a href="#11-client-amp-collaboration-context-working-with-the-product-owner">11. Client &amp; Collaboration Context (Working with the Product Owner)</a><a href="#12-spec-baselines-unreconciled-conflicts-amp-confirmed-open-bugs">12. Spec Baselines, Unreconciled Conflicts &amp; Confirmed Open Bugs</a><a href="#13-complete-project-amp-technical-structure-root-level-2-level-3">13. Complete Project &amp; Technical Structure (Root → Level 2 → Level 3)</a></nav>
+
+  <section class="panel">
+    <div class="md-body">
+<h1>GarTexHub — Project Handover</h1>
+<blockquote>
+<p>Developer-to-developer technical handover for the GarTexHub B2B textile marketplace.
+Written from the code at <code>main</code> @ <code>c4b73954</code> (2026-12-13). Secret <strong>values</strong> are never reproduced;
+environment variables are listed by name with safe placeholders only.
+Companion audit: <code>.env.example</code> (root). Known-issue log: <code>AGENTS.md</code>. Commit history: <code>history/</code> (1,100 files).</p>
+</blockquote>
+<hr>
+<blockquote>
+<p><strong>Handover Boundary &amp; Liability Note</strong>
+Handover generated at commit <code>c4b73954</code> on 2026-12-13.
+Outgoing developer support concludes upon handover;
+all personal AI subscriptions, local test accounts, and personal keys will be disconnected on <strong>[Date]</strong>.</p>
+</blockquote>
+<h3>Live Test Account Credentials (Redacted/Safe)</h3>
+<p>No live passwords are stored in this repository (by design). Accounts are created with env-supplied passwords only:</p>
+<ul>
+<li><strong>Production owner account</strong> — exists in the production database; created via <code>scripts/db/create-owner-admin.mjs</code> (<code>OWNER_EMAIL</code> default <code>admin@gmail.com</code>, <code>OWNER_NAME</code> default <code>Admin</code>, role <code>owner</code>, verified, premium). Password was supplied via <code>OWNER_PASSWORD</code> env at creation and is <strong>not recorded anywhere in the repo</strong> — the successor must obtain/rotate it out-of-band at handover.</li>
+<li><strong>Local dev admin identity</strong> — <code>ADMIN_TEST_EMAIL</code> (placeholder <code>owner@example.com</code> in <code>.env.example</code>): set it to your own dev account's email; it only labels the default local admin, it grants nothing by itself.</li>
+<li><strong>Passkeys</strong> — WebAuthn credentials are per-person/device: the outgoing developer's registered passkeys must be deleted and the successor's registered at handover (Settings → Security).</li>
+<li><strong>Automated tests</strong> — Jest suites use synthetic in-code fixtures (no live accounts, no real credentials); safe to run anywhere.</li>
+<li><strong>Rotate at handover:</strong> every secret in §3 marked required, plus the credentials exposed by commit 1095 (§10.4) — treat all personal keys of the outgoing developer as disconnected per the boundary note above.</li>
+</ul>
+<hr>
+<h2 id="1-project-amp-tech-stack-overview">1. Project &amp; Tech Stack Overview</h2>
+<p>Single root <code>package.json</code> (<code>name: gartexhub</code>, <code>&quot;type&quot;: &quot;module&quot;</code> — pure ESM, no separate client/server manifests), <code>packageManager: pnpm@9.15.9</code>. There is <strong>no <code>engines</code> field</strong>; several current dependencies require Node ≥22 (<code>mermaid@12</code>, <code>ink@7</code>, <code>commander@15</code>, <code>@mermaid-js/parser</code>, <code>pdfjs-dist@5.7</code> needs ≥22.13) — CI test matrix runs Node 20 (with <code>EBADENGINE</code> warnings) and 22.x. <strong>Use Node 22.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice (exact versions from <code>package.json</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>React 19.2 + ReactDOM 19.2, Vite 6.3 (<code>@vitejs/plugin-react</code>), React Router DOM 7.13, Redux Toolkit 2.12 + react-redux 9.3, Framer Motion 12.36, Tailwind CSS v4 (<code>@tailwindcss/vite</code> + <code>@tailwindcss/typography</code>), Lucide icons, Recharts 2.12, react-markdown 10 + remark/rehype plugin set, Mermaid 12, react-syntax-highlighter/Prism, Leaflet, Lenis</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Express 5.2, <code>ws</code> 8.19, Prisma 6.19.3 (<code>@prisma/client</code>, pinned exact), PostgreSQL, Helmet 8.1, <code>cors</code>, <code>express-rate-limit</code> 8.5.2, <code>multer</code> uploads, <code>sharp</code> image processing, <code>pdfkit</code>/<code>xlsx</code> exports, <code>bcryptjs</code>, <code>jsonwebtoken</code>, <code>@simplewebauthn/*</code> 13.3 (passkeys)</td>
+</tr>
+<tr>
+<td>Search / cache / vectors</td>
+<td>OpenSearch (<code>@opensearch-project/opensearch</code> 2.13) with DB fallback; Qdrant (<code>@qdrant/qdrant-js</code>) + BGE-M3 embeddings / BGE-Reranker; Valkey via <code>@valkey/valkey-glide</code> 2.6 (<code>server/utils/valkey.js</code>) with in-memory fallback</td>
+</tr>
+<tr>
+<td>AI</td>
+<td><code>@opencode/client</code> 2.0 + <code>opencode-ai</code> 1.15 (embedded/spawned <code>opencode serve</code>), <code>@google/genai</code> 2.3 (Gemini), Ollama (local, <code>OLLAMA_*</code>), OpenRouter, HuggingFace embeddings; Python sidecar <code>PythonAi/HaramDetection/</code> (YOLO moderation, optional)</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>nodemailer</code> 6.10 transports in <code>server/services/emailService.js</code>: SMTP, Gmail App-Password SMTP, <code>gmail_api</code> (Gmail REST), Brevo relay semantics (see §8)</td>
+</tr>
+<tr>
+<td>PWA / desktop</td>
+<td><code>vite-plugin-pwa</code> 2.0 (<code>injectManifest</code>, <code>src/sw.js</code>), Workbox (<code>workbox-window</code>), offline Dexie/IndexedDB (<code>HyperCache</code>), Electron 32 (<code>electron/main.cjs</code>, <code>npm run app</code>)</td>
+</tr>
+<tr>
+<td>Tooling/tests</td>
+<td>Biome 2.6.3 (lint+format, <code>biome.json</code> schema 2.6.3 — local install must match), Jest 29.5 + <code>babel-jest</code> + Testing Library (unit+integration, <code>tests/</code>), Playwright 1.64 (e2e), Allure reporting, Husky 9 pre-commit gate (<code>.husky/pre-commit</code>), TypeScript 6 (types only; app code is JS/JSX ESM)</td>
+</tr>
+<tr>
+<td>Log TUI</td>
+<td><code>blessed</code> aliased to <code>neo-blessed@0.2.0</code> (<strong>always import from <code>&quot;blessed&quot;</code></strong>, never <code>&quot;neo-blessed&quot;</code> — shared instance with <code>blessed-contrib</code>), Ink 7 React TUI (<code>server/tui/ink/</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Key runtime scripts are in §4. <code>allowScripts</code> in <code>package.json</code> allowlists install scripts for <code>@prisma/*</code>, <code>electron</code>, <code>esbuild</code>, <code>opencode-ai</code>, <code>@google/genai</code>, <code>protobufjs</code> (pnpm <code>onlyBuiltDependencies</code> style).</p>
+<h2 id="2-complete-directory-amp-architecture-map">2. Complete Directory &amp; Architecture Map</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code> (375 files)</td>
+<td>React SPA. <code>src/main.jsx</code> entry, <code>src/App.jsx</code> router + role gates, <code>src/pages/</code> (incl. <code>admin/sections/</code>), <code>src/components/</code> (incl. <code>support/</code>, <code>chat/</code>, <code>feed/</code>, <code>ui/</code>), <code>src/lib/</code> (auth, logger, realtime clients, ThemeProvider, route health), <code>src/store/</code> (Redux: <code>themeSlice</code>, <code>configSlice</code>, <code>toastSlice</code>, <code>userSlice</code>), <code>src/hooks/</code>, <code>src/theme/themes/*.css</code> (12 generated themes), <code>src/sw.js</code> (service worker), <code>src/tailwind.css</code> (Tailwind v4 <code>@theme</code>)</td>
+</tr>
+<tr>
+<td><code>server/</code> (587 files incl. uploads/logs)</td>
+<td>Express API + WS + workers. Entry <code>server/server.js</code> (~1,400 lines: boot, middleware, 63 mounts, WS, intervals/workers). <code>server/routes/</code> 63 routers, <code>server/controllers/</code>, <code>server/services/</code> 113 services, <code>server/middleware/</code> (auth, ratelimit, security, capture), <code>server/utils/</code> (prisma, localStore, logger, valkey, corsPolicy, gatedStaticGuard…), <code>server/log/</code> (log hub/transport/search), <code>server/tui/</code> (blessed + Ink dashboards), <code>server/realtime/</code> (<code>realtimeBus.js</code>), <code>server/workers/</code> (case retention, lead reminders), <code>server/uploads/</code> (runtime files, see §5)</td>
+</tr>
+<tr>
+<td><code>shared/</code> (9 files)</td>
+<td>Code shared by client+server: <code>dealLifecycle.js</code>, <code>workflowLifecycle.js</code>, <code>requirementValidation.js</code>, <code>event-taxonomy.json</code>, <code>assistant/faqEngine.js</code>, <code>config/{boostPricing,geo,passwordPolicy,platformTaxonomy}.js</code></td>
+</tr>
+<tr>
+<td><code>prisma/</code></td>
+<td><code>schema.prisma</code> (104 models), <code>migrations/</code> (28 migrations), <code>migrations_hypercache_draft.sql</code> (draft, <strong>not</strong> an applied migration). No seed file — backfills live in <code>scripts/db/</code>.</td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td>Static assets copied to <code>dist/</code>: favicons, <code>manifest.json</code>, <code>robots.txt</code>, <code>sitemap.xml</code>, <code>pages.xml</code>, <code>og-image.png</code>, screenshots, Google site-verification HTML</td>
+</tr>
+<tr>
+<td><code>scripts/</code> (35)</td>
+<td><code>ci/</code> (reindex, smoke), <code>db/</code> (backfills, create-owner-admin), <code>docs/</code> (reference generator), <code>perf/</code>, plus <code>diagnose.mjs</code>, <code>supervise-server.mjs</code>, <code>neon-report/allure</code> reporters</td>
+</tr>
+<tr>
+<td><code>tests/</code> (132)</td>
+<td>Jest unit (<code>tests/unit/</code>) + integration (<code>tests/integration/</code>, incl. investigation spike), Playwright e2e specs</td>
+</tr>
+<tr>
+<td><code>electron/</code></td>
+<td><code>main.cjs</code> desktop wrapper (loads built <code>dist/</code> + API server)</td>
+</tr>
+<tr>
+<td><code>PythonAi/</code></td>
+<td>Python ML sidecar (Haram/YOLO detection + venv; tens of thousands of venv files — ignore in audits)</td>
+</tr>
+<tr>
+<td><code>docs/</code>, <code>atlas/</code>, <code>brand/</code>, <code>wiki-assets/</code></td>
+<td>Documentation (321 files), generated architecture atlas (26), brand SVGs (7), wiki assets (13). <code>history/</code> (excluded from Jekyll) is the per-commit record.</td>
+</tr>
+<tr>
+<td><code>codex-transcript-viewer/</code></td>
+<td>Git submodule (<code>masonc15/codex-transcript-viewer</code>)</td>
+</tr>
+<tr>
+<td>Root</td>
+<td><code>vite.config.js</code>, <code>biome.json</code>, <code>render.yaml</code> (deploy blueprint), <code>docker-compose.yml</code> (ollama/qdrant/opensearch/valkey), <code>AgENTS.md</code>/<code>AGENTS.md</code> issue log, <code>_config.yml</code> (Jekyll: excludes only <code>history</code>), <code>index.html</code> (PWA/SEO shell + theme bootstrap)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How layers connect:</strong> Browser SPA (<code>src/</code>) calls <code>/api/*</code> via <code>src/lib/auth.js#apiRequest</code> (Vite dev proxy → <code>:4000</code>; production same-origin when <code>SERVE_DIST</code> serves <code>dist/</code>). <code>server/server.js</code> mounts routers → controllers → services → Prisma (<code>server/utils/prisma.js</code>) / <code>localStore</code> (AppState JSON). Cross-cutting realtime: one <code>ws</code> server split by upgrade path (<code>/ws/logs</code> vs assistant/chat/call rooms) plus SSE feeds and an in-process <code>realtimeBus</code> EventEmitter. <code>shared/</code> is imported by both sides via relative paths.</p>
+<h2 id="3-environment-variables-env-example-audit">3. Environment Variables (<code>.env.example</code> Audit)</h2>
+<p>Method: every <code>process.env.X</code> / <code>import.meta.env.X</code> in <code>src/</code>, <code>server/</code>, <code>shared/</code>, <code>scripts/</code>, <code>electron/</code> (220 unique server-side names, 6 Vite names) compared with the 181 keys in <code>.env.example</code>. <strong>Safe placeholders only — no real secrets.</strong> <code>*</code> = referenced in code but <strong>missing from <code>.env.example</code></strong> (audit gaps to add). Platform-injected names (<code>CI</code>, <code>RENDER</code>, <code>GIT_COMMIT</code>, …) need no action.</p>
+<h3>Boot-fatal (server refuses to start)</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Used in</th>
+<th>Placeholder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td><code>server/utils/db.js</code>, Prisma</td>
+<td><code>postgresql://user:password@localhost:5432/gartexhub?schema=public</code></td>
+</tr>
+<tr>
+<td><code>JWT_SECRET</code></td>
+<td><code>server/middleware/auth.js</code> (<code>signToken</code>)</td>
+<td>long random string (≥32 chars recommended: <code>openssl rand -hex 32</code>)</td>
+</tr>
+<tr>
+<td><code>UPLOADS_SIGNING_SECRET</code></td>
+<td><code>server/utils/signedFileUrl.js</code>, file-access routes</td>
+<td>64-char hex; <strong>required ≥32 chars</strong> (<code>render.yaml</code> declares <code>generateValue: true</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Core server / JWT / CORS</h3>
+<p><code>PORT</code> (4000, <code>server/server.js</code>), <code>NODE_ENV</code>, <code>APP_BASE_URL</code> (links/emails; <code>RENDER_EXTERNAL_URL</code> auto-fallback), <code>JWT_ISSUER</code>/<code>JWT_AUDIENCE</code>, <code>REQUEST_TIMEOUT_MS</code> (default 45000), <code>AI_REQUEST_TIMEOUT_MS</code> (AI routes only, never below global), <code>ALLOW_DB_OFFLINE</code> (dev-only degraded boot), <code>SERVE_DIST</code> (serve <code>dist/</code> from API), <code>USE_SQL_CRM</code>/<code>CRM_SQL_ENABLED</code>, <code>ALLOWED_WS_ORIGINS</code>, <code>CORS_ALLOWED_ORIGINS*</code> (<code>server/utils/corsPolicy.js</code>), <code>DIST_DIR*</code> (<code>server/server.js</code> static root override).</p>
+<h3>AI providers</h3>
+<p><code>AI_ENABLED</code>, <code>AI_PRIMARY_PROVIDER</code>, <code>AI_FALLBACK_PROVIDER</code> (<code>ollama|openrouter|gemini|huggingface|opencode|none</code>), <code>AI_HANDOFF_THRESHOLD</code>, <code>AI_HALLUCINATION_THRESHOLD</code>, <code>AI_HARAM_ANALYTICS_ENABLED</code>, <code>AI_SEARCH_ENABLED</code>, <code>CASE_AI_PROVIDER*</code>, <code>CASE_AI_TIMEOUT_MS*</code>, <code>ASSISTANT_FAQ_FALLBACK_MS*</code>; Ollama: <code>OLLAMA_HOST/PORT/MODEL/TIMEOUT_MS</code>, <code>OLLAMA_CHAT_ENDPOINT</code>, <code>OLLAMA_COMPLETION_ENDPOINT</code>; OpenRouter: <code>OPENROUTER_API_KEY/MODEL/TIMEOUT_MS/REFERER/APP_TITLE/BASE_URL*</code>; Gemini: <code>GEMINI_API_KEY/MODEL/TIMEOUT_MS</code>; OpenCode: <code>OPENCODE_ENABLED</code>, <code>OPENCODE_BIN</code>, <code>OPENCODE_BASE_URL</code>, <code>OPENCODE_PROVIDER_ID</code>, <code>OPENCODE_MODEL_ID</code>, <code>OPENCODE_TIMEOUT_MS</code>, <code>OPENCODE_READY_TIMEOUT_MS</code> (default 180000), <code>OPENCODE_SERVER_PASSWORD*</code> (basic-auth password for spawned servers), <code>OPENCODE_EAGER_START*</code>.</p>
+<h3>Search / vectors / cache</h3>
+<p><code>OPENSEARCH_URL</code>, <code>OPENSEARCH_USERNAME</code>, <code>OPENSEARCH_PASSWORD</code> (<strong><code>sync: false</code> in render.yaml — set in Render dashboard</strong>), <code>OPENSEARCH_REQUIRED</code>, <code>QDRANT_URL</code>, <code>QDRANT_API_KEY</code>, <code>EMBEDDING_PROVIDER/URL/API_KEY/MODEL/DIMENSION</code>, <code>RERANKER_PROVIDER/URL/API_KEY/MODEL</code>, <code>VALKEY_URL</code> (<code>rediss://…</code> for TLS; falls back to in-memory cache if unset).</p>
+<h3>Support investigation runtime</h3>
+<p><code>INVESTIGATION_CONCURRENCY</code>, <code>INVESTIGATION_QUEUE_MAX_DEPTH</code>, <code>SUPPORT_MAX_OPEN_CASES</code>, <code>INVESTIGATION_AGENT_TIMEOUT_MS*</code>, <code>INVESTIGATION_AGENT_TOOL_BUDGET*</code>, <code>CASE_RETENTION_DAYS*</code>, <code>CASE_RETENTION_INTERVAL_MS*</code>, <code>OPENCODE_INVESTIGATION_MODELS</code> / <code>OPENCODE_INVESTIGATION_PASSWORD</code> (in <code>.env.example</code>; consumed by the spawned runtime's config, not read by direct <code>process.env</code> name in the main process), <code>GITHUB_PERSONAL_ACCESS_TOKEN</code>, <code>GITHUB_SUPPORT_REPO*</code>, <code>GITHUB_ISSUES_MAX*</code>, <code>GHT_PLUGIN_SINK_URL*</code> (MCP plugin sink), <code>RENDER_API_KEY</code>, <code>CONTEXT7_API_KEY</code> (MCP servers declared <strong>only</strong> in <code>.opencode/opencode.mcp.optional.json</code> with <code>{env:…}</code> interpolation — never in the project <code>.opencode/opencode.json</code>, see AGENTS.md §23).</p>
+<h3>Email / SMS / notifications</h3>
+<p><code>EMAIL_PROVIDER</code> (<code>smtp|gmail|gmail_api</code>; investigation reports pin <code>gmail</code>), <code>SMTP_HOST/PORT/USER/PASS/SECURE/FROM</code>, <code>GMAIL_USER</code>, <code>GMAIL_APP_PASSWORD</code>, <code>GMAIL_SMTP_HOST/PORT/SECURE</code>, <code>GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN/SENDER</code>, <code>INVESTIGATION_REPORT_EMAIL_PROVIDER</code>, <code>SMS_PROVIDER</code>, <code>SMS_API_KEY</code>, <code>SLACK_WEBHOOK_URL</code>. Resolution order in <code>server/services/emailService.js</code>: pinned provider → <code>EMAIL_PROVIDER</code> → admin DB config.</p>
+<h3>Admin security (<code>server/middleware/adminSecurity.js</code>, <code>adminStepUp.js</code>, <code>adminDualConfirm.js</code>)</h3>
+<p><code>ADMIN_OWNER_EMAILS</code>, <code>ADMIN_OWNER_IDS</code>, <code>ADMIN_TEST_EMAIL</code> (local-dev default admin), <code>ADMIN_IP_ALLOWLIST</code>, <code>ADMIN_DEVICE_ALLOWLIST</code>, <code>ADMIN_EXEC_ENABLED/ALLOWLIST/ALLOW_ANY/TIMEOUT_MS</code>, <code>ADMIN_MFA_REQUIRED/METHODS/CODE</code>, <code>ADMIN_STEPUP_CODE/MAX_MINUTES</code> (headers <code>x-admin-stepup</code>), <code>ADMIN_EXPORT_CODE_PRIMARY/SECONDARY</code>. Bootstrap script only: <code>OWNER_NAME/EMAIL/PASSWORD*</code> (<code>scripts/db/create-owner-admin.mjs</code>).</p>
+<h3>E-sign, storage-status, banking (mostly status/config only)</h3>
+<p><code>ESIGN_PROVIDER_TYPE</code> (<code>http|dropbox_sign</code>), <code>ESIGN_PROVIDER_URL</code>, <code>ESIGN_PROVIDER_API_KEY</code>, <code>ESIGN_DROPBOX_SIGN_API_KEY</code>, <code>ESIGN_RETURN_URL</code>, <code>ESIGN_WEBHOOK_SECRET</code>, <code>ESIGN_WEBHOOK_RETRY_INTERVAL_MS</code>, <code>ESIGN_WEBHOOK_MAX_ATTEMPTS</code>, <code>ESIGN_WEBHOOK_RETRY_BACKOFF_MS</code>, <code>ESIGN_WEBHOOK_NONCE_RETENTION_MS</code>, <code>ESIGN_WEBHOOK_TOLERANCE_SECONDS</code>; <code>SIGNATURE_PROVIDER/CLIENT_ID/CLIENT_SECRET*</code> (integration status); <code>S3_BUCKET/ACCESS_KEY</code>, <code>GCS_BUCKET/ACCESS_KEY</code>, <code>SPACES_BUCKET/ACCESS_KEY</code> (<strong>status-check only</strong> — see §10); <code>BANK_API_BASE/KEY</code> (reference lookups).</p>
+<h3>Feed/boost/analytics tunables</h3>
+<p><code>FEED_BOOST_DECAY_DAYS</code>, <code>FEED_BOOST_MULTIPLIER</code> (.env.example) vs <code>FEED_BOOST_WINDOW_DAYS*</code>, <code>FEED_BOOST_MIN_ACCOUNT_AGE_HOURS*</code> (note: code reads <code>_HOURS</code>, example documents <code>_DAYS</code> — audit discrepancy), <code>FEED_BOOST_MAX_MULTIPLIER*</code>, <code>FEED_BOOST_MIN_ACTIVITY_QUALITY*</code>, <code>FEED_BOOST_MIN_PROFILE_COMPLETENESS*</code>, <code>BOOST_DEFAULT_DURATION_DAYS/MULTIPLIER/PRICE_USD*</code>, <code>FEED_SPAM_KEYWORD_LIMIT/DUPLICATE_RATIO_LIMIT/MIN_WORD_VARIETY</code>, <code>FEED_ABUSE_RAPID_MAX_POSTS/WINDOW_MINUTES</code>, <code>ANALYTICS_FLUSH_INTERVAL_MS*</code>, <code>EVENT_QUALITY_REPORT_INTERVAL_MS</code>, <code>JOIN_REQUEST_REMINDER_INTERVAL_MS</code>, <code>LEAD_REMINDER_INTERVAL_MS</code>, <code>AUTO_RATING_DAYS</code>, <code>EVENTS_ALLOW_UNKNOWN_TYPES</code>.</p>
+<h3>Realtime / calls / passkeys</h3>
+<p><code>STUN_URLS</code>, <code>TURN_URLS</code>, <code>TURN_USERNAME</code>, <code>TURN_CREDENTIAL</code>, <code>TURN_SHARED_SECRET</code>, <code>TURN_TTL_SECONDS</code>, <code>PASSKEY_RP_ID</code>, <code>PASSKEY_RP_NAME</code>.</p>
+<h3>Logging, crash, memory, ops</h3>
+<p><code>CRASH_LOG_ENABLED/DIR/MAX_SIZE_MB/MAX_FILES/DATABASE_ENABLED</code> (in example; read via helper indirection), <code>CRASH_PERSIST_TIMEOUT_MS</code>, <code>CRASH_UNHANDLED_REJECTION</code> (<code>log|fatal</code>), <code>CRASH_RESTART_*</code> (local supervisor only), <code>SHUTDOWN_TIMEOUT_MS</code>, <code>DB_STARTUP_MAX_WAIT_MS</code>, <code>MEMORY_WARN_RSS_MB</code>, <code>MEMORY_CHECK_INTERVAL_MS</code>, <code>MEMORY_GUARD*</code>, <code>DB_QUERY_TRACE*</code>, <code>SYSLOG_PORT/CERT_DIR/CERT_SUBJ</code>, <code>SYSLOG_ENABLED*</code>; Log hub/TUI: <code>LOG_DIR*</code>, <code>LOG_FILE*</code>, <code>REQUEST_LOG_FILE*</code>, <code>LOG_BUFFER_SIZE*</code>, <code>LOG_GROUP_SIZE*</code>, <code>LOG_PRETTY*</code>, <code>LOG_QUIET*</code>, <code>LOG_TUI_AUTO*</code> (0/false/off disables; production off unless forced), <code>LOG_WS_URL*</code>, <code>LOG_WS_NAME*</code>, <code>TUI_BUFFER*</code>, <code>NO_MOUSE*</code>.</p>
+<h3>Caches / misc code-read</h3>
+<p><code>AUTH_CACHE_TTL_MS*</code>, <code>APP_STATE_CACHE_TTL_MS*</code>, <code>BUILD_ID*</code>, <code>GIT_COMMIT*</code>, <code>RENDER_GIT_COMMIT*</code> (crash reports), <code>SUPERVISED_ENTRY*</code> (supervisor), <code>HARAM_DETECTION_DIR</code>, <code>VENV_DIR</code>, <code>IDS_API_URL/LOG_PATH/SOURCE</code>.</p>
+<h3>Legacy / reserved (declared, capability-status only)</h3>
+<p><code>RADIUS_HOST/SECRET</code>, <code>TACACS_HOST/SECRET</code>, <code>NETFLOW_API/COLLECTOR</code>, <code>WIFI_CONTROLLER_API</code>, <code>PHPMYADMIN_URL</code>, <code>REGISTRAR_PROVIDER/API_TOKEN</code> — surfaced via <code>server/services/integrationStatusService.js</code>; no live feature consumes them.</p>
+<h3>Frontend (<code>import.meta.env</code>, build-time inlined)</h3>
+<p><code>VITE_API_URL</code> (default <code>/api</code>, <code>src/lib/auth.js</code>), <code>VITE_WS_URL</code>, <code>VITE_ICE_SERVERS</code> (JSON, <code>src/pages/CallInterface.jsx</code>), <code>VITE_OPENSEARCH_URL*</code> (admin server section only — <strong>missing from .env.example</strong>), plus Vite-builtins <code>DEV</code>/<code>PROD</code>. Also read at build/dev time in <code>vite.config.js</code>: <code>VITE_BASE_URL</code> (default <code>/</code> — must stay absolute), <code>VITE_API_PROXY</code> (default <code>http://localhost:4000</code>), <code>VITE_ALLOWED_HOSTS</code>.</p>
+<h2 id="4-local-development-amp-build-commands">4. Local Development &amp; Build Commands</h2>
+<p>Prereqs: Node 22, pnpm 9.15.9 (<code>packageManager</code> field; Corepack will provide it), PostgreSQL reachable, and a <code>.env</code> copied from <code>.env.example</code> with real <code>DATABASE_URL</code>/<code>JWT_SECRET</code>/<code>UPLOADS_SIGNING_SECRET</code>. Optional local services via <code>docker compose</code> (<code>ollama</code>, <code>qdrant</code>, <code>opensearch</code>, <code>valkey</code>).</p>
+<pre><code class="language-bash">pnpm install                      # respects packageManager pin; runs husky prepare
+npx prisma generate               # or: pnpm run db:generate
+npx prisma migrate deploy         # production-style apply (against your dev DB)
+# first admin (local dev): OWNER_EMAIL=… OWNER_PASSWORD=… OWNER_NAME=… node scripts/db/create-owner-admin.mjs
+pnpm run server                   # API on :4000 (node server/server.js)
+pnpm run dev                      # Vite dev server (proxies /api, /uploads, /ws → :4000)
+pnpm run dev:full                 # server + frontend concurrently (host 0.0.0.0)
+pnpm run dev:all / pnpm run local # docker ollama+qdrant + pull models + dev:full
+pnpm run build                    # vite build → dist/ (hidden sourcemaps)
+pnpm run start:prod               # node server/server.js (serves dist/ when SERVE_DIST=1)
+pnpm run logs                     # blessed/Blessed log TUI (needs server running; --ink for Ink TUI)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dev</code> / <code>preview</code></td>
+<td>Vite dev server / preview built <code>dist/</code></td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td><code>vite build</code> (manual vendor chunks, shell-only PWA precache, theme CSS map)</td>
+</tr>
+<tr>
+<td><code>server</code> / <code>start:prod</code></td>
+<td>API server (<code>server/server.js</code>)</td>
+</tr>
+<tr>
+<td><code>server:supervised</code></td>
+<td><code>scripts/supervise-server.mjs</code> — local auto-restart supervisor (ignored on Render)</td>
+</tr>
+<tr>
+<td><code>logs</code> / <code>logs:blessed</code></td>
+<td>Log dashboard TUI (<code>--ink</code>/<code>--mode-more-cool</code> go to Ink; see §6)</td>
+</tr>
+<tr>
+<td><code>dev:full</code>, <code>dev:all</code>, <code>local</code></td>
+<td>Convenience full-stack (+ optional docker Ollama/Qdrant + model pulls)</td>
+</tr>
+<tr>
+<td><code>app</code></td>
+<td>Build + server + Electron shell (<code>electron/main.cjs</code>)</td>
+</tr>
+<tr>
+<td><code>db:generate</code> / <code>db:migrate:dev</code> / <code>db:migrate:prod</code> / <code>db:studio</code></td>
+<td>Prisma client gen / dev migrations / deploy migrations / Studio</td>
+</tr>
+<tr>
+<td><code>db:backfill:*</code></td>
+<td>One-off data backfills (org-operations policies, free-agent limit, support attachments)</td>
+</tr>
+<tr>
+<td><code>test</code> / <code>test:unit</code> / <code>test:integration</code> / <code>test:spike</code> / <code>test:coverage</code></td>
+<td>Jest with <code>--experimental-vm-modules</code> (ESM); spike = investigation read-only integration test</td>
+</tr>
+<tr>
+<td><code>test:e2e</code></td>
+<td>Playwright (<code>test-results/</code> output)</td>
+</tr>
+<tr>
+<td><code>test:report</code> / <code>test:allure</code> / <code>test:report:open</code></td>
+<td>Neon/Allure HTML reports (<code>reports/</code>)</td>
+</tr>
+<tr>
+<td><code>lint</code> / <code>format</code> / <code>check</code></td>
+<td>Biome check / format-write / check-write (<strong><code>check</code> is repo-wide <code>--write</code> — see AGENTS.md §21 warning</strong>)</td>
+</tr>
+<tr>
+<td><code>ci:reindex</code> / <code>ci:smoke</code> / <code>ci:full</code></td>
+<td>OpenSearch reindex (from DB rows) / smoke query / all three</td>
+</tr>
+<tr>
+<td><code>diagnose</code></td>
+<td><code>scripts/diagnose.mjs</code> environment/DB diagnostics CLI</td>
+</tr>
+<tr>
+<td><code>worker:lead-reminders</code></td>
+<td>Standalone lead-reminder worker entry</td>
+</tr>
+<tr>
+<td><code>ai:eval</code></td>
+<td>AI extraction regression runner</td>
+</tr>
+<tr>
+<td><code>docs:generate</code> / <code>docs:check</code></td>
+<td>Generated API/docs reference (<code>scripts/docs/generate-reference.mjs</code>)</td>
+</tr>
+<tr>
+<td><code>dev:services</code> / <code>dev:models</code></td>
+<td><code>docker compose up -d ollama qdrant</code>; pull Ollama models</td>
+</tr>
+</tbody>
+</table>
+<p>Quality gate: Husky pre-commit (<code>.husky/pre-commit</code>, requires <code>git config core.hooksPath .husky</code> on fresh clones) runs Biome on staged files → full <code>npm test</code> → <code>npm run build</code>. Fresh-clone gotcha: hooks silently no-op if not executable/configured (AGENTS.md §25).</p>
+<h2 id="5-database-amp-storage-layer">5. Database &amp; Storage Layer</h2>
+<ul>
+<li><strong>PostgreSQL via Prisma 6.19.3</strong> (<code>prisma/schema.prisma</code>, provider <code>postgresql</code>, 104 models, <strong>0 enums</strong> — statuses are free-form strings). 28 migrations in <code>prisma/migrations/</code>; <code>migrations_hypercache_draft.sql</code> is an unapplied draft. No seed file.</li>
+<li><strong>Core models (grouped):</strong> identity/access — <code>User</code>, <code>UserSession</code>, <code>PasswordResetToken</code>, <code>Subscription</code>, <code>NotificationPreferences</code>; marketplace — <code>Requirement</code>, <code>Product</code>, <code>Order</code>, <code>FeedPost</code>, <code>Boost</code>, <code>ProductView</code>, <code>Report</code>, <code>PolicyViolation</code>; social/chat — <code>Message</code>, <code>MessageRequest/Queue/PolicyDecision/QueueItem/PolicyLog</code>, <code>SenderReputation</code>, <code>CommunicationPolicyConfig/Limit</code>, <code>ConversationLock</code>, <code>MessageRead</code>, <code>Match</code>, <code>UserConnection</code>, <code>SocialInteraction</code>; calls — <code>CallSession</code>, <code>CallRecordingView</code>; documents/contracts — <code>Document</code>, <code>DocumentView</code>, <code>PaymentProof</code>, <code>EsignWebhookNonce</code>, <code>LicenseRequest</code>, <code>PartnerRequest</code>, <code>BusinessRelationship</code>; CRM/leads — <code>Lead</code>, <code>LeadAssignment/SlaTimer/Escalation/Note/Reminder</code>, <code>AgentCapacity/Workload</code>, <code>OrgOpsPolicy</code>, <code>InteractionLog</code>; verification/trust/governance — <code>Verification</code>, <code>TrustRiskEvaluation</code>, <code>Governance*</code> (enforcement, appeals, reports, templates), <code>Admin*</code> config/security/branding models, <code>OrgPolicy</code>, <code>PolicyDefinition/Version/RuleScope</code>; analytics/events — <code>AnalyticsEvent</code>, <code>EventLog</code>, <code>SearchAlert</code>, <code>SearchUsageCounter</code>, <code>FxRate</code>, <code>CurrencyConfig</code>, <code>WorkflowJourney/Transition</code>, <code>MetricTransition</code>; AI/support — <code>AssistantKnowledge/Rule/Config</code>, <code>AiResponseAudit</code>, <code>SupportCase/Message/Investigation/Attachment</code>, <code>SupportTicket/Message</code>, <code>SupportAccessToken</code>, <code>CrashEvent</code>; commerce — <code>WalletHistory</code>, <code>CouponCode/Redemption</code>, <code>Rating/Milestone/FeedbackRequest/FeedbackEvent</code>; misc — <code>SyncChange</code>, <code>LinkPreview</code>, <code>EmailOutbox</code>, <code>EmailLog</code>, <code>Notification</code>, <code>AppState</code>.</li>
+<li><strong>JSON-document store (<code>AppState</code>)</strong>: <code>server/utils/localStore.js</code> (<code>readLocalJson</code>/<code>writeLocalJson</code>) persists arbitrary JSON blobs in the <code>app_state</code> table (<code>key</code> PK + <code>Json data</code>), with an in-memory cache (<code>server/utils/appStateCache.js</code>) and a purely in-memory mode under <code>NODE_ENV=test</code>. Many legacy services (admin config, CMS, esign retry queue, pending invites…) still use it — it is <strong>DB-backed</strong>, not filesystem, but the fallback defaults can mask missing rows.</li>
+<li><strong>Filesystem uploads</strong>: <code>server/uploads/</code> created at boot (<code>chat/</code>, <code>feed/</code>, <code>profile/</code>, <code>support/</code> + gated <code>contracts/</code>, <code>calls/</code>, <code>search/</code>). Public prefixes are served statically; private prefixes are blocked by <code>server/utils/gatedStaticGuard.js</code> and served only via short-lived HMAC URLs (<code>POST /api/files/sign</code>, <code>GET /api/files/content</code>, <code>server/utils/signedFileUrl.js</code>, <code>UPLOADS_SIGNING_SECRET</code>). <strong>Ephemeral risk:</strong> on Render's free/single instance the local <code>server/uploads/</code> disk does not survive redeploys/restarts — production uploads need a persistent disk or object storage (S3/GCS/Spaces envs exist but are currently <em>status-check only</em>, see §10).</li>
+<li><strong>Other files:</strong> request/crash logs under <code>logs/</code> (<code>log/requests.log</code> redacted, <code>logs/crashes/</code>), in-memory 50k-entry log hub (<code>server/log/logHub.js</code>), client-side offline data in IndexedDB (Dexie <code>HyperCache</code> + outbox in <code>src/sw.js</code>/<code>src/lib/*</code>).</li>
+</ul>
+<h2 id="6-backend-api-services-amp-real-time-architecture">6. Backend API, Services &amp; Real-Time Architecture</h2>
+<p>Entry: <code>server/server.js</code> — <code>validateRequiredEnvVars()</code> → Express app (Helmet CSP → CORS → <code>express.json 5mb</code> → gated/public <code>/uploads</code> static → request capture/logger/stats → routers → <code>seoRoutes</code> before SPA fallback → error handler) → HTTP server with <code>noServer</code> upgrade routing → <code>start()</code> (DB connect with bounded retries, OpenSearch heartbeat, workers, intervals).</p>
+<p><strong>Middleware:</strong> <code>helmet</code> (CSP incl. <code>'unsafe-inline/eval'</code> for scripts — see §9 caveat), CORS via <code>server/utils/corsPolicy.js</code> (no-origin requests allowed in production for curl/health checks), <code>requestCapture</code> (disk log, deep-redacted), <code>requestLogger</code> (structured <code>{request_id, method, path, status, duration_ms,…}</code>; 45s default, AI routes 180s via <code>AI_REQUEST_TIMEOUT_MS</code>, skips <code>/api/logs</code>), <code>requestStatsMiddleware</code>, rate limiting (<code>server/middleware/rateLimiter.js</code>; signed-file path budgets fail closed), auth (<code>requireAuth</code>, <code>optionalAuth</code>, <code>allowRoles</code>, <code>requireAuthOrSupportToken</code> + <code>server/middleware/supportToken.js</code>), entitlements, admin security/step-up/dual-confirm/audit, <code>validateSearchFilters</code>, <code>errorHandler</code>, SEO/bot routes (<code>server/routes/seoRoutes.js</code>, mounted with no prefix before the SPA fallback).</p>
+<p><strong>Mounted API prefixes (63 <code>app.use</code> mounts in <code>server/server.js</code>):</strong></p>
+<p><code>/api/files</code>→fileAccessRoutes · <code>/api</code>→requestStatsMiddleware · <code>/api</code>→diagnosticsRoutes (health/uptime/diagnostics) · <code>/api/auth</code>, <code>/api/users</code>, <code>/api/requirements</code>, <code>/api/documents</code>, <code>/api/verification</code>, <code>/api/subscriptions</code>, <code>/api/admin</code> (×3: admin, adminConfig, uploads) · <code>/api/feed</code>, <code>/api/link-preview</code>, <code>/api/products</code>, <code>/api/onboarding</code>, <code>/api/assistant</code>, <code>/api/conversations</code>, <code>/api/messages</code>, <code>/api/analytics</code>, <code>/api/events</code>, <code>/api/leads</code>, <code>/api/system</code>, <code>/api/notifications</code>, <code>/api/join-requests</code>, <code>/api/social</code>, <code>/api/sync</code>, <code>/api/search</code>, <code>/api/qdrant</code>, <code>/api/presets</code>, <code>/api/partners</code>, <code>/api/agents/subids</code>, <code>/api/calls</code>, <code>/api/org</code> (+ nested <code>orgOperationsRoutes</code> at <code>/operations</code> and <code>/ops</code>), <code>/api/members</code>, <code>/api/ratings</code>, <code>/api/presence</code>, <code>/api/profiles</code>, <code>/api/chatbot</code>, <code>/api/wallet</code>, <code>/api/boosts</code>, <code>/api/geo</code>, <code>/api/industry</code>, <code>/api/payment-proofs</code>, <code>/api/coupons</code>, <code>/api/support/cases</code>, <code>/api/support/token</code>, <code>/api/admin/support-tokens</code>, <code>/api/admin/support-models</code>, <code>/api/support</code>, <code>/api/code-investigation</code>, <code>/api/reports</code>, <code>/api/certifications</code>, <code>/api/crm</code>, <code>/api/ai</code>, <code>/api/deal-journeys</code>, <code>/api/workflow</code>, <code>/api/infra</code>, <code>/api/network</code>, <code>/api/exports</code>, <code>/api/logs</code> (ingestion), <code>/log-viewer</code>→log viewer router, <code>/api/dev</code>. <code>seoRoutes</code> mounted prefix-less. <strong>All 63 files in <code>server/routes/</code> are mounted</strong> (verified) — there are no orphan routers.</p>
+<p><strong>Real-time:</strong></p>
+<ul>
+<li><strong>WebSocket</strong> (<code>ws</code>, single server in <code>server/server.js</code>): upgrade router sends <code>/ws/logs</code> to the log transport (<code>server/log/transport.js</code>: snapshot/entry/stats/group/burst/heatmap/bookmarks/session-recorder messages + REST <code>/api/logs/live|stats|query|heatmap|burst|export|bookmarks|bookmark|session/*</code>); all other upgrades go to the assistant socket — chat rooms (<code>joinChatRoom</code>), call rooms (<code>joinCallRoom</code>), assistant ask (FAQ fallback after <code>ASSISTANT_FAQ_FALLBACK_MS</code>), origin allowlist (<code>ALLOWED_WS_ORIGINS</code> + localhost), protocol keepalive ping. Client sockets live in <code>src/lib/*Realtime.js</code>, <code>FloatingAssistant</code>, <code>ChatInterface</code>, <code>CallInterface</code> (all nullify handlers on close — AGENTS.md §7).</li>
+<li><strong>SSE:</strong> live feed (<code>server/controllers/feedStreamController.js</code>) and support-case streams (<code>server/controllers/caseController.js</code>); in-process fan-out via <code>server/realtime/realtimeBus.js</code> (<code>REALTIME_EVENTS</code>, <code>CASE_EVENTS</code>).</li>
+<li><strong>Background work started in <code>start()</code>:</strong> FX-rate refresher (hourly), join-request reminder sweep, lead reminders, event-quality reporter, DB + OpenSearch heartbeats, 5s runtime-metrics poll into the log hub (redis/workers/queue depths via <code>queueDepth()</code> exports), syslog UDP server, e-sign webhook retry worker, case-retention worker, video + image queue workers, memory monitor, crash reporter (<code>uncaughtException</code>/<code>unhandledRejection</code> captured into the hub). The log TUI auto-launches in a new terminal on boot in dev (<code>LOG_TUI_AUTO=0</code>/<code>LOG_QUIET=1</code> opts out; off in production unless forced).</li>
+</ul>
+<h2 id="7-frontend-routing-auth-amp-state">7. Frontend Routing, Auth &amp; State</h2>
+<p><code>src/App.jsx</code> (React Router v7, lazy <code>safeLazy</code> chunks with chunk-failure reload) defines 52 routes:</p>
+<ul>
+<li><strong>Public:</strong> <code>/</code> (TexHub landing), <code>/pricing</code>, <code>/about</code>, <code>/terms</code>, <code>/privacy</code>, <code>/help</code>, <code>/login</code>, <code>/signup</code>, <code>/forgot-password</code>, <code>/reset-password</code>, <code>/share/:entityType/:entityId</code>, <code>/:time/meow/:date/SignupUltra</code>, <code>/access-denied</code>, and the token-gated support flow <code>/support</code>, <code>/support/case</code> (redirects to <code>/new</code>), <code>/support/case/:caseId</code>, <code>…/report</code>, <code>…/submitted</code> (gated in-page by support token or session, not by <code>ProtectedRoute</code>), <code>*</code> → <code>NotFound</code>.</li>
+<li><strong>Authenticated (<code>ProtectedRoute</code> + session sync):</strong> <code>AUTH_ROLES = buyer, buying_house, factory, owner, admin, agent</code> — <code>/onboarding</code>, <code>/feed</code>, <code>/feed/manage</code>, <code>/search</code>, <code>/boosts/:id</code>, <code>/industry/:slug</code>, <code>/buyer/:id</code>, <code>/factory/:id</code>, <code>/buying-house/:id</code>, <code>/notifications</code>, <code>/join-requests/:requestId</code>, <code>/chat</code>, <code>/call</code>, <code>/ratings/feedback</code>, <code>/settings</code>, <code>/verification</code>, <code>/verification-center</code>, <code>/orders</code>, <code>/tasks</code>, <code>/profile/:id</code>.</li>
+<li><strong>Role-restricted:</strong> <code>/partner-network</code> (buying_house, admin, factory, agent, …), <code>/product-management</code> (factory, buying_house, admin), <code>/buyer-requests</code> (buyer, buying_house, admin), <code>/member-management</code> (<code>MEMBER_MANAGEMENT_ROLES</code> = owner/admin/buying_house/factory), <code>/insights</code> (<code>INSIGHTS_ROLES</code> incl. buyer), <code>/owner</code> + <code>/leads</code> (<code>OWNER_ROLES</code> = owner/admin/buying_house/factory), <code>/contracts</code> (<code>CONTRACT_ROLES</code> incl. buyer), <code>/agent</code> (buying_house, owner, admin, agent), <code>/admin</code> + <code>/admin/governance</code> (owner, admin). <code>/org-settings</code> redirects into OwnerDashboard's settings tab. Nav visibility is additionally gated by entitlement/permission checks and <code>src/lib/routeHealthCheck.js</code> (ROUTE_MANIFEST) so dead links hide instead of 404-ing.</li>
+</ul>
+<p><strong>Auth (<code>src/lib/auth.js</code> + <code>server/middleware/auth.js</code>):</strong> JWT Bearer tokens (HMAC, 12h, claims <code>id/role/email/org_owner_id/member_id/auth_via_passkey</code>); token stored under <code>localStorage[&quot;jwt&quot;]</code> (preferred) or <code>sessionStorage</code>, minimal user (id/name/email/role + trimmed profile) under <code>localStorage[&quot;user&quot;]</code> — entitlements are <strong>never</strong> trusted from storage and re-synced from <code>GET /users/me</code>. <code>getCurrentUser()</code> is render-safe (60s memory cache, primes from storage to avoid unmount loops, deduped fetch with 15s failure backoff); tokens within 5 minutes of expiry are silently refreshed via <code>POST /api/auth/refresh</code> (deduped). <code>apiRequest(path, opts)</code> dedupes identical in-flight GETs (per-caller structured clones), attaches the Bearer token, and retries transient 502/503/504 cold-start responses. Server side: <code>requireAuth</code> (DB-backed user resolution with short cache), <code>optionalAuth</code>, <code>allowRoles(...)</code>, support-token auth for buyer support sessions (<code>SupportAccessToken</code>, hashed at rest, role-pinned), passkeys (WebAuthn), password-reset tokens, and admin step-up/dual-confirm gates. CSRF posture relies on header-Bearer tokens + strict CORS (no cookie sessions).</p>
+<p><strong>State/theme:</strong> Redux Toolkit store (<code>src/store/</code>: theme, config, toast, user slices) for global UI/admin config; React context for theme (<code>src/lib/ThemeProvider.jsx</code> — 12 generated themes in <code>src/theme/themes/</code>, <code>system</code> follows <code>prefers-color-scheme</code>, inline bootstrap in <code>index.html</code> applies the saved theme before first paint via the Vite <code>themeCssMapPlugin</code>); TanStack-style server state is hand-rolled via <code>apiRequest</code> + realtime subscriptions (no React Query). PWA service worker (<code>src/sw.js</code>, shell-only precache + runtime cache, offline <code>HyperCache</code>).</p>
+<h2 id="8-third-party-integrations">8. Third-Party Integrations</h2>
+<table>
+<thead>
+<tr>
+<th>Integration</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email</td>
+<td><code>server/services/emailService.js</code> (nodemailer): transports <code>smtp</code>, <code>gmail</code> (App-Password SMTP, used for investigation reports), <code>gmail_api</code> (Gmail REST/OAuth); provider resolution pinned → <code>EMAIL_PROVIDER</code> → admin <code>notifications.email</code> config. Brevo: AGENTS.md records Brevo <strong>SMTP is IP-locked and unusable from Render</strong>; the Brevo HTTP API is the sanctioned path (check <code>emailService</code> provider list before assuming SMTP works in prod). Outbound mail tracked in <code>EmailOutbox</code>/<code>EmailLog</code> models.</td>
+</tr>
+<tr>
+<td>AI assistant</td>
+<td><code>server/services/assistantService.js</code> + <code>aiOrchestrationService.js</code>: provider chain Ollama / OpenRouter / Gemini (<code>@google/genai</code>) / OpenCode / HuggingFace with handoff + hallucination thresholds, FAQ fallback (<code>shared/assistant/faqEngine.js</code>), response auditing (<code>AiResponseAudit</code>).</td>
+</tr>
+<tr>
+<td>Support investigation runtime</td>
+<td><code>server/services/investigation/</code> + <code>investigationQueue.js</code> + <code>opencodeTurns.js</code>: spawns isolated <code>opencode serve</code> per investigation (own config dir, basic auth), read-only tool allowlists, warm-runtime clarifications (8s hard timeout), free-model fallback chain with per-model quota rotation, optional MCP servers/skills/plugins <strong>opt-in only</strong> (<code>.opencode/opencode.mcp.optional.json</code>).</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>OpenSearch (<code>server/services/openSearchService.js</code>, <code>scripts/ci/reindex-opensearch.mjs</code> reindexes real DB rows; falls back to DB search when unavailable unless <code>OPENSEARCH_REQUIRED</code>); Qdrant vectors (<code>qdrantService.js</code> + <code>embeddingService.js</code> BGE-M3 + <code>rerankerService.js</code>).</td>
+</tr>
+<tr>
+<td>Cache/rate-limit broker</td>
+<td>Valkey via GLIDE (<code>server/utils/valkey.js</code>, <code>VALKEY_URL</code>); degrades to in-memory with weaker guarantees.</td>
+</tr>
+<tr>
+<td>Media moderation &amp; processing</td>
+<td><code>server/services/aiModerationService.js</code> (Python YOLO sidecar in <code>PythonAi/HaramDetection/</code>, gated by <code>AI_HARAM_ANALYTICS_ENABLED</code> — <strong>disabled in production render config</strong> per AGENTS.md §23), <code>imageProcessor.js</code> (sharp), in-process <code>imageQueue.js</code> / <code>videoQueue.js</code> workers + <code>videoProcessor.js</code>.</td>
+</tr>
+<tr>
+<td>Uploads</td>
+<td><code>multer</code> in routes/controllers; filesystem under <code>server/uploads/</code>; private files via signed URLs (§5); document rows registered at write time (<code>privateDocumentService.js</code>).</td>
+</tr>
+<tr>
+<td>E-sign</td>
+<td>HTTP adapter (<code>eSignProvider.js</code>, <code>ESIGN_PROVIDER_TYPE=http</code> → <code>POST /signing_sessions</code>) or Dropbox Sign (<code>dropbox_sign</code>); webhook validation + persisted retry worker (<code>esignRetryService.js</code>, nonces in <code>EsignWebhookNonce</code>).</td>
+</tr>
+<tr>
+<td>Payments (no card gateway)</td>
+<td>Wallet/coupon ledger (<code>walletService.js</code>, <code>CouponCode/Redemption</code>), manual payment proofs (<code>paymentProofService.js</code>, admin review), boosts with USD pricing, refunds (<code>refundService.js</code>). Card checkout is <strong>not</strong> implemented (§10).</td>
+</tr>
+<tr>
+<td>Misc</td>
+<td>FX rates (<code>currencyService.js</code>), IP geo (<code>geoService.js</code>), link previews (server-side fetch via <code>link-preview-js</code> + SSRF guards), PDF/CSV exports (<code>pdfkit</code>, <code>xlsx</code>), syslog UDP ingestion, WebRTC calls (STUN/TURN env-driven), passkeys (SimpleWebAuthn).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-production-deployment-amp-known-constraints">9. Production Deployment &amp; Known Constraints</h2>
+<ul>
+<li><strong>Render blueprint</strong> (<code>render.yaml</code>): single web service <code>gartexhub</code>, runtime <code>node</code>, plan <strong>free</strong> (single instance, sleeps/spin-downs, ephemeral disk), <code>healthCheckPath: /health</code> (liveness only — does <strong>not</strong> touch the DB; a 200 there is not proof of health). Build: <code>pnpm install --frozen-lockfile &amp;&amp; pnpm run build &amp;&amp; npx prisma migrate deploy &amp;&amp; pnpm run db:generate &amp;&amp; pnpm run ci:reindex</code>. Start: <code>pnpm run start:prod</code> (<code>node server/server.js</code>). <code>packageManager: pnpm@9.15.9</code> is pinned (Render builds broke twice on pnpm version drift — commits 1089–1091). <code>NODE_OPTIONS=--max-old-space-size=4096</code> is set in the blueprint for Prisma/Vite steps.</li>
+<li><strong>Env posture in prod:</strong> <code>NODE_ENV=production</code> + <code>NPM_CONFIG_PRODUCTION=false</code>/<code>PNPM_CONFIG_PRODUCTION=false</code> (devDeps needed at build), <code>SERVE_DIST=true</code> (API serves <code>dist/</code>), <code>OPENCODE_ENABLED=true</code>, <code>AI_HARAM_ANALYTICS_ENABLED=false</code>, <code>OPENCODE_BIN=node_modules/.bin/opencode</code>. <strong>Secret handling was regressed by 1095</strong> (literal values in <code>render.yaml</code>, recommitted <code>.env</code>); partially undone in <code>c4b7395</code> (<code>UPLOADS_SIGNING_SECRET</code> → <code>generateValue: true</code>, <code>OPENSEARCH_PASSWORD</code> → <code>sync: false</code>) — dashboard values must be present, and 1095's exposed credentials should be rotated.</li>
+<li><strong>Database:</strong> Aiven PostgreSQL free tier is intermittently slow (~88% memory observed; Prisma <code>P1001</code> connect timeouts despite healthy TCP/TLS — AGENTS.md §35). Boot retries are bounded (configurable via <code>DB_STARTUP_MAX_WAIT_MS</code>); <code>ALLOW_DB_OFFLINE=1</code> boots a degraded shell in dev only. No local Postgres/Docker fallback is assumed by the runbook.</li>
+<li><strong>Memory:</strong> free-tier instance is memory-constrained — crash reporter + memory monitor (<code>MEMORY_WARN_RSS_MB</code>, <code>server/utils/crashReporter.js</code>, <code>memoryBudget.js</code>) exist because of this; investigation concurrency is deliberately capped (<code>INVESTIGATION_CONCURRENCY</code>) since each slot holds a spawned runtime.</li>
+<li><strong>Frontend serving:</strong> Vite <code>base</code> must be absolute (<code>/</code> or <code>VITE_BASE_URL</code> with slashes) — a relative base broke every deep link (commit 1023). <code>dist/</code> is built at deploy time since 1022 (<code>dist/</code> untracked); hidden sourcemaps on. Helmet CSP still allows <code>'unsafe-inline'/'unsafe-eval'</code> for scripts (required by current inline bootstrap/analytics) — tighten only with a dedicated CSP pass.</li>
+<li><strong>Jekyll/Pages:</strong> <code>_config.yml</code> excludes only <code>history/</code>; <code>docs/</code> pages containing JSX <code>{{…}}</code> examples emit Liquid warnings (non-fatal) — keep new docs' code samples inside <code>{% raw %}</code> fences if they contain <code>{{</code> (see <code>c4b7395</code>).</li>
+<li><strong>Windows dev caveat:</strong> paths with trailing dots/spaces cannot be checked out on Windows (the <code>more conv</code> folder was renamed in 1097); prefer forward-slash paths in repos cloned on Windows.</li>
+</ul>
+<h2 id="10-known-incomplete-features-stubs-amp-critical-caveats">10. Known Incomplete Features, Stubs &amp; Critical Caveats</h2>
+<p>Read this first:</p>
+<ol>
+<li><strong>Verification payment is a stub.</strong> <code>src/pages/VerificationPage.jsx#handleRenewVerification</code> only sets feedback “Payment processing is coming soon. Stay tuned!” (plus a “Coming Soon” UI state in the same file). There is no card checkout anywhere — payments are wallet/coupon/payment-proof based (§8).</li>
+<li><strong>Genomic-map tile is a placeholder.</strong> <code>src/pages/About.jsx</code> (~L707–716) renders a “Coming soon: a global map of verified connections” card. No map feature exists behind it.</li>
+<li><strong>Object storage is env-only.</strong> <code>S3_*</code>/<code>GCS_*</code>/<code>SPACES_*</code> are consumed solely by <code>integrationStatusService.js</code> configured-checks; uploads are local-filesystem only (§5). Treat <code>server/uploads/</code> as ephemeral in production until real object storage is implemented, and the env vars as documentation of intent.</li>
+<li><strong>Committed secrets in history (1095).</strong> <code>.env</code> (48 keys) and literal <code>render.yaml</code> values for <code>OPENSEARCH_PASSWORD</code>, <code>UPLOADS_SIGNING_SECRET</code>, <code>JWT_SECRET</code>, <code>GMAIL_APP_PASSWORD</code> etc. are in git history (<code>d63f99a</code> and earlier). Partially remediated in <code>c4b7395</code>; <strong>rotate the exposed credentials</strong> and confirm dashboard values for every <code>sync: false</code> key. <code>.env</code> remains tracked by that commit — untracking + <code>.gitignore</code> restoration is still outstanding work.</li>
+<li><strong>Two permanently-red locally, green-in-CI-nuance suites:</strong> locally <code>server-env-validation.test.js</code> now passes after <code>c4b7395</code>, but the pre-commit Jest step <strong>hangs on open handles</strong> after completion on this machine (suite itself finishes in ~269s; observed &gt;12h until the exact PID was stopped). CI's Node 20 job runs the suite to completion. Don't <code>kill</code> by process name (AGENTS.md §28) — target exact PIDs.</li>
+<li><strong>AI-dependent paths degrade silently:</strong> with <code>OPENCODE_ENABLED=false</code> or no provider configured, assistant/investigation features return fixed-question/FAQ fallbacks (<code>No AI provider configured…</code> log lines are normal in tests). Free-model quotas rotate <strong>per model</strong> and rot is the commonest investigation failure (AGENTS.md §§29–31, 35) — check <code>opencode models</code> before debugging the runtime.</li>
+<li><strong>Investigation runtime security posture is delicate:</strong> the investigator has a narrow read-only shell allowlist and deny-all elsewhere (<code>.opencode/agents/investigator.md</code>); any shell permission change requires re-running <code>npm run test:spike</code> (AGENTS.md §§22–23, 26, 33). Never put <code>default_agent</code>/permission blocks in the shared <code>.opencode/opencode.json</code> (it would cage the operator's own session).</li>
+<li><strong>Legacy/reserved integrations are status-only:</strong> <code>BANK_API_*</code>, <code>RADIUS_*</code>, <code>TACACS_*</code>, <code>NETFLOW_*</code>, <code>WIFI_CONTROLLER_API</code>, <code>IRC</code>-style placeholders (<code>PHPMYADMIN_URL</code>, <code>REGISTRAR_*</code>, <code>IDS_*</code>) surface in the admin integration-status view but have no live implementation.</li>
+<li><strong><code>VITE_OPENSEARCH_URL</code></strong> is read by the admin server section but missing from <code>.env.example</code> (audit gap, §3 <code>*</code> items are the full list to backfill into <code>.env.example</code>).</li>
+<li><strong>Repo hygiene traps:</strong> repo-wide <code>biome check --write</code> rewrites hundreds of files (hook intentionally lints staged files only); <code>dist/</code> and <code>history/commit_work_log_v2.*</code> are generated snapshots — don't hand-edit the work-log exports; <code>PythonAi/</code> venv and <code>reports/</code>/<code>test-results/</code> are bulk artifacts to exclude from audits.</li>
+</ol>
+<hr>
+<h2 id="11-client-amp-collaboration-context-working-with-the-product-owner">11. Client &amp; Collaboration Context (Working with the Product Owner)</h2>
+<ul>
+<li><strong>Client / Product Owner:</strong> Shakibul Hasan Shaun</li>
+<li><strong>Primary Channel:</strong> WhatsApp (Bengali/Banglish text, long voice notes, screen-recording videos, and phone screenshots).</li>
+<li><strong>Technical Background:</strong> Non-technical; does not use Git/GitHub directly, struggles with English-only technical docs, and tests almost exclusively from an Android mobile browser (<code>Chrome</code> on <code>gartexhub.onrender.com</code>).</li>
+</ul>
+<h3>What Was Suggested vs. What Actually Happened</h3>
+<ol>
+<li><strong>No Upfront Client Documentation:</strong> The client never provided standard project documents (no PRD, SRS, BRD, Figma/wireframes, user flows, or acceptance criteria). All requirements were delivered informally across scattered WhatsApp messages, multiple WhatsApp groups, voice notes, and ad-hoc videos/screenshots.</li>
+<li><strong>Ad-Hoc / Unprofessional Workflow:</strong> There was no formal discovery phase, milestone sign-off, or structured QA process. Features were requested, reversed, and tested informally in chat.</li>
+<li><strong>Structured Tracking Attempt (Google Sheets):</strong> To prevent requirements and screenshots from getting lost, a bilingual (English + Bengali) <strong>6-tab Google Sheets Tracker</strong> (<code>READ_ME_FIRST</code>, <code>BUG_REPORTS</code>, <code>FEATURE_REQUESTS</code>, <code>UI_UX_FEEDBACK</code>, <code>QUESTIONS_SUPPORT</code>, <code>CHANGE_HISTORY</code>) was created, along with step-by-step mobile/desktop instructions explaining how to edit cells, insert rows, and link screenshots.</li>
+<li><strong>Client Response to Tracking:</strong> The client refused/declined to fill in, map screenshots, or verify items in the Google Sheet (citing free Drive permissions and discomfort with doing it manually). Instead, he ran WhatsApp exports through AI tools and sent a <strong>130-page PDF</strong> (<code>GarTexHub_Bug_Issue_Feedback_Tracker_AFTER_DIVIDER_UPDATED.pdf</code>) alongside ongoing WhatsApp messages.</li>
+<li><strong>Requirement Churn &amp; Contradictions:</strong> Core business rules were repeatedly reversed mid-build, creating wasted work and regressions:
+<ul>
+<li><em>Verification &amp; Pricing:</em> Switched repeatedly between Paid Verification ($1.99 first month / $6.99 monthly / one-time fee), 2-month free promo coupons, and <strong>100% permanent free access for everything</strong> (<code>REQ-020</code>, Nov 17).</li>
+<li><em>Org Name Lock:</em> Changed between <strong>90-day lock</strong> (June/Sept + Sept 26 &quot;sitting&quot; notes) and <strong>30-day / 1-month lock</strong> (Nov 17 WhatsApp #40).</li>
+<li><em>Business Relationship 4-Step Flow:</em> Requested in June/July, implemented, then cancelled/asked to be removed (July 26 / Sept 12 / Oct 15), though remnants remain in profile UI (<code>BUG-018</code>).</li>
+<li><em>Buyer Request Form:</em> Requested multi-step → single form → back to multi-step.</li>
+<li><em>Free Agent Limit:</em> Changed from 10 agents → 3 agents.</li>
+</ul>
+</li>
+</ol>
+<h3>Client Personality &amp; Behavior Patterns</h3>
+<ul>
+<li><strong>Urgency &amp; &quot;All-at-Once&quot; Expectation:</strong> Expects a massive multi-role platform (marketplace + social feed + real-time chat + WebRTC calls + digital contracts + CRM + AI + Admin infra) to behave like Alibaba/LinkedIn/Upwork immediately, and gets frustrated when changes take time.</li>
+<li><strong>Emotional / Confrontational Under Stress:</strong> When bugs appear or replies are delayed, he frequently uses blunt/insulting language (e.g., questioning developer competence, claiming nothing works, threatening to delete developer access/history, or saying &quot;stop working&quot;), only to later ask <em>&quot;Ekhon ki bolen kaj colve?&quot;</em> (Will work continue?).</li>
+<li><strong>Mobile-First Testing:</strong> Because he tests on mobile Android Chrome, any desktop-only polish or hover-based UI immediately causes complaints.</li>
+<li><strong>Relies Heavily on AI Second Opinions:</strong> Regularly pastes screenshots, code summaries, or developer messages into ChatGPT/Claude to challenge architectural or UI decisions.</li>
+</ul>
+<h3>Mandatory Guardrails for the Next Developer</h3>
+<ol>
+<li><strong>Insist on Proper Documentation First:</strong> Before starting major work, ask the client for formal project documentation (PRD, user flows, wireframes/Figma, and acceptance criteria)—or get written sign-off on a consolidated spec. Without it, you will be forced to guess requirements and get blamed for rework.</li>
+<li><strong>Lock Scope in Writing Before Coding:</strong> Never implement major changes from voice notes or casual chat without writing back the exact rule (1–2 sentences) and getting an explicit &quot;Yes/OK&quot;.</li>
+<li><strong>Maintain Your Own Dated Decision Log:</strong> Since the client will not maintain a tracker himself, record every approved rule with its date so you can prove when a requirement was changed.</li>
+<li><strong>Separate Release Blockers from New Ideas:</strong> Define a strict MVP / Release checklist and finish bugs before accepting new features; otherwise, the project stays in an infinite <code>develop → bug fix → new requirement</code> loop.</li>
+</ol>
+<hr>
+<h2 id="12-spec-baselines-unreconciled-conflicts-amp-confirmed-open-bugs">12. Spec Baselines, Unreconciled Conflicts &amp; Confirmed Open Bugs</h2>
+<h3>Where Requirements &amp; Bug Lists Live</h3>
+<ol>
+<li><strong>Google Sheets Baseline (verified against code up to <code>2026-12-04</code>):</strong>
+<ul>
+<li>Covers <code>BUG-001</code>–<code>BUG-038</code>, <code>REQ-001</code>–<code>REQ-019</code>, <code>UIX-001</code>–<code>UIX-012</code>, <code>QST-001</code>–<code>QST-010</code>, and 14 <code>CHANGE_HISTORY</code> rows.</li>
+<li>Live sheet: <a href="https://docs.google.com/spreadsheets/d/16sLM0sC4dgOfINZhEVnQJOKTc5MHGB0EX58vxm9VpG8/edit?gid=679364757#gid=679364757">GarTexHub tracker</a></li>
+</ul>
+</li>
+<li><strong>Client's 40-Page / 130-Page PDF (<code>GarTexHub_Bug_Issue_Feedback_Tracker_AFTER_DIVIDER_UPDATED.pdf</code>):</strong>
+<ul>
+<li>Pages 1–6: Same baseline as Google Sheets.</li>
+<li>Pages 7–40: Structured WhatsApp appendix (<code>BUG-039</code>–<code>BUG-064</code>, <code>REQ-020</code>–<code>REQ-024</code>, <code>UIX-013</code>–<code>UIX-027</code>, 37 <code>CHANGE_HISTORY</code> rows from Nov 16–18, 2026). <strong>Statuses are <code>New</code> / unverified against code.</strong></li>
+<li>Pages 41–130 (130-page PDF only): 171 raw WhatsApp messages (Nov 16 – Dec 12, 2026), 48 embedded screenshot attachments (47 unique JPGs), and 2 embedded profile mockup PDFs (<code>meow-7.pdf</code> Buyer mockup, <code>meow-8.pdf</code> Buying House mockup).</li>
+</ul>
+</li>
+<li><strong>Latest Unincorporated Client Decision (&quot;Settings / Owner Dashboard&quot; 10-point consolidation):</strong>
+<ul>
+<li>Client sent a 10-point note clarifying: <code>My Profile</code> stays at top; <code>Organization Name</code> has 90-day lock (re-verify docs if verified); <code>General Info</code> must be renamed for Chatbot enable/disable; no separate <code>Boosts</code> card (boost via post button); <code>Branding</code> purpose must be clarified before keeping; do not duplicate <code>Team Management</code> / <code>Contracts</code> from Owner Dashboard; rename <code>Subscription</code> to <code>Subscription &amp; Billing</code>; <code>Settings</code> stays at bottom with Theme, Notifications ON/OFF, Security.</li>
+</ul>
+</li>
+</ol>
+<h3>Unreconciled Conflicts to Confirm with Client Before Coding</h3>
+<ul>
+<li><strong>Monetization vs. Permanent Free (<code>REQ-020</code>):</strong> Client instructed on Nov 17 to remove all paid gates/subscriptions and make everything (including verification and unlimited products) free forever while keeping the plan list internally. Confirm whether any paid plans remain.</li>
+<li><strong>Org Name Rename Lock:</strong> 90 days (Sept 26 / latest Settings note) vs. 30 days (Nov 17 #40).</li>
+<li><strong>Support Email Destination:</strong> <code>gartexhub@gmail.com</code> vs. <code>gartexhubsupport@gmail.com</code>.</li>
+</ul>
+<h3>High-Priority Confirmed Open / Reopened Bugs (from <code>2026-12-04</code> Code Audit)</h3>
+<ul>
+<li><strong><code>BUG-001</code> (Critical):</strong> <code>src/pages/BuyingHouseProfile.jsx:937</code> renders <code>&lt;User2 /&gt;</code> without importing it → runtime <code>ReferenceError</code> crash.</li>
+<li><strong><code>BUG-002</code> (Critical):</strong> <code>src/pages/OrderManagement.jsx:264,279,283</code> calls <code>/api/orders</code> inside <code>apiRequest()</code> (producing <code>/api/api/orders</code> + double-JSON.stringify), and <code>server/server.js</code> has no <code>/api/orders</code> mount (though <code>Order</code> model exists in Prisma). <em>(Note: verify if an <code>/api/orders</code> mount was added after 12-04.)</em></li>
+<li><strong><code>BUG-003</code> (High):</strong> <code>src/pages/ChatInterface.jsx:1472</code> passes <code>{ method: &quot;POST&quot;, t, body }</code> instead of <code>token: t</code> → 401 Unauthorized on thread grant/transfer.</li>
+<li><strong><code>BUG-005</code> (High, Reopened):</strong> <code>server/services/feedService.js:727</code> sets <code>rolePath: &quot;admin&quot;/&quot;owner&quot;</code> and <code>src/pages/SearchResults.jsx</code> links to <code>/user/:id</code> &amp; hardcoded <code>/factory/:id</code>.</li>
+<li><strong><code>BUG-006</code> (High):</strong> <code>src/pages/FeedManagement.jsx:189-215</code> attaches <code>blob:</code> URLs rejected by <code>feedPostService.js</code>.</li>
+<li><strong><code>BUG-010</code> (High):</strong> <code>Settings.jsx</code> Passkey deletion is client-only (missing <code>DELETE /auth/passkeys/:id</code>); member removal in Settings skips password confirmation.</li>
+<li><strong><code>BUG-011</code> (High):</strong> <code>OwnerDashboard.jsx</code> and <code>AgentDashboard.jsx</code> logout buttons call <code>navigate(&quot;/login&quot;)</code> without <code>clearSession()</code>.</li>
+<li><strong><code>BUG-012</code> / <code>BUG-014</code> / <code>BUG-018</code> / <code>BUG-029</code> / <code>BUG-037</code>:</strong> Coupon rule columns dropped; external contact/email exposure in <code>ProfilePage</code>/<code>RatingFeedback</code>; deprecated 4-step relationship UI &amp; &quot;Unverified&quot; pills still rendered; <code>FeedItemCard</code> still shows &quot;View Profile&quot; &amp; universal Boost without 3-dot Edit/Delete; logged-out Dark toggle still visible.</li>
+</ul>
+<h2 id="13-complete-project-amp-technical-structure-root-level-2-level-3">13. Complete Project &amp; Technical Structure (Root → Level 2 → Level 3)</h2>
+<p>Verified against the working tree at <code>c4b73954</code> (directory counts exclude <code>node_modules/</code>, <code>.git/</code>, <code>dist/</code>). Junk/generated trees are called out explicitly so audits don't chase them.</p>
+<pre><code>/ (Root)
+├── package.json                  # Single ESM manifest (pnpm@9.15.9 via packageManager; Node 22 recommended — several deps require ≥22)
+├── pnpm-lock.yaml                # Primary lockfile (Render builds with --frozen-lockfile)
+├── package-lock.json             # Legacy npm lockfile also present — do not mix pnpm/npm installs
+├── pnpm-workspace.yaml           # Workspace declaration
+├── vite.config.js                # Vite 6.3 + Tailwind v4 + PWA (shell-only precache) + dev proxy (/api, /uploads, /ws → :4000) + themeCssMapPlugin; base from VITE_BASE_URL (must stay absolute)
+├── biome.json                    # Biome 2.6.3 lint/format rules (schema 2.6.3 — local biome must match)
+├── render.yaml                   # Render free-tier web service blueprint (build: pnpm install --frozen-lockfile &amp;&amp; vite build &amp;&amp; prisma migrate deploy &amp;&amp; db:generate &amp;&amp; ci:reindex; start: pnpm run start:prod; healthCheckPath /health)
+├── docker-compose.yml            # Local optional services: ollama, qdrant, opensearch, valkey
+├── Dockerfile / .dockerignore    # Container build (not the Render path)
+├── index.html                    # SPA entry: inline theme bootstrap, SEO/OpenGraph/PWA tags, Google verification
+├── .env.example                  # Env template (181 keys; ~60 code-read vars missing — see §3 audit)
+├── .env                          # ⚠️ Currently TRACKED (recommitted in 1095) — untrack &amp; rotate secrets (§10.4)
+├── .gitignore / .gitattributes / .gitmodules / .lfsconfig / .prettierignore
+├── _config.yml                   # Jekyll (GitHub Pages): excludes only history/
+├── AGENTS.md                     # Numbered engineering gotchas log (§§1–35) — read before touching fragile areas
+├── Claude.md                     # Client-decision notes (Bengali/English, from WhatsApp evidence)
+├── CODEBASE.md / README.md       # Generated codebase overview / project README (GitHub-flavored showcase)
+├── HANDOVER.md                   # This document
+├── AUDIT-REPORT.md / GARTEXHUB-B2B-MARKETPLACE-AUDIT.md   # Audit reports
+├── tailwind.config.js / jest.config.cjs / playwright.config.ts / babel.config.cjs / eslint.config.js / allurerc*.mjs
+├── rainmeter-plan.md / rainmeter-setup-tasks.md           # Owner's Rainmeter planning docs (added in 1096)
+├── server.log / server.err.log   # Local runtime log leftovers (not source)
+├── {}                            # Zero-purpose empty-name file committed in 0646 — delete when convenient
+├── file_counts_per_commit.txt / session-ses_f4fa.md       # Leftover analysis/session artifacts
+│
+├── .husky/
+│   └── pre-commit                # Biome (staged) → npm test → npm run build; needs core.hooksPath=.husky on fresh clones
+├── .github/workflows/ (5)        # ci.yml · nodejs-tests.yml (Node 20 + 22.x) · opensearch-ci.yml · snake.yml · wiki-sync.yml
+├── .opencode/
+│   ├── opencode.json             # $schema only — NEVER add default_agent/permissions here (AGENTS.md §23)
+│   ├── opencode.mcp.optional.json# Opt-in MCP servers with {env:…} interpolation (investigation only)
+│   ├── agents/                   # investigator.md (read-only shell allowlist) · assistant.md
+│   └── plugins/gartexhub-support/index.mjs
+│
+├── src/                          # React 19 SPA (375 files)
+│   ├── main.jsx                  # Entry
+│   ├── App.jsx                   # Router v7: 52 routes, ProtectedRoute + role constants, lazy safeLazy chunks
+│   ├── tailwind.css              # Tailwind v4 @theme tokens
+│   ├── sw.js                     # Workbox service worker (shell precache + runtime cache, HyperCache offline)
+│   ├── pages/
+│   │   ├── *.jsx                 # TexHub, Pricing, About, Terms, Privacy, HelpCenter, AccessDenied, NotFound,
+│   │   │                         # MainFeed, SearchResults, BuyerProfile, FactoryProfile, BuyingHouseProfile,
+│   │   │                         # ProfilePage, ChatInterface, CallInterface, ContractVault, NotificationsCenter,
+│   │   │                         # VerificationPage, PartnerNetwork, ProductManagement, BuyerRequestManagement,
+│   │   │                         # MemberManagement, OwnerDashboard, AgentDashboard, Insights, AdminPanel(.helpers/.utils),
+│   │   │                         # AdminGovernance, FeedManagement, OrderManagement, RatingFeedback, Settings,
+│   │   │                         # SharedPost, FeedbackPage, IndustryPage, JoinRequestPage, BoostDetailsPage, TaskTracker
+│   │   ├── admin/sections/       # 12 AdminPanel sections (AI, CMS, Config, Finance, Home, Infra, MediaReview,
+│   │   │                         # Network, Platform, Security, Server, FileExplorer) + caseTabs/ + shared/
+│   │   ├── auth/ (5)             # Login, Signup, SignupUltra, ForgotPassword (also serves /reset-password), OnboardingPage
+│   │   ├── chat/ (6)             # ChatSidebar, MessageArea, RightPanel, ThreadList, GrantTransferModal, chatUtils
+│   │   └── support/ (4)          # SupportLanding, SupportWorkspace, SupportReportPreview, SupportSubmitted
+│   ├── components/
+│   │   ├── ui/ (21)              # BackButton, BotLogo, NeonAtom, CyberpunkCursor, NavDropdown, SpotlightCard, …
+│   │   ├── support/ (16)         # Support portal components (CaseShell, Composer, EvidenceViewerModal, …)
+│   │   ├── feed/ (4) · chat/ (4) · profile/ (2) · analytics/ (2) · admin/ (2) · leads/ (1) · products/ (1)
+│   │   └── *.jsx                 # NavBar, Footer, FloatingAssistant, OfflineBanner, ErrorBoundary, motion/scroll utilities
+│   ├── lib/ (27)                 # auth.js (apiRequest/JWT/refresh), ThemeProvider.jsx, logger.js, signedFile.js,
+│   │                           # routeHealthCheck.js, routes.js, constants.js, validation.js, *Realtime.js (case/feed/notifications),
+│   │                           # secureStorage.js, upload.js, usePageMeta.js, events.js, leadSource.js, cn.js, css helpers
+│   ├── store/ (5)                # Redux Toolkit: index.js, themeSlice, configSlice, toastSlice, userSlice
+│   ├── hooks/ (12)               # useSecureUser, useSupportCase, useSignedSrc, useAdminConfig, useAnalyticsDashboard, …
+│   └── theme/
+│       ├── themes/               # 12 generated theme CSS + registry.js/themes.ts/tokens.json
+│       └── loadThemeStyles.js, themeParser.js, theme-utils.ts, page-wash.css, env-bg.css, THEME.md
+│
+├── server/                       # Express 5 API + WS + workers (587 files incl. uploads/logs)
+│   ├── server.js                 # Entry (~1,400 lines): Helmet/CORS, 63 mounts, WS upgrade router, workers/intervals
+│   ├── routes/ (63 routers)      # All mounted (auth…dev); orgOperationsRoutes nested under /api/org, seoRoutes prefix-less
+│   ├── controllers/ (70 files)   # Thin HTTP handlers (*Controller.js)
+│   ├── services/ (134 files)     # 113 top-level + investigation/ (15: opencodeRuntime, modelChain/Catalog, delivery,
+│   │                           # redaction, classification, findings, quality, report, activityLabel, agents, runtimeConfig…)
+│   ├── middleware/ (12)          # auth, supportToken, rateLimiter, requestCapture, requestLogger, errorHandler,
+│   │                           # adminSecurity, adminStepUp, adminDualConfirm, adminAudit, entitlements, validateSearchFilters
+│   ├── utils/ (29)               # prisma, localStore (AppState), db, valkey, corsPolicy, gatedStaticGuard,
+│   │                           # signedFileUrl, logger, crashReporter, memoryBudget, appStateCache, validators, permissions
+│   ├── seo/botMeta.js            # Crawler/SEO metadata + routes (sitemap/robots helpers)
+│   ├── realtime/realtimeBus.js   # EventEmitter fan-out (notifications, feed, case events) for WS/SSE
+│   ├── log/ (13)                 # logHub (50k ring), transport (/ws/logs + REST), search DSL, burst, parsers, format, levels/categories, file writers
+│   ├── tui/ (24)                 # Blessed dashboard (app.js + 20 widgets) + ink/ (app.jsx + index.js loader; app.mjs regenerated at runtime)
+│   ├── workers/ (3)              # caseRetentionWorker, joinRequestReminderWorker, leadRemindersWorker
+│   ├── config/ (1) · schemas/ (1) · evals/ (3) · backups/ (2) · ssl/ (2)
+│   ├── database/admin_audit.json # Legacy JSON audit seed/artifact
+│   └── uploads/ (224 files)      # Runtime uploads — EPHEMERAL on Render free tier (§5)
+│       ├── chat/, feed/, profile/, support/   # Public static prefixes
+│       └── contracts/, calls/, search/         # Private prefixes (HMAC signed URLs only)
+│
+├── shared/ (9 files)
+│   ├── dealLifecycle.js · workflowLifecycle.js · requirementValidation.js · event-taxonomy.json
+│   ├── assistant/faqEngine.js
+│   └── config/                   # boostPricing.js · geo.js · passwordPolicy.js · platformTaxonomy.js
+│
+├── prisma/
+│   ├── schema.prisma             # PostgreSQL schema (104 models, 0 enums — string statuses)
+│   ├── migrations/               # 28 applied migrations
+│   └── migrations_hypercache_draft.sql  # Unapplied draft — do not assume active
+│
+├── public/ (24)                  # Copied to dist/: favicons, brand/(6), fonts/(1), manifest.json, robots.txt,
+│                                 # sitemap.xml, pages.xml, og-image.png, screenshots, google…html verification
+├── scripts/ (35)
+│   ├── ci/ (3)                   # reindex-opensearch.mjs · smoke-search.mjs · (+1)
+│   ├── db/ (6)                   # create-owner-admin.mjs · backfill-*.mjs · migrate-support-attachments.mjs
+│   ├── docs/ (1)                 # generate-reference.mjs
+│   ├── perf/ (2)                 # lab-benchmark / serve-dist helpers
+│   └── *.mjs/*.js/*.html/*.css/*.py/*.sh  # diagnose.mjs · supervise-server.mjs · sync-wiki.mjs · neon-*.mjs/html ·
+│                                 # theme overlay CSS inputs (12) · generate-themes.py · theme_specs.py · verify-precommit-gate.sh
+├── tests/ (132)
+│   ├── unit/ (112)               # Jest unit suites
+│   ├── integration/ (13)         # HTTP/integration incl. investigation-readonly spike (test:spike)
+│   ├── e2e/ (3)                  # Playwright specs
+│   └── setupTests.js · testServer.js · __mocks__/
+├── electron/main.cjs             # Desktop wrapper (built dist/ + API)
+├── PythonAi/                     # HaramDetection YOLO sidecar + venv (23,855 files incl. venv — exclude from audits)
+├── docs/ (321) · atlas/ (26) · brand/ (7) · wiki-assets/ (13) · history/ (1,114: 1,100 commit docs + index/progress/exports)
+├── more conv/ (142) · whatsapp-chats/ (198) · bugs/ (21) · client_forensic_analysis/ (21)   # Client evidence floors — read-only reference; see Claude.md
+├── _GarTexHub_Audit/ (37) · qa-screenshots/ (9) · reports/ (2,317 generated) · test-results/ (4 generated)
+└── codex-transcript-viewer/      # Git submodule (masonc15/codex-transcript-viewer) — empty until init
+</code></pre>
+<p>Corrections to the draft structure this replaces: <code>OnboardingWizard.jsx</code> and <code>SupportReports.jsx</code> no longer exist (deleted upstream), there is no <code>MvpDashboard.jsx</code> or <code>BrandMark.jsx</code> (brand marks live in <code>brand/</code> + <code>public/brand/</code>), <code>scripts/run.sh</code>/<code>seed-admin-config.js</code> don't exist (see <code>scripts/db/</code>), <code>server/routes/</code> has <strong>63</strong> routers (all mounted), and server services number 134 files including <code>investigation/</code>.</p>
+<hr>
+<p><em>Generated 2026-12-13 from the working tree at <code>c4b73954</code>. Env audit: 220 <code>process.env.*</code> + 6 <code>import.meta.env.*</code> names swept across <code>src/ server/ shared/ scripts/ electron/</code> vs 181 <code>.env.example</code> keys.</em></p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span><strong>commit garden</strong> · GarTexHub Project Handover</span>
+    <span>Source: HANDOVER.md @ 8293ac62 · Rendered locally · No external dependencies</span>
+  </footer>
+</main>
+</body>
+</html>
